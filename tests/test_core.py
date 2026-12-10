@@ -128,3 +128,23 @@ def test_metric_suite_baselines() -> None:
     assert m["roc_auc"] == pytest.approx(0.5)
     assert m["brier_skill_score"] == pytest.approx(0.0, abs=1e-9)
     assert m["log_loss"] == pytest.approx(m["log_loss_baseline"], abs=1e-9)
+
+
+def test_tensor_gam_basis_and_fit() -> None:
+    """The tensor block is the row-wise outer product of two spline bases, and the tensor GAM fits/predicts with NaNs."""
+    from src import gam
+    Z = np.arange(12, dtype=float).reshape(2, 6)  # two features x 3 bases each
+    out = gam._outer_product(Z)
+    assert out.shape == (2, 9)
+    assert np.allclose(out[1], np.outer(Z[1, :3], Z[1, 3:]).ravel())
+
+    rng = np.random.default_rng(0)
+    n = 300
+    X = pd.DataFrame({c: rng.random(n) for c in gam.SPLINE_COLS + gam.FLAG_COLS})
+    X["quiz_n"] = rng.integers(0, 3, n)
+    X.loc[:20, "quiz_score_mean"] = np.nan
+    y = pd.Series((np.abs(X["own_completion"] - X["quiz_score_mean"].fillna(0.5)) < 0.3).astype(int))
+    p = gam.fit_predict_gam(X, y, X, tensor=True)
+    assert p.shape == (n,) and np.isfinite(p).all() and 0 <= p.min() and p.max() <= 1
+    base_cols = gam.gam_frame(X).shape[1]
+    assert gam.gam_frame(X, tensor=True).shape[1] == base_cols + 2 * len(gam.TENSOR_PAIRS)

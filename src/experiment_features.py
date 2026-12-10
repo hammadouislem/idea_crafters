@@ -107,23 +107,30 @@ def main() -> dict:
 V5_FAMILIES = ("pace", "rankgap")
 
 
-def make_submission() -> pd.DataFrame:
-    """v5: the final recipe of train.py (top-80 selected on the full train set, LightGBM x5 + CatBoost w=0.1,
-    GAM w=0.5 rank blend) with the pace and rank-gap features added."""
+VARIANT_FILES = {"v5": "submission_v5_pace_rankgap.csv", "v6": "submission_v6_tensor_gam.csv"}
+
+
+def make_submission(variant: str = "v5") -> pd.DataFrame:
+    """Final recipe of train.py (top-80 selected on the full train set, LightGBM x5 + CatBoost w=0.1,
+    GAM w=0.5 rank blend) with the pace and rank-gap features added.
+    v5: current GAM.  v6: GAM with the (completion x quiz score) tensor-product spline (src/gam.py)."""
     from .gam import fit_predict_gam
+    if variant not in VARIANT_FILES:
+        raise ValueError(f"unknown variant {variant!r}")
     X, y, Xt = load_cached()
     X2, Xt2, fam = add_candidates(X, Xt)
     cols = list(X.columns) + [c for f in V5_FAMILIES for c in fam[f]]
     X2, Xt2 = X2[cols], Xt2[cols]
     trees, _, _ = train._fit_full_trees(X2, y, Xt2, True, 0.1, 5)
     w_gam = json.loads((config.OUT_DIR / "metrics.json").read_text()).get("blend_weights", {}).get("gam", 0.0)
-    p = train._rank_blend(trees, fit_predict_gam(X, y, Xt), w_gam) if w_gam else trees
+    gam_p = fit_predict_gam(X, y, Xt, tensor=(variant == "v6"))
+    p = train._rank_blend(trees, gam_p, w_gam) if w_gam else trees
     sub = pd.read_csv(config.OUT_DIR / "submission.csv")
     id_col, target = sub.columns[:2]
     out = pd.DataFrame({id_col: Xt.index, target: p}).set_index(id_col).loc[sub[id_col]].reset_index()
     if len(out) != len(sub) or out[target].isna().any():
-        raise ValueError("v5 submission does not align with submission.csv")
-    path = config.OUT_DIR / "variants" / "submission_v5_pace_rankgap.csv"
+        raise ValueError(f"{variant} submission does not align with submission.csv")
+    path = config.OUT_DIR / "variants" / VARIANT_FILES[variant]
     out.to_csv(path, index=False)
     log.info("wrote %s", path)
     return out
@@ -133,5 +140,6 @@ if __name__ == "__main__":
     import argparse
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     ap = argparse.ArgumentParser()
-    ap.add_argument("--submit", action="store_true", help="build the v5 submission instead of running the experiments")
-    make_submission() if ap.parse_args().submit else main()
+    ap.add_argument("--submit", choices=sorted(VARIANT_FILES), help="build this submission variant instead of running the experiments")
+    args = ap.parse_args()
+    make_submission(args.submit) if args.submit else main()
