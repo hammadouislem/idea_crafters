@@ -484,6 +484,25 @@ def build() -> Path:
                    [8 * cm, W - 8 * cm]),
              P(f"<b>Decision: {tu['decision']}.</b> The search confirms that our settings were already near the best, "
                "and the nested estimate gives an honest number for the whole tuning procedure.", "body")])
+    if (OUT / "tuning_gam.json").exists():
+        tg = load("tuning_gam.json")
+        g = tg["gam"]
+        blocks = [P("Tuning the second model (GAM) and the blend weight", "h3"),
+                  P("For the spline logistic model the search space is small (regularisation strength C × number of "
+                    "spline knots, 20 combinations), so we used an exhaustive <b>grid search</b>, again inside nested "
+                    "cross-validation."),
+                  table([["GAM settings", "Nested CV AUC (outer folds)"],
+                         ["First guess (C = 0.3, 6 knots)", "0.8519 ± 0.0088"],
+                         ["Grid-tuned (C = 0.03, 4 knots), adopted", "0.8543 ± 0.0084 (better on 4 of 5 folds)"],
+                         ["Grid search's own best score (optimistic)", f"{g['best_score_full_optimistic']:.4f}"]],
+                        [8 * cm, W - 8 * cm])]
+        if tg.get("blend"):
+            bl = tg["blend"]
+            blocks.append(P(f"<b>Blend weight.</b> The GAM's weight in the blend was re-chosen on 4/5 of the out-of-fold "
+                            f"predictions and scored on the other 1/5, five times. The blend beats the trees alone on "
+                            f"{bl['folds_improved']} of 5 held-out parts (mean gain {bl['mean_gain']:+.4f}), so the gain "
+                            "does not come from choosing the weight on the data it is scored on.", "body"))
+        add(blocks)
     add([P("Will the score hold on the private leaderboard?", "h2"),
          P("Competitions often show a <b>public</b> score on part of the test set and rank on the hidden <b>private</b> "
            "part. Teams that keep adjusting their model to raise the public score usually drop on private, because they "

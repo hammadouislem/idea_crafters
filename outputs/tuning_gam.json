@@ -1,0 +1,125 @@
+{
+  "gam": {
+    "grid": {
+      "logisticregression__C": [
+        0.03,
+        0.1,
+        0.3,
+        1.0,
+        3.0
+      ],
+      "columntransformer__spl__columntransformer__s__n_knots": [
+        4,
+        6,
+        8,
+        10
+      ]
+    },
+    "nested_tuned": [
+      0.8398,
+      0.8526,
+      0.86,
+      0.8645,
+      0.8546
+    ],
+    "nested_fixed": [
+      0.8398,
+      0.8526,
+      0.86,
+      0.8645,
+      0.8546
+    ],
+    "tuned_mean": 0.8543,
+    "tuned_std": 0.0084,
+    "fixed_mean": 0.8543,
+    "fixed_std": 0.0084,
+    "paired_diff_mean": 0.0,
+    "tuned_wins": 0,
+    "best_params_full": {
+      "columntransformer__spl__columntransformer__s__n_knots": 4,
+      "logisticregression__C": 0.03
+    },
+    "best_score_full_optimistic": 0.8551,
+    "fixed_params": {
+      "C": 0.03,
+      "n_knots": 4
+    },
+    "top5": [
+      {
+        "params": {
+          "columntransformer__spl__columntransformer__s__n_knots": 4,
+          "logisticregression__C": 0.03
+        },
+        "auc": 0.8551,
+        "std": 0.0092
+      },
+      {
+        "params": {
+          "columntransformer__spl__columntransformer__s__n_knots": 6,
+          "logisticregression__C": 0.03
+        },
+        "auc": 0.8546,
+        "std": 0.0101
+      },
+      {
+        "params": {
+          "columntransformer__spl__columntransformer__s__n_knots": 4,
+          "logisticregression__C": 0.1
+        },
+        "auc": 0.8545,
+        "std": 0.01
+      },
+      {
+        "params": {
+          "columntransformer__spl__columntransformer__s__n_knots": 4,
+          "logisticregression__C": 0.3
+        },
+        "auc": 0.854,
+        "std": 0.0102
+      },
+      {
+        "params": {
+          "columntransformer__spl__columntransformer__s__n_knots": 4,
+          "logisticregression__C": 3.0
+        },
+        "auc": 0.8539,
+        "std": 0.0101
+      }
+    ]
+  },
+  "blend": {
+    "folds": [
+      {
+        "w_chosen": 0.5,
+        "auc_blend": 0.8789,
+        "auc_trees_only": 0.8771
+      },
+      {
+        "w_chosen": 0.5,
+        "auc_blend": 0.8375,
+        "auc_trees_only": 0.8358
+      },
+      {
+        "w_chosen": 0.6,
+        "auc_blend": 0.8561,
+        "auc_trees_only": 0.8585
+      },
+      {
+        "w_chosen": 0.4,
+        "auc_blend": 0.866,
+        "auc_trees_only": 0.8624
+      },
+      {
+        "w_chosen": 0.4,
+        "auc_blend": 0.8497,
+        "auc_trees_only": 0.8457
+      }
+    ],
+    "mean_gain": 0.0017,
+    "gain_std": 0.0025,
+    "folds_improved": 4,
+    "catboost_weight": 0.1,
+    "note": "weight chosen on 4/5 of OOF predictions, gain measured on the held-out 1/5"
+  },
+  "decision_gam": "keep current GAM parameters"
+}

@@ -2,4 +2,64 @@ INFO src.load: [train] dropped 1122 duplicate analytics events
 INFO src.load: [test] dropped 274 duplicate analytics events
 INFO src.build_features: leakage report: {"train": {"analytics_events.created_at": 0, "quiz_attempts.started_at": 0, "quiz_attempts.completed_at": 0, "student_room_progress.last_accessed_at": 0, "payments.paid_at": 0, "payments.failed_at": 0, "subscription_renewals.starts_at": 0, "subscription_renewals.paid_at": 0, "users.created_after_start": 0, "analytics_events_duplicates_dropped": 1122}, "test": {"analytics_events.created_at": 0, "quiz_attempts.started_at": 0, "quiz_attempts.completed_at": 0, "student_room_progress.last_accessed_at": 0, "payments.paid_at": 0, "payments.failed_at": 0, "subscription_renewals.starts_at": 0, "subscription_renewals.paid_at": 0, "users.created_after_start": 0, "analytics_events_duplicates_dropped": 274}}
 INFO src.build_features: features: train (4528, 128) test (1132, 128)
-INFO pipeline: step features (load + leakage checks + features)   done in   3.6s
+INFO pipeline: step features (load + leakage checks + features)   done in   3.4s
+INFO src.train: lgb_full                     lgb AUC 0.8549 +/- 0.0145 (OOF per repeat [0.8536, 0.8553, 0.8546])
+INFO src.train: catboost_full                cb AUC 0.8494 +/- 0.0141 (OOF per repeat [0.8482, 0.8501, 0.8485])
+INFO src.train: blend weight CatBoost=0.1 -> OOF AUC 0.8560 (lgb 0.8559, cb 0.8521)
+INFO src.train: gam_spline_logit             gam AUC 0.8557 +/- 0.0136 (OOF per repeat [0.855, 0.8554, 0.8556])
+INFO src.train: blend weight GAM=0.5 -> OOF AUC 0.8579 (trees 0.8560, gam 0.8558) grid {np.float64(0.0): 0.856, np.float64(0.1): 0.8566, np.float64(0.2): 0.8572, np.float64(0.3): 0.8575, np.float64(0.4): 0.8578, np.float64(0.5): 0.8579, np.float64(0.6): 0.8577}
+INFO src.train: lgb_minus_renewal_intent     lgb AUC 0.8546 +/- 0.0144 (OOF per repeat [0.853, 0.8552, 0.8544])
+INFO src.train: lgb_minus_payments           lgb AUC 0.8543 +/- 0.0145 (OOF per repeat [0.8525, 0.8548, 0.8546])
+INFO src.train: lgb_minus_engagement         lgb AUC 0.8533 +/- 0.0127 (OOF per repeat [0.8523, 0.8538, 0.8531])
+INFO src.train: lgb_minus_learning           lgb AUC 0.6641 +/- 0.0162 (OOF per repeat [0.6683, 0.66, 0.6629])
+INFO src.train: lgb_minus_cross_room         lgb AUC 0.8550 +/- 0.0144 (OOF per repeat [0.8534, 0.856, 0.8544])
+INFO src.train: lgb_minus_context            lgb AUC 0.8545 +/- 0.0140 (OOF per repeat [0.8532, 0.8554, 0.8535])
+INFO src.train: lgb_no_te                    lgb AUC 0.8548 +/- 0.0144 (OOF per repeat [0.8527, 0.8555, 0.8551])
+INFO src.train: lgb_all_features             lgb AUC 0.8547 +/- 0.0146 (OOF per repeat [0.8529, 0.8555, 0.8545])
+INFO src.train: lgb_compact_top15            lgb AUC 0.8528 +/- 0.0138 (OOF per repeat [0.851, 0.8536, 0.8524])
+INFO src.train: wrote submission.csv, oof.csv, metrics.json in 971s
+INFO pipeline: step train                                         done in 971.2s
+INFO src.survival: overall r1=0.594 r2=0.763 tail=0.839 E[periods]=4.43
+INFO pipeline: step survival                                      done in   0.2s
+INFO src.load: [train] dropped 1122 duplicate analytics events
+INFO src.economics: online share 0.068 | base overall: P=3500 LTVx=1.54 payback=1387 viable=False r*=0.884 Pmin=6807
+INFO src.economics: share of students viable: base 3.6% | best corner 70.1%
+INFO pipeline: step economics                                     done in   0.2s
+INFO src.robustness: what-if completion             weak 54% mean dP(weak)=+0.232 -> lift 0.037
+INFO src.robustness: what-if reengage               weak 23% mean dP(weak)=+0.099 -> lift 0.007
+INFO src.robustness: what-if quiz_live              weak 39% mean dP(weak)=+0.062 -> lift 0.007
+INFO src.robustness: what-if onboarding             weak 42% mean dP(weak)=-0.001 -> lift -0.000
+INFO src.robustness: what-if payment                weak 34% mean dP(weak)=+0.021 -> lift 0.002
+INFO src.robustness: what-if stalled_high_scorers   weak 5% mean dP(weak)=+0.341 -> lift 0.005
+INFO src.explain: top SHAP: ['cs_product', 'cs_gap_mean', 'own_days_since_access', 'own_completion', 'cs_gap_own', 'ev_last14', 'cs_signed_mean', 'quiz_score_mean', 'te_teacher_id', 'cs_gap_last']
+INFO pipeline: step explain                                       done in   1.7s
+INFO src.robustness: bootstrap overall  r1 [0.582, 0.606] E [4.086, 4.741] LTVx [1.422, 1.65] P(viable)=0.00
+INFO src.robustness: bootstrap 1m       r1 [0.608, 0.633] E [4.502, 5.151] LTVx [1.567, 1.793] P(viable)=0.00
+INFO src.robustness: bootstrap 3m       r1 [0.461, 0.535] E [3.62, 4.933] LTVx [1.08, 1.472] P(viable)=0.00
+INFO src.robustness: bootstrap 6m       r1 [0.365, 0.439] E [3.86, 5.03] LTVx [2.687, 3.502] P(viable)=0.07
+INFO src.robustness: bootstrap bundle_3m r1 [0.461, 0.532] E [3.538, 4.879] LTVx [3.167, 4.368] P(viable)=0.99
+INFO src.robustness: what-if completion             weak 54% mean dP(weak)=+0.232 -> lift 0.037
+INFO src.robustness: what-if reengage               weak 23% mean dP(weak)=+0.099 -> lift 0.007
+INFO src.robustness: what-if quiz_live              weak 39% mean dP(weak)=+0.062 -> lift 0.007
+INFO src.robustness: what-if onboarding             weak 42% mean dP(weak)=-0.001 -> lift -0.000
+INFO src.robustness: what-if payment                weak 34% mean dP(weak)=+0.021 -> lift 0.002
+INFO src.robustness: what-if stalled_high_scorers   weak 5% mean dP(weak)=+0.341 -> lift 0.005
+INFO pipeline: step robustness (bootstrap, tail, bundle, quiz paradox) done in  12.3s
+INFO src.econometrics: logit pseudo-R2 0.175, LR p=8.24e-221, max VIF 1.95
+INFO src.econometrics: interaction completion x score: coef 28.38, LR p=1.72e-178
+INFO src.econometrics: DeLong final vs logit: 0.8579 vs 0.7605, p=1.07e-61
+INFO pipeline: step econometrics (logit, LR, VIF, log-rank, Cox, DeLong, Hosmer-Lemeshow) done in   1.0s
+INFO src.evaluate: ROC 0.8559 | PR 0.8267 (base 0.40) | logloss 0.4462 (base 0.6730) | Brier skill 0.391
+INFO src.evaluate: train 0.8899 vs val 0.8541 (gap 0.0358) | calibration: {'raw': 0.14621, 'platt': 0.14633, 'isotonic': 0.14724} keep raw probabilities
+INFO pipeline: step evaluate (PR-AUC, log loss, Brier, thresholds, train/val gap, learning curve, calibration) done in  15.4s
+INFO src.export_web: wrote 9 JSON files to C:\Users\IT Doctor\Desktop\PROJECTS\idea_crafters\web\public\data and figures ['retention_curve', 'shap_top10', 'viability_heatmap', 'scenarios', 'driver_gaps', 'price_vs_floor', 'ablation', 'quiz_paradox']
+INFO pipeline: step export                                        done in   3.2s
+INFO pipeline: pipeline finished in 1009s
+C:\Users\IT Doctor\Desktop\PROJECTS\idea_crafters\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+INFO __main__: v1_current   rank-corr with v1 = 1.0000
+INFO __main__: v2_allfeat   rank-corr with v1 = 0.9999
+INFO __main__: v3_lgb_bag   rank-corr with v1 = 0.9997
+INFO __main__: v4_cb_heavy  rank-corr with v1 = 0.9998
+C:\Users\IT Doctor\Desktop\PROJECTS\idea_crafters\docs\Idea_Crafters_Tutorios_Guide.pdf
+exit=0

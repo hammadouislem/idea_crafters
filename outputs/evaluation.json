@@ -9,7 +9,7 @@
     "brier_baseline": 0.24,
     "brier_skill_score": 0.3908
   },
-  "roc_auc_final_blend": 0.856,
+  "roc_auc_final_blend": 0.8579,
   "thresholds": [
     {
       "rule": "p >= 0.5",

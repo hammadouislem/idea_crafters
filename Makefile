@@ -20,8 +20,9 @@ econometrics: ## logit odds ratios, LR/interaction tests, VIF, z-tests (Holm), l
 	$(PY) -m src.econometrics
 evaluate:   ## PR-AUC, log loss, Brier, confusion matrices, train/val gap, learning curve, calibration
 	$(PY) -m src.evaluate
-tune:       ## nested-CV Optuna search (not part of all; ~15 min)
+tune:       ## nested-CV Optuna search for LightGBM + nested GridSearchCV for the GAM (not part of all)
 	$(PY) -m src.tune_optuna
+	$(PY) -m src.tune_gam
 export:     ## JSON for web/ + slide charts
 	$(PY) -m src.export_web
 test:

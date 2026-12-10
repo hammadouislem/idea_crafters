@@ -4,7 +4,7 @@ Part A predicts `renewed_within_30d` (ROC AUC). Part B asks whether paid ads plu
 
 | | |
 |---|---|
-| **CV (OOF ROC AUC)** | **0.856**: rank blend of LightGBM (80%) and CatBoost (20%) on OOF predictions. Per-fold means: LightGBM 0.855 ± 0.015, CatBoost 0.851 ± 0.014 (5 folds × 3 repeats). |
+| **CV (OOF ROC AUC)** | **0.858**: rank blend of [LightGBM + CatBoost (10%)] with a tuned spline logistic model (GAM, 50%) on OOF predictions. GAM alone 0.856. Per-fold means: LightGBM 0.855 ± 0.015, CatBoost 0.851 ± 0.014 (5 folds × 3 repeats). |
 | **Verdict** | **Not viable in the base case.** A median 3,500 DZD monthly student returns 1.54× the ad cost over their lifetime (3× needed) and 55% of it within two periods. |
 | **Fix** | Sell 3-month prepaid bundles from 7,500 DZD (at 9,000 DZD: viable in 99% of bootstrap resamples), and add learning-driven retention actions. |
 
@@ -68,7 +68,7 @@ slides/               deck content + chart assets
 | without engagement | 0.853 |
 | without payments / context / renewal intent / cross-room / target encoding | 0.854–0.855 |
 
-**How the score went from 0.844 to 0.856.**
+**How the score went from 0.844 to 0.858.**
 1. *Completion-vs-quiz-score mismatch features (`cs_*`).* EDA showed renewal is high when completion and quiz score are at the same level (both low or both high) and close to 0 when they diverge. Tree splits only approximate that diagonal, so we added the gap explicitly: +0.006, in all 3 repeats.
 2. *Shallower trees.* A small documented sweep (`src/tune.py`) found 3–7 leaves plateau at 0.853–0.855, against 0.850 for 15 leaves and 0.846 for 31. We use 4 leaves, the centre of the plateau: +0.005.
 3. *In-fold feature selection (mentor request: fewer variables).* Inside each training fold, features are ranked by LightGBM gain (3 seeds) on that fold's rows only, and the top k are kept. Selecting on the full train set before CV would leak. Sweep, 5×2 CV: all 125 → 0.8546 | top 80 → 0.8548 | 50 → 0.8542 | 35 → 0.8536 | 15 → 0.8527. The final model keeps the **top 80** (same score, 36% fewer variables). A **15-feature compact model** keeps 99.8% of the AUC, and 8 of those 15 are our engineered `cs_*` features.

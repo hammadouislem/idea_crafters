@@ -1,7 +1,20 @@
 {
   "cv": "RepeatedStratifiedKFold(5 folds x 3 repeats, seed 42)",
-  "final_model": "rank blend LightGBM (5 seeds) + CatBoost, w_cb=0.1",
-  "final_oof_auc": 0.856,
+  "final_model": "rank blend of [LightGBM (5 seeds) + CatBoost, w_cb=0.1] and spline-logit GAM, w_gam=0.5",
+  "blend_weights": {
+    "catboost": 0.1,
+    "gam": 0.5,
+    "gam_grid_oof_auc": {
+      "0.0": 0.856,
+      "0.1": 0.8566,
+      "0.2": 0.8572,
+      "0.3": 0.8575,
+      "0.4": 0.8578,
+      "0.5": 0.8579,
+      "0.6": 0.8577
+    }
+  },
+  "final_oof_auc": 0.8579,
   "models": {
     "lgb_full": {
       "name": "lgb_full",
@@ -59,6 +72,35 @@
         0.8482,
         0.8501,
         0.8485
+      ]
+    },
+    "gam_spline_logit": {
+      "name": "gam_spline_logit",
+      "model": "gam",
+      "n_features": 125,
+      "fold_auc": [
+        0.8472,
+        0.8588,
+        0.8316,
+        0.8631,
+        0.8753,
+        0.8422,
+        0.8826,
+        0.8584,
+        0.8543,
+        0.8413,
+        0.8595,
+        0.8657,
+        0.8547,
+        0.8639,
+        0.8369
+      ],
+      "auc_mean": 0.8557028289658447,
+      "auc_std": 0.013578905075227361,
+      "oof_auc_per_repeat": [
+        0.855,
+        0.8554,
+        0.8556
       ]
     },
     "lgb_minus_renewal_intent": {
@@ -444,5 +486,5 @@
   "n_train": 4528,
   "n_test": 1132,
   "positive_rate": 0.4,
-  "runtime_s": 824.9
+  "runtime_s": 971.2
 }
