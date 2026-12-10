@@ -1,0 +1,26 @@
+INFO __main__: outer 0: inner best 0.8496 | outer tuned 0.8664 vs current 0.8666 | pruned 8/40 | 69s
+INFO __main__: outer 1: inner best 0.8530 | outer tuned 0.8559 vs current 0.8577 | pruned 12/40 | 62s
+INFO __main__: outer 2: inner best 0.8558 | outer tuned 0.8497 vs current 0.8502 | pruned 0/40 | 66s
+INFO __main__: outer 3: inner best 0.8483 | outer tuned 0.8647 vs current 0.8662 | pruned 13/40 | 60s
+INFO __main__: outer 4: inner best 0.8563 | outer tuned 0.8377 vs current 0.8373 | pruned 19/40 | 53s
+INFO __main__: nested: tuned 0.8549+/-0.0105 vs current 0.8556+/-0.0110 (inner best 0.8526 = optimism -0.0023) -> keep current parameters (tuning does not beat them on outer folds)
+{
+ "final_search": {
+  "best_params": {
+   "num_leaves": 8,
+   "learning_rate": 0.009211223378836855,
+   "n_estimators": 450,
+   "min_child_samples": 86,
+   "colsample_bytree": 0.9433193209977468,
+   "subsample": 0.7235337694999208,
+   "reg_lambda": 0.8763419143899317
+  },
+  "best_inner_cv": 0.8546,
+  "n_trials": 60,
+  "pruned": 23,
+  "current_params_inner_cv": 0.8534
+ },
+ "decision": "keep current parameters (tuning does not beat them on outer folds)",
+ "runtime_s": 428.6
+}
+exit=0

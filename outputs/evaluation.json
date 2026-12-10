@@ -1,0 +1,191 @@
+{
+  "metrics_lgb_oof": {
+    "roc_auc": 0.8559,
+    "pr_auc": 0.8267,
+    "pr_auc_baseline": 0.4,
+    "log_loss": 0.4462,
+    "log_loss_baseline": 0.673,
+    "brier": 0.1462,
+    "brier_baseline": 0.24,
+    "brier_skill_score": 0.3908
+  },
+  "roc_auc_final_blend": 0.856,
+  "thresholds": [
+    {
+      "rule": "p >= 0.5",
+      "positive_class": "renew",
+      "tp": 1121,
+      "fp": 287,
+      "fn": 690,
+      "tn": 2430,
+      "precision": 0.7962,
+      "recall": 0.619,
+      "f1": 0.6965,
+      "flagged_share": 0.311,
+      "base_rate": 0.4
+    },
+    {
+      "rule": "flag 30% least likely to renew",
+      "positive_class": "churn",
+      "tp": 1234,
+      "fp": 125,
+      "fn": 1483,
+      "tn": 1686,
+      "precision": 0.908,
+      "recall": 0.4542,
+      "f1": 0.6055,
+      "flagged_share": 0.3001,
+      "base_rate": 0.6
+    }
+  ],
+  "train_val_gap": {
+    "folds": [
+      {
+        "fold": 0,
+        "train_auc": 0.8923,
+        "val_auc": 0.8469
+      },
+      {
+        "fold": 1,
+        "train_auc": 0.8899,
+        "val_auc": 0.8596
+      },
+      {
+        "fold": 2,
+        "train_auc": 0.8922,
+        "val_auc": 0.8222
+      },
+      {
+        "fold": 3,
+        "train_auc": 0.8894,
+        "val_auc": 0.8665
+      },
+      {
+        "fold": 4,
+        "train_auc": 0.8858,
+        "val_auc": 0.8754
+      }
+    ],
+    "train_mean": 0.8899,
+    "val_mean": 0.8541,
+    "gap": 0.0358,
+    "note": "train AUC uses the target encoding the training rows actually saw (nested OOF)"
+  },
+  "learning_curve": {
+    "points": [
+      {
+        "train_size": 362,
+        "train_auc": 0.9735,
+        "val_auc": 0.8124,
+        "val_std": 0.0157
+      },
+      {
+        "train_size": 905,
+        "train_auc": 0.9419,
+        "val_auc": 0.835,
+        "val_std": 0.0163
+      },
+      {
+        "train_size": 1811,
+        "train_auc": 0.9058,
+        "val_auc": 0.8494,
+        "val_std": 0.0172
+      },
+      {
+        "train_size": 2716,
+        "train_auc": 0.8961,
+        "val_auc": 0.8496,
+        "val_std": 0.0178
+      },
+      {
+        "train_size": 3622,
+        "train_auc": 0.8897,
+        "val_auc": 0.8545,
+        "val_std": 0.0173
+      }
+    ]
+  },
+  "calibration": {
+    "curve": [
+      {
+        "mean_predicted": 0.0318,
+        "observed": 0.0243
+      },
+      {
+        "mean_predicted": 0.0905,
+        "observed": 0.0993
+      },
+      {
+        "mean_predicted": 0.1598,
+        "observed": 0.1523
+      },
+      {
+        "mean_predicted": 0.2225,
+        "observed": 0.2013
+      },
+      {
+        "mean_predicted": 0.2831,
+        "observed": 0.2826
+      },
+      {
+        "mean_predicted": 0.3627,
+        "observed": 0.351
+      },
+      {
+        "mean_predicted": 0.4578,
+        "observed": 0.4602
+      },
+      {
+        "mean_predicted": 0.5915,
+        "observed": 0.6026
+      },
+      {
+        "mean_predicted": 0.8311,
+        "observed": 0.8411
+      },
+      {
+        "mean_predicted": 0.969,
+        "observed": 0.9845
+      }
+    ],
+    "brier": {
+      "raw": 0.14621,
+      "platt": 0.14633,
+      "isotonic": 0.14724
+    },
+    "best": "raw",
+    "decision": "keep raw probabilities"
+  },
+  "segments": [
+    {
+      "segment": "took a quiz",
+      "n": 2743,
+      "positive_rate": 0.4677,
+      "roc_auc": 0.9158
+    },
+    {
+      "segment": "no quiz",
+      "n": 1785,
+      "positive_rate": 0.2958,
+      "roc_auc": 0.6764
+    },
+    {
+      "segment": "own progress row missing",
+      "n": 359,
+      "positive_rate": 0.1532,
+      "roc_auc": 0.8054
+    },
+    {
+      "segment": "1-month plan",
+      "n": 3838,
+      "positive_rate": 0.4039,
+      "roc_auc": 0.8545
+    },
+    {
+      "segment": "3/6-month plan",
+      "n": 690,
+      "positive_rate": 0.3783,
+      "roc_auc": 0.862
+    }
+  ]
+}

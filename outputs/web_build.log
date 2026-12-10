@@ -5,8 +5,8 @@
    ▲ Next.js 15.5.29 (Turbopack)
 
    Creating an optimized production build ...
- ✓ Finished writing to disk in 51ms
- ✓ Compiled successfully in 3.9s
+ ✓ Finished writing to disk in 67ms
+ ✓ Compiled successfully in 5.4s
    Linting and checking validity of types ...
 
 ./components/charts.tsx

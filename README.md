@@ -33,6 +33,9 @@ src/survival.py       discrete Kaplan-Meier retention per paid period, overall a
 src/economics.py      unit economics, viability grid, break-even retention and price, stress test, teacher side
 src/explain.py        SHAP, segment renewal gaps, action sizing plugged back into economics
 src/tune.py           documented LightGBM hyper-parameter sweep (not in make all)
+src/tune_optuna.py    Optuna TPE + pruning inside nested CV (make tune; not in make all)
+src/evaluate.py       PR-AUC, log loss, Brier, confusion matrices, train/val gap, learning curve, calibration
+src/variants.py       equal-CV alternative submissions
 src/econometrics.py   logit + LR/interaction tests, VIF, z-tests (Holm), log-rank, Cox, DeLong, Hosmer-Lemeshow
 src/robustness.py     bootstrap CIs, tail sensitivity, bundle pricing, quiz paradox, model what-if lifts
 src/export_web.py     JSON for web/ + SVG/PNG charts for the slides
@@ -105,6 +108,18 @@ Almost all of the signal is learning progress in the subscribed room. The other 
 - **Tail sensitivity.** Setting retention after period 3 anywhere from 0.70 to 0.92 never makes the base case viable. Payback depends only on r1, which is measured on all 4,528 students.
 - **Bundle pricing.** The cheapest viable 3-month bundle is 7,500 DZD, a 29% discount on 3 × monthly. At 9,000 DZD the bundle can lose up to 20% of buyers and stay viable, since the ad cost per paying student rises as 1/(1 − drop). 15% of students already choose 3- or 6-month plans.
 - **Quiz paradox.** Within completion tiers, high scorers who keep progressing renew 96% of the time and high scorers who stall renew 1%. Low scorers renew about 46% whatever their completion. The signal is "capable students who stall leave", which is targetable (4.6% of students).
+
+### Model evaluation and nested tuning (`src/evaluate.py`, `src/tune_optuna.py`)
+
+| check | result |
+|---|---|
+| Metrics on OOF probabilities | ROC-AUC 0.856, PR-AUC 0.827 (baseline 0.40), log loss 0.446 (baseline 0.673), Brier 0.146, Brier skill 0.39 |
+| Over/under-fitting | train AUC 0.890 vs validation 0.854 (gap 0.036); learning curve flattens (0.812 at 10% of the data, 0.849 at 50%, 0.855 at 100%) |
+| Calibration | reliability curve near the diagonal; Platt and isotonic recalibration, cross-validated on OOF predictions, do not lower Brier, so raw probabilities are kept |
+| Business threshold (fixed in advance) | flag the 30% least likely to renew: 91% precision on churners, 45% recall |
+| Nested CV: Optuna TPE + median pruner (40 trials, 3-fold inner) inside a 5-fold outer loop | tuned 0.8549 ± 0.0105 vs hand-picked 0.8556 ± 0.0110 on the same outer folds (tuned wins 1 of 5), so we **keep the current parameters**. The unbiased estimate of our procedure, 0.856, matches the reported CV, so tuning did not inflate it. |
+
+**Generalization (public → private leaderboard).** No decision was made on the leaderboard: features, parameters, blend weight and feature selection were all chosen on CV. The public score (≈ 0.844) lies within CV 0.856 ± 0.015, and nested CV shows no tuning optimism.
 
 ### Econometric tests (`src/econometrics.py`, `outputs/econometrics.json`, app page "Statistical tests")
 

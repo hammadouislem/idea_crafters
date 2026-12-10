@@ -1,8 +1,8 @@
 PY ?= python
 
-.PHONY: all features train survival economics explain robustness econometrics export test web zip clean
+.PHONY: all features train survival economics explain robustness econometrics evaluate tune export test web zip clean
 
-all: features train survival economics explain robustness econometrics export
+all: features train survival economics explain robustness econometrics evaluate export
 
 features:   ## load -> leakage checks -> features (cached in outputs/cache)
 	$(PY) -m src.build_features
@@ -18,6 +18,10 @@ robustness: ## bootstrap CIs, tail sensitivity, bundle pricing, quiz paradox
 	$(PY) -m src.robustness
 econometrics: ## logit odds ratios, LR/interaction tests, VIF, z-tests (Holm), log-rank, Cox, DeLong, Hosmer-Lemeshow
 	$(PY) -m src.econometrics
+evaluate:   ## PR-AUC, log loss, Brier, confusion matrices, train/val gap, learning curve, calibration
+	$(PY) -m src.evaluate
+tune:       ## nested-CV Optuna search (not part of all; ~15 min)
+	$(PY) -m src.tune_optuna
 export:     ## JSON for web/ + slide charts
 	$(PY) -m src.export_web
 test:

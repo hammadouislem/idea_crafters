@@ -1,6 +1,7 @@
 import { Card, PageHeader } from "@/components/ui";
 import { FoldBars, GroupLegend, RocChart, ShapBars } from "@/components/charts";
 import { model } from "@/lib/data";
+import EvaluationSection from "@/components/Evaluation";
 
 const LABEL: Record<string, string> = {
   lgb_full: "LightGBM, top 80 features (final)",
@@ -69,6 +70,8 @@ export default function ModelPage() {
           ))}
         </Card>
       </div>
+
+      <EvaluationSection />
 
       <Card title="Leakage & preprocessing decisions" className="mt-4">
         <ul className="list-disc space-y-1.5 pl-5 text-sm">

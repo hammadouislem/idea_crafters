@@ -186,3 +186,34 @@ export function GapBars({ rows }: { rows: { driver: string; gap: number }[] }) {
     </ResponsiveContainer>
   );
 }
+
+export function LearningCurve({ points }: { points: { train_size: number; train_auc: number; val_auc: number }[] }) {
+  return (
+    <ResponsiveContainer width="100%" height={200}>
+      <LineChart data={points} margin={{ top: 8, right: 8, bottom: 8, left: 0 }}>
+        <CartesianGrid stroke="var(--line)" vertical={false} />
+        <XAxis dataKey="train_size" {...axis} />
+        <YAxis domain={[0.78, 1]} {...axis} width={36} tickFormatter={(v) => v.toFixed(2)} />
+        <Tooltip {...tip} formatter={(v: number) => v.toFixed(3)} />
+        <Line dataKey="train_auc" name="train" stroke="var(--muted)" dot />
+        <Line dataKey="val_auc" name="validation" stroke="var(--accent)" strokeWidth={2.5} dot />
+      </LineChart>
+    </ResponsiveContainer>
+  );
+}
+
+export function CalibrationCurve({ curve }: { curve: { mean_predicted: number; observed: number }[] }) {
+  const data = curve.map((c) => ({ ...c, diag: c.mean_predicted }));
+  return (
+    <ResponsiveContainer width="100%" height={200}>
+      <LineChart data={data} margin={{ top: 8, right: 8, bottom: 8, left: 0 }}>
+        <CartesianGrid stroke="var(--line)" vertical={false} />
+        <XAxis dataKey="mean_predicted" type="number" domain={[0, 1]} {...axis} tickFormatter={(v) => v.toFixed(1)} />
+        <YAxis domain={[0, 1]} {...axis} width={32} tickFormatter={(v) => v.toFixed(1)} />
+        <Tooltip {...tip} formatter={(v: number) => v.toFixed(3)} />
+        <Line dataKey="diag" name="perfect" stroke="var(--line)" strokeDasharray="4 4" dot={false} />
+        <Line dataKey="observed" name="observed" stroke="var(--accent)" strokeWidth={2.5} />
+      </LineChart>
+    </ResponsiveContainer>
+  );
+}

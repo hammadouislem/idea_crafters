@@ -118,3 +118,13 @@ def test_hosmer_lemeshow_accepts_a_calibrated_model() -> None:
     p = rng.uniform(0.05, 0.95, 5000)
     y = (rng.uniform(size=5000) < p).astype(int)
     assert hosmer_lemeshow(y, p)["p_value"] > 0.01
+
+
+def test_metric_suite_baselines() -> None:
+    from src.evaluate import metric_suite
+    y = np.array([0, 0, 0, 1, 1] * 40)
+    const = np.full(len(y), y.mean())
+    m = metric_suite(y, const)
+    assert m["roc_auc"] == pytest.approx(0.5)
+    assert m["brier_skill_score"] == pytest.approx(0.0, abs=1e-9)
+    assert m["log_loss"] == pytest.approx(m["log_loss_baseline"], abs=1e-9)

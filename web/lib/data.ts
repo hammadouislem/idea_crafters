@@ -8,6 +8,7 @@ import segmentsRaw from "@/public/data/segments.json";
 import actionsRaw from "@/public/data/actions.json";
 import robustnessRaw from "@/public/data/robustness.json";
 import econometricsRaw from "@/public/data/econometrics.json";
+import evaluationRaw from "@/public/data/evaluation.json";
 
 const VerdictSchema = z.object({
   headline: z.string(),
@@ -150,3 +151,24 @@ export type Retention = z.infer<typeof RetentionSchema>;
 export type Economics = z.infer<typeof EconomicsSchema>;
 export type Model = z.infer<typeof ModelSchema>;
 export type Segments = z.infer<typeof SegmentsSchema>;
+
+const EvaluationSchema = z.object({
+  evaluation: z.object({
+    metrics_lgb_oof: z.object({ roc_auc: z.number(), pr_auc: z.number(), pr_auc_baseline: z.number(), log_loss: z.number(),
+      log_loss_baseline: z.number(), brier: z.number(), brier_baseline: z.number(), brier_skill_score: z.number() }),
+    thresholds: z.array(z.object({ rule: z.string(), positive_class: z.string(), tp: z.number(), fp: z.number(), fn: z.number(),
+      tn: z.number(), precision: z.number(), recall: z.number(), f1: z.number(), flagged_share: z.number() })),
+    train_val_gap: z.object({ train_mean: z.number(), val_mean: z.number(), gap: z.number() }),
+    learning_curve: z.object({ points: z.array(z.object({ train_size: z.number(), train_auc: z.number(), val_auc: z.number(), val_std: z.number() })) }),
+    calibration: z.object({ curve: z.array(z.object({ mean_predicted: z.number(), observed: z.number() })),
+      brier: z.record(z.string(), z.number()), decision: z.string() }),
+    segments: z.array(z.object({ segment: z.string(), n: z.number(), positive_rate: z.number(), roc_auc: z.number() })),
+  }),
+  tuning: z.object({
+    nested: z.object({ tuned_mean: z.number(), tuned_std: z.number(), current_mean: z.number(), current_std: z.number(),
+      inner_best_mean: z.number(), paired_diff_mean: z.number(), paired_diff_std: z.number(), tuned_wins: z.number() }),
+    final_search: z.object({ best_params: z.record(z.string(), z.number()), best_inner_cv: z.number(), n_trials: z.number(), pruned: z.number() }),
+    decision: z.string(),
+  }).partial().optional(),
+});
+export const evaluation = EvaluationSchema.parse(evaluationRaw);

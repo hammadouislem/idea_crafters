@@ -61,6 +61,8 @@ def build_payloads() -> dict[str, dict]:
     metrics, surv, econ, expl, rob = (_load("metrics.json"), _load("survival.json"),
                                       _load("economics.json"), _load("explain.json"), _load("robustness.json"))
     eco = _load("econometrics.json")
+    evl = _load("evaluation.json") if (config.OUT_DIR / "evaluation.json").exists() else {}
+    tun = _load("tuning_optuna.json") if (config.OUT_DIR / "tuning_optuna.json").exists() else {}
     oof = pd.read_csv(config.OUT_DIR / "oof.csv")
     fpr, tpr, _ = roc_curve(oof["y"], oof["oof_final"])
     idx = np.unique(np.linspace(0, len(fpr) - 1, 120).astype(int))
@@ -111,7 +113,8 @@ def build_payloads() -> dict[str, dict]:
     robustness = dict(bootstrap=rob["bootstrap"], tail=rob["tail_sensitivity"], bundle=rob["bundle"],
                       plan_mix=rob["plan_mix"], quiz=rob["quiz_paradox"], n_boot=rob["n_boot"], adoption=rob["adoption"])
     return dict(verdict=verdict, model=model, retention=retention, economics=economics,
-                segments=segments, actions=actions, robustness=robustness, econometrics=eco)
+                segments=segments, actions=actions, robustness=robustness, econometrics=eco,
+                evaluation=dict(evaluation=evl, tuning=tun))
 
 
 # --------------------------------------------------------------------------- slide charts

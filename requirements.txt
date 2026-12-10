@@ -3,6 +3,7 @@ lifelines==0.30.0
 lightgbm==4.7.0
 matplotlib==3.11.2
 numpy==2.5.5
+optuna==5.1.0
 pandas==3.1.2
 pyarrow==26.0.1
 pytest==9.2.0

@@ -1,0 +1,111 @@
+{
+  "nested": {
+    "folds": [
+      {
+        "outer_fold": 0,
+        "inner_best": 0.8496,
+        "outer_tuned": 0.8664,
+        "outer_current": 0.8666,
+        "best_params": {
+          "num_leaves": 8,
+          "learning_rate": 0.011016482076741323,
+          "n_estimators": 400,
+          "min_child_samples": 46,
+          "colsample_bytree": 0.9656353916458643,
+          "subsample": 0.7449359476951588,
+          "reg_lambda": 0.3425863942934128
+        },
+        "pruned": 8
+      },
+      {
+        "outer_fold": 1,
+        "inner_best": 0.853,
+        "outer_tuned": 0.8559,
+        "outer_current": 0.8577,
+        "best_params": {
+          "num_leaves": 8,
+          "learning_rate": 0.005110490092500225,
+          "n_estimators": 850,
+          "min_child_samples": 66,
+          "colsample_bytree": 0.4020683911256089,
+          "subsample": 0.9156733268551193,
+          "reg_lambda": 4.11576043428053
+        },
+        "pruned": 12
+      },
+      {
+        "outer_fold": 2,
+        "inner_best": 0.8558,
+        "outer_tuned": 0.8497,
+        "outer_current": 0.8502,
+        "best_params": {
+          "num_leaves": 6,
+          "learning_rate": 0.012114917124542561,
+          "n_estimators": 550,
+          "min_child_samples": 39,
+          "colsample_bytree": 0.8604439089055106,
+          "subsample": 0.9111644459733776,
+          "reg_lambda": 0.43229999910126554
+        },
+        "pruned": 0
+      },
+      {
+        "outer_fold": 3,
+        "inner_best": 0.8483,
+        "outer_tuned": 0.8647,
+        "outer_current": 0.8662,
+        "best_params": {
+          "num_leaves": 5,
+          "learning_rate": 0.011878704332525502,
+          "n_estimators": 450,
+          "min_child_samples": 11,
+          "colsample_bytree": 0.49030082490487753,
+          "subsample": 0.648453795740446,
+          "reg_lambda": 0.10076904970994441
+        },
+        "pruned": 13
+      },
+      {
+        "outer_fold": 4,
+        "inner_best": 0.8563,
+        "outer_tuned": 0.8377,
+        "outer_current": 0.8373,
+        "best_params": {
+          "num_leaves": 6,
+          "learning_rate": 0.012484891038008573,
+          "n_estimators": 650,
+          "min_child_samples": 25,
+          "colsample_bytree": 0.5409722113757961,
+          "subsample": 0.7228712900329441,
+          "reg_lambda": 9.365203563111447
+        },
+        "pruned": 19
+      }
+    ],
+    "tuned_mean": 0.8549,
+    "tuned_std": 0.0105,
+    "current_mean": 0.8556,
+    "current_std": 0.011,
+    "inner_best_mean": 0.8526,
+    "paired_diff_mean": -0.0007,
+    "paired_diff_std": 0.0009,
+    "tuned_wins": 1
+  },
+  "final_search": {
+    "best_params": {
+      "num_leaves": 8,
+      "learning_rate": 0.009211223378836855,
+      "n_estimators": 450,
+      "min_child_samples": 86,
+      "colsample_bytree": 0.9433193209977468,
+      "subsample": 0.7235337694999208,
+      "reg_lambda": 0.8763419143899317
+    },
+    "best_inner_cv": 0.8546,
+    "n_trials": 60,
+    "pruned": 23,
+    "current_params_inner_cv": 0.8534
+  },
+  "decision": "keep current parameters (tuning does not beat them on outer folds)",
+  "runtime_s": 428.6
+}

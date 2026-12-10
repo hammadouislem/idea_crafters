@@ -328,8 +328,10 @@ def build() -> Path:
                      "numbers using only the training folds (target encoding out-of-fold), never the held-out students. "
                      "Trains LightGBM and CatBoost, blends them, writes submission.csv and an ablation table.",
          "rskf = RepeatedStratifiedKFold(n_splits=5, n_repeats=3, random_state=42)\nfor train_idx, valid_idx in rskf.split(X, y):\n    ...  # fit on train_idx only, score valid_idx"),
-        ("tune.py", "A small, documented sweep of LightGBM settings (tree size, learning rate…), so the chosen values "
-                    "can be reproduced and justified.", None),
+        ("tune.py / tune_optuna.py", "A documented sweep of LightGBM settings, then a Bayesian search (Optuna) "
+                                     "inside nested cross-validation for an unbiased estimate of the tuning procedure.", None),
+        ("evaluate.py", "Model evaluation beyond AUC: PR-AUC, log loss, Brier score, confusion matrices at fixed "
+                        "thresholds, train-vs-validation gap, learning curve and calibration.", None),
         ("survival.py", "Builds the retention curve period by period (a Kaplan–Meier estimator, explained in section 7).",
          "hazard = churned_at_t / at_risk_t\nsurvival *= (1 - hazard)"),
         ("economics.py", "The business formulas: lifetime revenue split between platform and teacher, the two viability "
@@ -415,8 +417,79 @@ def build() -> Path:
                    "Failed and pending payment or renewal attempts dated before expiry are kept: they exist at prediction time.",
                    "Room, teacher and wilaya ids are encoded using training folds only (never the student being scored).",
                    "The retention analysis does not use test students, because their stories are cut exactly where churn happens "
-                   "(explained in section 7)."]),
-         PageBreak()])
+                   "(explained in section 7)."])])
+    if (OUT / "evaluation.json").exists():
+        ev = load("evaluation.json")
+        mt, gap, cal = ev["metrics_lgb_oof"], ev["train_val_gap"], ev["calibration"]
+        flag = next(t for t in ev["thresholds"] if t["rule"].startswith("flag"))
+        half = next(t for t in ev["thresholds"] if t["rule"].startswith("p >="))
+        add([PageBreak(), P("How good is the model, really? A full evaluation", "h2"),
+             P("One number can hide problems. We checked the model from several angles, always on students it did not "
+               "train on (out-of-fold predictions)."),
+             table([["Measure", "Our model", "Doing nothing*", "What it tells us"],
+                    ["ROC AUC", f"{mt['roc_auc']:.3f}", "0.500", "how well renewers are ranked above leavers"],
+                    ["PR AUC", f"{mt['pr_auc']:.3f}", f"{mt['pr_auc_baseline']:.3f}", "quality when we focus on the renewers"],
+                    ["Log loss", f"{mt['log_loss']:.3f}", f"{mt['log_loss_baseline']:.3f}", "penalises confident mistakes (lower is better)"],
+                    ["Brier score", f"{mt['brier']:.3f}", f"{mt['brier_baseline']:.3f}",
+                     f"probability error; the model is {pct(mt['brier_skill_score'])} better than the baseline"]],
+                   [2.6 * cm, 2.4 * cm, 2.8 * cm, W - 7.8 * cm]),
+             P("* 'Doing nothing' = predicting the average renewal rate (40%) for everyone.", "small"),
+             P("Is the model overfitting?", "h3"),
+             P(f"<b>Overfitting</b> means memorising the training students instead of learning general patterns. We compare "
+               f"the score on the training students ({gap['train_mean']:.3f}) with the score on unseen students "
+               f"({gap['val_mean']:.3f}). The gap of {gap['gap']:.3f} is small: shallow trees keep the model honest. "
+               "The <b>learning curve</b> below shows the validation score rising with more data and then flattening: "
+               "we are close to what this data allows, so more tuning cannot add much."),
+             *fig("learning_curve", W * 0.7, "Validation AUC (purple) rises and flattens as the training set grows; "
+                                             "the train score (grey) comes down towards it."),
+             P("Can we trust the probabilities?", "h3"),
+             P("A well-calibrated model that says '70%' should be right about 70% of the time. The points below lie close "
+               f"to the diagonal. We also tested two standard corrections (Platt scaling and isotonic regression), "
+               f"choosing on out-of-fold data: Brier score raw {cal['brier']['raw']:.4f}, Platt {cal['brier']['platt']:.4f}, "
+               f"isotonic {cal['brier']['isotonic']:.4f}. Neither helps, so we <b>keep the raw probabilities</b>."),
+             *fig("calibration_curve", W * 0.45, "Reliability curve: predicted probability vs observed renewal rate."),
+             P("What happens when Tutorios acts on the model?", "h3"),
+             P(f"Rule fixed in advance: <b>flag the 30% of students least likely to renew</b> and send them the "
+               f"re-engagement action. Of the flagged students, <b>{pct(flag['precision'])}</b> really would have left "
+               f"(precision), and the rule catches {pct(flag['recall'])} of all leavers (recall). With the plain 50% "
+               f"threshold, precision on renewers is {pct(half['precision'])} and recall {pct(half['recall'])}."),
+             *fig("confusion_matrix", W * 0.45, "Confusion matrix of the 30% targeting rule (rows sum to 100%)."),
+             table([["Group of students", "Students", "Renewal rate", "AUC"]] +
+                   [[sg["segment"], sg["n"], pct(sg["positive_rate"]), f"{sg['roc_auc']:.3f}"] for sg in ev["segments"]],
+                   [6 * cm, 2.5 * cm, 3 * cm, W - 11.5 * cm]),
+             P("The model is excellent for students who took quizzes and weaker for the 39% who did not: their behaviour "
+               "carries less signal. This is the main limit of Part A.", "small")])
+    if (OUT / "tuning_optuna.json").exists():
+        tu = load("tuning_optuna.json")
+        n = tu["nested"]
+        add([KeepTogether([P("Hyperparameter tuning, done properly (nested cross-validation)", "h2"),
+             P("<b>Hyperparameters</b> are the model's settings (tree size, learning speed…). A common mistake is to try many "
+               "settings and report the best score on the same data: that score is too optimistic, like a student who "
+               "picks the exam questions. We used <b>nested cross-validation</b>: an outer loop holds out students that "
+               "the search never sees; inside, <b>Optuna</b> (a Bayesian optimiser that learns which settings to try "
+               "next and stops bad trials early) searches on the rest.")]),
+             table([["", "Outer-fold AUC (unbiased)"],
+                    ["Optuna-tuned settings", f"{n['tuned_mean']:.4f} ± {n['tuned_std']:.4f}"],
+                    ["Our hand-picked settings", f"{n['current_mean']:.4f} ± {n['current_std']:.4f}"],
+                    ["Difference (paired, same folds)", f"{n['paired_diff_mean']:+.4f} ± {n['paired_diff_std']:.4f} "
+                                                        f"(tuned wins {n['tuned_wins']} of 5)"],
+                    ["Inner search's own best score (optimistic)", f"{n['inner_best_mean']:.4f}"]],
+                   [8 * cm, W - 8 * cm]),
+             P(f"<b>Decision: {tu['decision']}.</b> The search confirms that our settings were already near the best, "
+               "and the nested estimate gives an honest number for the whole tuning procedure.", "body")])
+    add([P("Will the score hold on the private leaderboard?", "h2"),
+         P("Competitions often show a <b>public</b> score on part of the test set and rank on the hidden <b>private</b> "
+           "part. Teams that keep adjusting their model to raise the public score usually drop on private, because they "
+           "fitted noise. We avoided this by design:"),
+         *bullets(["Every choice (features, settings, blend weight, feature selection) was made with cross-validation "
+                   "on the training data, <b>never</b> by looking at the leaderboard.",
+                   "Nested cross-validation shows that the tuning itself did not inflate the score.",
+                   "The train-vs-validation gap is small and the learning curve is flat: the model is not memorising.",
+                   "The public score (about 0.844) falls inside our cross-validation range (0.856 ± 0.015), so our "
+                   "validation matches reality."]),
+         P("We therefore expect the private score to be close to the public one, give or take about 0.01 of random "
+           "variation that affects every team equally.", "small")])
+    add([PageBreak()])
 
     # ============================================================ 7. Part B
     add([P("7. Part B: the business side", "h1"),
