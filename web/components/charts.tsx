@@ -135,8 +135,8 @@ export function SurvivalExplorer({
           <XAxis dataKey="period" {...axis} label={{ value: "paid periods completed", position: "insideBottom", offset: -8, fill: "var(--muted)", fontSize: 11 }} />
           <YAxis domain={[0, 1]} {...axis} tickFormatter={(v) => `${Math.round(v * 100)}%`} width={40} />
           <Tooltip {...tip} formatter={(v: number, n: string) => (n === "lo" || n === "band" ? [null, null] : [`${(v * 100).toFixed(1)}%`, n])} />
-          <Area dataKey="lo" stackId="ci" stroke="none" fill="transparent" isAnimationActive={false} legendType="none" />
-          <Area dataKey="band" stackId="ci" stroke="none" fill="var(--accent)" fillOpacity={0.12} isAnimationActive={false} legendType="none" />
+          <Area type="stepAfter" dataKey="lo" stackId="ci" stroke="none" fill="transparent" isAnimationActive={false} legendType="none" />
+          <Area type="stepAfter" dataKey="band" stackId="ci" stroke="none" fill="var(--accent)" fillOpacity={0.12} isAnimationActive={false} legendType="none" />
           <Line dataKey="overall" type="stepAfter" stroke={seg === "none" ? "var(--accent)" : "var(--muted)"} strokeWidth={seg === "none" ? 2.5 : 1.5} strokeDasharray={seg === "none" ? undefined : "4 4"} dot={false} />
           {curves.map((c, i) => (
             <Line key={c.value} dataKey={c.value} type="stepAfter" stroke={PALETTE[i % PALETTE.length]} strokeWidth={2} dot={false} />
