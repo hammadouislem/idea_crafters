@@ -15,6 +15,7 @@ const LABEL: Record<string, string> = {
   lgb_no_target_encoding: "− target encoding of ids",
   lgb_all_features: "all 125 features (no selection)",
   lgb_compact_top15: "compact model: top 15 features",
+  gam_spline_logit: "spline logistic model (GAM)",
 };
 
 export default function ModelPage() {

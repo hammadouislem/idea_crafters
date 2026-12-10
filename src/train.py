@@ -26,6 +26,7 @@ from sklearn.model_selection import RepeatedStratifiedKFold, StratifiedKFold
 from . import config
 from .build_features import load_cached
 from .features import CAT_COLS, ID_COLS, group_of
+from .gam import fit_predict_gam
 
 log = logging.getLogger(__name__)
 
@@ -136,9 +137,11 @@ def cross_validate(X: pd.DataFrame, y: pd.Series, spec: ModelSpec, model: str = 
     for i, (a, b) in enumerate(rskf.split(X, y)):
         rep = i // config.N_FOLDS
         seed = config.SEED + i
-        fcols = select_top_k(X.iloc[a], y.iloc[a], cols, spec.top_k, seed) if spec.top_k else cols
+        fcols = select_top_k(X.iloc[a], y.iloc[a], cols, spec.top_k, seed) if (spec.top_k and model != "gam") else cols
         if model == "lgb":
             p, _, _ = fit_predict_lgb(X.iloc[a], y.iloc[a], X.iloc[b], fcols, spec.use_te, seed)
+        elif model == "gam":
+            p = fit_predict_gam(X.iloc[a], y.iloc[a], X.iloc[b])
         else:
             p = fit_predict_cb(X.iloc[a], y.iloc[a], X.iloc[b], fcols, seed)
         oof[rep, b] = p
@@ -155,7 +158,15 @@ def cross_validate(X: pd.DataFrame, y: pd.Series, spec: ModelSpec, model: str = 
 
 
 def fit_full_and_predict(X: pd.DataFrame, y: pd.Series, Xt: pd.DataFrame, use_cb: bool,
-                         w_cb: float, n_seeds: int = 5) -> tuple[np.ndarray, lgb.LGBMClassifier, list[str]]:
+                         w_cb: float, w_gam: float = 0.0, n_seeds: int = 5) -> tuple[np.ndarray, lgb.LGBMClassifier, list[str]]:
+    tree, model, used = _fit_full_trees(X, y, Xt, use_cb, w_cb, n_seeds)
+    if w_gam == 0:
+        return tree, model, used
+    return _rank_blend(tree, fit_predict_gam(X, y, Xt), w_gam), model, used
+
+
+def _fit_full_trees(X: pd.DataFrame, y: pd.Series, Xt: pd.DataFrame, use_cb: bool,
+                    w_cb: float, n_seeds: int) -> tuple[np.ndarray, lgb.LGBMClassifier, list[str]]:
     cols = select_top_k(X, y, feature_cols(X), FINAL_TOP_K, config.SEED) if FINAL_TOP_K else feature_cols(X)
     preds, model, used = [], None, []
     for k in range(n_seeds):
@@ -192,6 +203,17 @@ def main(fast: bool = False, use_cb: bool = True, ablation: bool = True) -> dict
         log.info("blend weight CatBoost=%.1f -> OOF AUC %.4f (lgb %.4f, cb %.4f)", w_cb, blend_auc,
                  scores[0.0], scores[1.0])
 
+    # third, structurally different model: spline logistic regression (src/gam.py)
+    gam = cross_validate(X, y, ModelSpec("gam_spline_logit"), "gam", n_rep)
+    results["gam_spline_logit"] = gam
+    tree_oof = _rank_blend(base["oof"], results["catboost_full"]["oof"], w_cb) if use_cb else base["oof"]
+    g_grid = np.round(np.arange(0, 0.61, 0.1), 1)
+    g_scores = {w: roc_auc_score(y, _rank_blend(tree_oof, gam["oof"], w)) for w in g_grid}
+    w_gam = float(max(g_scores, key=g_scores.get))
+    blend_auc = g_scores[w_gam]
+    log.info("blend weight GAM=%.1f -> OOF AUC %.4f (trees %.4f, gam %.4f) grid %s", w_gam, blend_auc,
+             g_scores[0.0], roc_auc_score(y, gam["oof"]), {k: round(v, 4) for k, v in g_scores.items()})
+
     if ablation:
         for g in ["renewal_intent", "payments", "engagement", "learning", "cross_room", "context"]:
             results[f"lgb_minus_{g}"] = cross_validate(X, y, ModelSpec(f"lgb_minus_{g}", (g,)), "lgb", n_rep)
@@ -199,21 +221,23 @@ def main(fast: bool = False, use_cb: bool = True, ablation: bool = True) -> dict
         results["lgb_all_features"] = cross_validate(X, y, ModelSpec("lgb_all_features"), "lgb", n_rep)
         results["lgb_compact_top15"] = cross_validate(X, y, ModelSpec("lgb_compact_top15", top_k=COMPACT_TOP_K), "lgb", n_rep)
 
-    pred, model, used = fit_full_and_predict(X, y, Xt, use_cb, w_cb)
+    pred, model, used = fit_full_and_predict(X, y, Xt, use_cb, w_cb, w_gam)
     sub = pd.read_csv(config.SAMPLE_SUBMISSION)[[config.ID]]
     sub[config.TARGET] = pd.Series(pred, index=Xt.index).loc[sub[config.ID]].to_numpy()
     assert sub[config.TARGET].between(0, 1).all() and sub[config.TARGET].notna().all()
     sub.to_csv(config.OUT_DIR / "submission.csv", index=False)
 
-    oof_final = _rank_blend(base["oof"], results["catboost_full"]["oof"], w_cb) if use_cb else base["oof"]
-    pd.DataFrame({config.ID: X.index, "y": y.to_numpy(), "oof_lgb": base["oof"], "oof_final": oof_final}
-                 ).to_csv(config.OUT_DIR / "oof.csv", index=False)
+    oof_final = _rank_blend(tree_oof, gam["oof"], w_gam)
+    pd.DataFrame({config.ID: X.index, "y": y.to_numpy(), "oof_lgb": base["oof"], "oof_gam": gam["oof"],
+                  "oof_final": oof_final}).to_csv(config.OUT_DIR / "oof.csv", index=False)
     model.booster_.save_model(str(config.CACHE_DIR / "lgb_full.txt"))
     pd.Series(used).to_csv(config.CACHE_DIR / "lgb_full_columns.csv", index=False)
 
     metrics = {
         "cv": f"RepeatedStratifiedKFold({config.N_FOLDS} folds x {n_rep} repeats, seed {config.SEED})",
-        "final_model": f"rank blend LightGBM (5 seeds) + CatBoost, w_cb={w_cb}" if use_cb else "LightGBM (5 seeds)",
+        "final_model": (f"rank blend of [LightGBM (5 seeds) + CatBoost, w_cb={w_cb}] and spline-logit GAM, w_gam={w_gam}"
+                        if use_cb else f"LightGBM (5 seeds) + spline-logit GAM, w_gam={w_gam}"),
+        "blend_weights": {"catboost": w_cb, "gam": w_gam, "gam_grid_oof_auc": {str(k): round(v, 4) for k, v in g_scores.items()}},
         "final_oof_auc": round(float(blend_auc), 4),
         "models": {k: {kk: vv for kk, vv in v.items() if kk != "oof"} for k, v in results.items()},
         "lgb_params": LGB_PARAMS, "cb_params": CB_PARAMS, "target_encoding_smoothing": TE_SMOOTH,

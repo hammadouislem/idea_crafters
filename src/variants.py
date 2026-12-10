@@ -2,7 +2,7 @@
 
 All variants use the same features, leakage rules and validation as train.py; they only
 differ in ensembling choices whose CV scores are within noise of each other:
-    v1_current   : top-80 features, LightGBM x5 seeds + CatBoost (w=0.1)   [= outputs/submission.csv]
+    v1_current   : top-80 features, LightGBM x5 seeds + CatBoost (w=0.1), + GAM blend   [= outputs/submission.csv]
     v2_allfeat   : all features,    LightGBM x5 seeds + CatBoost (w=0.1)
     v3_lgb_bag   : top-80 features, LightGBM x20 seeds + 5 param-jittered models (no CatBoost)
     v4_cb_heavy  : top-80 features, LightGBM x5 seeds + CatBoost (w=0.3)
@@ -18,6 +18,8 @@ import pandas as pd
 
 from . import config, train
 from .build_features import load_cached
+from .gam import fit_predict_gam
+import json
 
 log = logging.getLogger(__name__)
 
@@ -51,6 +53,11 @@ def main() -> None:
                               [pd.Series(j).rank(pct=True) for j in jitter], axis=0),
         "v4_cb_heavy": train._rank_blend(lgb80, cb80, 0.3),
     }
+    # every variant gets the same GAM blend as the final model (weight chosen on OOF in train.py)
+    w_gam = json.loads((config.OUT_DIR / "metrics.json").read_text()).get("blend_weights", {}).get("gam", 0.0)
+    if w_gam:
+        gam = fit_predict_gam(X, y, Xt)
+        variants = {k: train._rank_blend(v, gam, w_gam) for k, v in variants.items()}
     ids = pd.read_csv(config.SAMPLE_SUBMISSION)[[config.ID]]
     ref = None
     for name, pred in variants.items():

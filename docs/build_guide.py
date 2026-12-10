@@ -294,7 +294,7 @@ def build() -> Path:
          flow([("Load", "Read the 10 tables, convert dates to UTC, remove duplicate events."),
                ("Leakage checks", "Drop (and log) anything dated at or after each student's expiry; then assert none remain."),
                ("Features", "Turn raw rows into ~130 numbers per student, all measured relative to the expiry date."),
-               ("Train (Part A)", "Cross-validate LightGBM and CatBoost, blend them, write submission.csv."),
+               ("Train (Part A)", "Cross-validate LightGBM, CatBoost and a spline logistic model, blend them, write submission.csv."),
                ("Survival (Part B)", "Measure how retention falls from one paid period to the next."),
                ("Economics (Part B)", "Turn prices and retention into money for platform and teachers; test viability."),
                ("Explain (Part B)", "Find what drives renewal and size what each action could add."),
@@ -328,6 +328,8 @@ def build() -> Path:
                      "numbers using only the training folds (target encoding out-of-fold), never the held-out students. "
                      "Trains LightGBM and CatBoost, blends them, writes submission.csv and an ablation table.",
          "rskf = RepeatedStratifiedKFold(n_splits=5, n_repeats=3, random_state=42)\nfor train_idx, valid_idx in rskf.split(X, y):\n    ...  # fit on train_idx only, score valid_idx"),
+        ("gam.py", "A spline logistic regression (a 'generalised additive model'): smooth curves on the mismatch "
+                   "features. It is the third model in the blend because it sees the diagonal differently from trees.", None),
         ("tune.py / tune_optuna.py", "A documented sweep of LightGBM settings, then a Bayesian search (Optuna) "
                                      "inside nested cross-validation for an unbiased estimate of the tuning procedure.", None),
         ("evaluate.py", "Model evaluation beyond AUC: PR-AUC, log loss, Brier score, confusion matrices at fixed "
@@ -357,7 +359,7 @@ def build() -> Path:
 
     # ============================================================ 6. Part A
     add([P("6. Part A results: who renews?", "h1"),
-         kpis([(f"{m['final_oof_auc']:.3f}", "final AUC<br/>(LightGBM + CatBoost)"),
+         kpis([(f"{m['final_oof_auc']:.3f}", "final AUC<br/>(trees + GAM blend)"),
                (f"{lgb['auc_mean']:.3f}", f"LightGBM alone<br/>± {lgb['auc_std']:.3f} across 15 folds"),
                (f"{cb['auc_mean']:.3f}", "CatBoost alone"),
                (f"{abl.get('lgb_minus_learning', lgb)['auc_mean']:.3f}", "without learning<br/>features")]),
@@ -393,7 +395,12 @@ def build() -> Path:
                 ["+ shallower trees (4 leaves)", f"{mods.get('lgb_all_features', lgb)['auc_mean']:.3f}"],
                 [f"+ feature selection ({fs.get('n_features_available', 125)} → {fs.get('final_top_k', 80)} variables)",
                  f"{lgb['auc_mean']:.3f}"],
-                ["+ blend with CatBoost (final)", f"{m['final_oof_auc']:.3f}"]], [10 * cm, 4 * cm]),
+                ["+ blend with CatBoost", f"{m.get('blend_weights', {}).get('gam_grid_oof_auc', {}).get('0.0', m['final_oof_auc']):.4f}"],
+                ["+ blend with a spline logistic model (GAM), final", f"{m['final_oof_auc']:.4f}"]], [10 * cm, 4 * cm]),
+         P("<b>Why a second kind of model helps.</b> Trees cut the data with straight, axis-aligned steps, so they "
+           "approximate the completion-vs-score diagonal with a staircase. A logistic regression with smooth spline curves "
+           "on the mismatch features describes it directly. The two models make different mistakes, and averaging their "
+           "rankings cancels part of those mistakes. The blend weight was chosen on out-of-fold predictions.", "body"),
          P("Every improvement was checked on all three repeats of cross-validation, to make sure it was not luck.", "small"),
          P("Fewer variables, same quality: feature selection", "h2"),
          P("Our mentor asked us to reduce the number of variables. More variables are not always better: weak ones add "

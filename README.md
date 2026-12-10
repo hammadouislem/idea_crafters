@@ -33,6 +33,7 @@ src/survival.py       discrete Kaplan-Meier retention per paid period, overall a
 src/economics.py      unit economics, viability grid, break-even retention and price, stress test, teacher side
 src/explain.py        SHAP, segment renewal gaps, action sizing plugged back into economics
 src/tune.py           documented LightGBM hyper-parameter sweep (not in make all)
+src/gam.py            spline logistic regression (third model in the blend)
 src/tune_optuna.py    Optuna TPE + pruning inside nested CV (make tune; not in make all)
 src/evaluate.py       PR-AUC, log loss, Brier, confusion matrices, train/val gap, learning curve, calibration
 src/variants.py       equal-CV alternative submissions
@@ -71,7 +72,8 @@ slides/               deck content + chart assets
 1. *Completion-vs-quiz-score mismatch features (`cs_*`).* EDA showed renewal is high when completion and quiz score are at the same level (both low or both high) and close to 0 when they diverge. Tree splits only approximate that diagonal, so we added the gap explicitly: +0.006, in all 3 repeats.
 2. *Shallower trees.* A small documented sweep (`src/tune.py`) found 3–7 leaves plateau at 0.853–0.855, against 0.850 for 15 leaves and 0.846 for 31. We use 4 leaves, the centre of the plateau: +0.005.
 3. *In-fold feature selection (mentor request: fewer variables).* Inside each training fold, features are ranked by LightGBM gain (3 seeds) on that fold's rows only, and the top k are kept. Selecting on the full train set before CV would leak. Sweep, 5×2 CV: all 125 → 0.8546 | top 80 → 0.8548 | 50 → 0.8542 | 35 → 0.8536 | 15 → 0.8527. The final model keeps the **top 80** (same score, 36% fewer variables). A **15-feature compact model** keeps 99.8% of the AUC, and 8 of those 15 are our engineered `cs_*` features.
-4. *Blend with CatBoost.* The blend weight is chosen on OOF predictions: +0.001.
+4. *Spline logistic model (GAM, `src/gam.py`) as a third, structurally different model.* Additive cubic splines on the mismatch features describe the diagonal smoothly where trees use steps. Alone it scores 0.852; rank-blended with the trees it adds about +0.0015 (OOF weight plateau 0.2–0.5). Imputation, knots, scaling and coefficients are all fitted inside each fold.
+5. *Blend with CatBoost.* The blend weight is chosen on OOF predictions: +0.001.
 
 Almost all of the signal is learning progress in the subscribed room. The other families are redundant with it.
 
