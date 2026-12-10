@@ -4,9 +4,9 @@ Part A predicts `renewed_within_30d` (ROC AUC). Part B asks whether paid ads plu
 
 | | |
 |---|---|
-| **CV (OOF ROC AUC)** | **__AUC__** (LightGBM alone __LGB__ ± __STD__ over 5 folds × 3 repeats) |
+| **CV (OOF ROC AUC)** | **0.849**: rank blend of LightGBM and CatBoost (w = 0.6), on OOF predictions averaged over 3 repeats. Per-fold means: LightGBM 0.844 ± 0.015, CatBoost 0.845 ± 0.015. |
 | **Verdict** | **Not viable in the base case.** A median 3,500 DZD monthly student returns 1.54× the ad cost over their lifetime (3× needed) and 55% of it within two periods. |
-| **Fix** | Sell 3-month prepaid bundles priced at ≥ 5,000 DZD per paid period, and add learning-driven retention actions. |
+| **Fix** | Sell 3-month prepaid bundles from 7,500 DZD (at 9,000 DZD: viable in 99% of bootstrap resamples), and add learning-driven retention actions. |
 
 ## Run it
 
@@ -32,6 +32,7 @@ src/train.py          repeated stratified CV, nested OOF target encoding, LightG
 src/survival.py       discrete Kaplan-Meier retention per paid period, overall and per segment
 src/economics.py      unit economics, viability grid, break-even retention and price, stress test, teacher side
 src/explain.py        SHAP, segment renewal gaps, action sizing plugged back into economics
+src/robustness.py     bootstrap CIs, tail sensitivity, bundle pricing, quiz paradox, model what-if lifts
 src/export_web.py     JSON for web/ + SVG/PNG charts for the slides
 src/pipeline.py       end-to-end runner (same steps as the Makefile)
 tests/                pytest unit tests
@@ -52,7 +53,18 @@ slides/               deck content + chart assets
 
 **Feature families:** renewal intent, payments, engagement dynamics, learning, cross-room, context (116 columns). See `src/features.py`.
 
-**Ablation** (`metrics.json`, also on the Model page): __ABLATION__
+**Ablation** (`metrics.json`, also on the Model page; LightGBM, 5 × 3 CV):
+
+| model | AUC |
+|---|---|
+| all features | 0.844 |
+| without learning | **0.649** |
+| without engagement | 0.842 |
+| without renewal intent | 0.842 |
+| without target encoding | 0.842 |
+| without payments / context / cross-room | 0.843 |
+
+Almost all of the signal is learning progress in the subscribed room. The other families are redundant with it.
 
 **Why the AUC is higher than single features suggest.** Static columns are weak; for example, auto-renew gives 41% vs 40% renewal. The signal is in learning behaviour: own-room completion alone reaches 0.74 AUC. We hunted for a leak and found none, since every behavioural table is cut at `expires_at`.
 
@@ -64,7 +76,7 @@ slides/               deck content + chart assets
 - **Tail and segments.** Periods with fewer than 40 students at risk use the pooled retention of periods ≥ 3. Segment hazards are shrunk toward the overall curve with 30 pseudo-students.
 - **Economics.** `c′ = commission − 2% × online share`, where online share is measured on paid value (6.8%), not on attempts (22%). Platform lifetime is `c′·P·E`, teacher lifetime is `(1−c)·P·E`. Viable means `c′PE ≥ 3A` and `c′P(1+r1) ≥ A`. Break-even constant retention is `r* = 1 − c′P/(3A)`. Minimum price is `max(A/(c′(1+r1)), 3A/(c′E))`.
 - **Payback floor.** Since r1 ≤ 1, payback needs `P ≥ A/(2c′) ≈ 5,027 DZD`. No retention action can make a cheaper plan pay back in two periods.
-- **Action sizing (heuristic, stated as such).** Lift = weak-segment share × observed gap × closure (25–40%, discounted for self-selection). The lift becomes a proportional churn reduction applied to every period, then goes back through the economics.
+- **Action sizing (model what-if).** Each weak-segment student gets the driver features of a random strong-segment donor. The Part A model re-predicts with every other feature fixed, and we assume the action moves 30% of weak students (the adoption rate, a stated assumption). The lift becomes a proportional churn reduction applied to every period. This controls for the other features, unlike a raw gap, but it is still observational. The naive gap × closure lift is reported next to it: +6.2 vs +10.0 points total.
 
 ### Key numbers (base case: A = 2,500 DZD, 25% commission)
 
@@ -81,9 +93,17 @@ slides/               deck content + chart assets
 | Ad students retain 20% less | fails even in the best corner |
 | 3-month bundle at 9,000 DZD | 3.74×, 134% payback: **viable** |
 
+### Robustness (`src/robustness.py`, `outputs/robustness.json`)
+
+- **Bootstrap (300 resamples of students).** Each plan's curve is shrunk toward the overall curve of the same resample. The base case is viable in **0%** of resamples, the 1-month plan in 0% and the 6-month plan in 7% (it passes 3× but misses payback). The **3-month bundle at 9,000 DZD is viable in 99%** (lifetime 3.2–4.4×, payback 131–137%, 90% intervals).
+- **Tail sensitivity.** Setting retention after period 3 anywhere from 0.70 to 0.92 never makes the base case viable. Payback depends only on r1, which is measured on all 4,528 students.
+- **Bundle pricing.** The cheapest viable 3-month bundle is 7,500 DZD, a 29% discount on 3 × monthly. At 9,000 DZD the bundle can lose up to 20% of buyers and stay viable, since the ad cost per paying student rises as 1/(1 − drop). 15% of students already choose 3- or 6-month plans.
+- **Quiz paradox.** Within completion tiers, high scorers who keep progressing renew 96% of the time and high scorers who stall renew 1%. Low scorers renew about 46% whatever their completion. The signal is "capable students who stall leave", which is targetable (4.6% of students).
+
 ### Assumptions and limits
 
 - Business assumptions come from the brief (`src/config.py`).
 - Students in this data mostly arrived through their own teacher. Ad-acquired students probably retain less, which the stress test covers.
-- Action lifts come from observed correlations, not experiments. The closure factors are judgement calls.
-- 6-month plan retention rests on 273 students and is shrunk toward the overall curve.
+- Action lifts come from a model what-if on observational data, not experiments. The 30% adoption rate is a judgement call.
+- 6-month plan retention rests on 273 students and is shrunk toward the overall curve. The bootstrap shows the uncertainty.
+- The bundle assumes 3-month retention carries over to students who would otherwise buy monthly.

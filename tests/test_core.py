@@ -87,3 +87,15 @@ def test_retention_curve_tail() -> None:
     cur = retention_curve(tab)
     assert cur["r1"] == pytest.approx(150 / 200)
     assert cur["expected_periods"] > 1
+
+
+def test_bundle_max_conversion_drop_is_the_viability_boundary() -> None:
+    from src.robustness import bundle_analysis
+    surv = {"segments": {"plan": [{"value": "3m", "r1": 0.5, "expected_periods": 4.2}]}}
+    res = bundle_analysis(surv, online=0.0, monthly=3500)
+    row = next(g for g in res["grid"] if g["price"] == 9000)
+    assert row["viable"]
+    # ad cost per paying student grows as A / (1 - drop): at the max drop, one rule binds exactly
+    a_eff = 2500 / (1 - row["max_conversion_drop"])
+    v = economics.evaluate(9000, a_eff, 0.25, 0.0, 0.5, 4.2)
+    assert min(v.payback_2p / a_eff, v.ltv_multiple / 3) == pytest.approx(1.0, abs=2e-3)

@@ -15,9 +15,11 @@ export default function ActionsPage() {
   return (
     <>
       <PageHeader eyebrow="Part B · question 2" title="Retention actions help, but longer prepaid plans are what pass payback">
-        Lift = share of students in the weak segment × observed renewal gap × closure (25–40%, discounted for self-selection).
-        Each lift becomes a proportional churn reduction applied to every period. Even at r1 = 100%, a plan below{" "}
-        {fmt.dzd(s.payback_floor_price)} per period cannot pay back 2,500 DZD in two periods.
+        Lifts come from a model what-if. Students in the weak segment get the behaviour of a random student from the strong
+        segment, the Part A model re-predicts with every other feature held fixed, and we assume the action moves 30% of them.
+        This is more conservative than the raw gaps (+{(s.total_naive_lift * 100).toFixed(1)} pts naive vs +
+        {(s.total_lift * 100).toFixed(1)} pts here). Even at r1 = 100%, a plan below {fmt.dzd(s.payback_floor_price)} per period
+        cannot pay back 2,500 DZD in two periods.
       </PageHeader>
 
       <div className="grid gap-4 lg:grid-cols-2">

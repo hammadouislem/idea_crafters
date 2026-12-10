@@ -68,9 +68,9 @@ export function BundleCard() {
   return (
     <Card title={`3-month bundle pricing: viable from ${b.min_viable_price_rounded.toLocaleString()} DZD`}>
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[520px] text-sm">
+        <table className="w-full min-w-[460px] text-sm">
           <thead className="text-left text-xs text-muted">
-            <tr><th className="py-2">price</th><th>discount vs 3 × monthly</th><th>lifetime ×</th><th>payback</th><th>can lose up to</th><th /></tr>
+            <tr><th className="py-2">price</th><th>discount vs 3 × monthly</th><th>lifetime ×</th><th>payback</th><th>max buyer loss</th><th /></tr>
           </thead>
           <tbody>
             {b.grid.filter((g) => g.price >= 6500 && g.price <= 10500).map((g) => (
@@ -79,7 +79,7 @@ export function BundleCard() {
                 <td>{fmt.pct(g.discount_vs_3_months)}</td>
                 <td>{fmt.x(g.ltv_multiple)}</td>
                 <td>{fmt.pct(g.payback_ratio)}</td>
-                <td>{g.viable ? `${fmt.pct(g.max_conversion_drop)} of buyers` : "—"}</td>
+                <td>{g.viable ? fmt.pct(g.max_conversion_drop) : "—"}</td>
                 <td><Badge ok={g.viable} /></td>
               </tr>
             ))}
@@ -87,7 +87,7 @@ export function BundleCard() {
         </table>
       </div>
       <p className="mt-3 text-xs text-muted">
-        &ldquo;Can lose up to&rdquo;: if the bundle converts fewer ad clicks, the ad cost per paying student rises as 1 / (1 − drop). Demand
+        &ldquo;Max buyer loss&rdquo;: if the bundle converts fewer ad clicks, the ad cost per paying student rises as 1 / (1 − drop). Demand
         exists: {fmt.pct((r.plan_mix["3m"] ?? 0) + (r.plan_mix["6m"] ?? 0))} of students already choose a 3- or 6-month plan. Retention
         uses the observed 3-month curve (r1 {fmt.pct(b.r1_3m)}).
       </p>
