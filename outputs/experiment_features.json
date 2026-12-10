@@ -1,0 +1,78 @@
+{
+  "baseline": {
+    "auc": 0.8547,
+    "std": 0.0146,
+    "n_features": 125
+  },
+  "peer": {
+    "auc": 0.8545,
+    "delta": -0.0002,
+    "delta_se": 0.0002,
+    "folds_better": "8/15",
+    "features": [
+      "room_comp_mean",
+      "room_score_mean",
+      "comp_vs_room",
+      "score_vs_room",
+      "comp_rank_room",
+      "comp_vs_cat",
+      "access_vs_room"
+    ]
+  },
+  "rankgap": {
+    "auc": 0.8552,
+    "delta": 0.0006,
+    "delta_se": 0.0003,
+    "folds_better": "8/15",
+    "features": [
+      "rk_gap",
+      "rk_signed",
+      "rk_gap_room"
+    ]
+  },
+  "pace": {
+    "auc": 0.8553,
+    "delta": 0.0006,
+    "delta_se": 0.0003,
+    "folds_better": "11/15",
+    "features": [
+      "comp_per_period",
+      "comp_per_tenure",
+      "items_left"
+    ]
+  },
+  "stall": {
+    "auc": 0.8548,
+    "delta": 0.0001,
+    "delta_se": 0.0002,
+    "folds_better": "9/15",
+    "features": [
+      "gap_x_silent",
+      "prod_x_recent"
+    ]
+  },
+  "all_candidates": {
+    "auc": 0.8548,
+    "delta": 0.0001,
+    "delta_se": 0.0004,
+    "folds_better": "6/15",
+    "features": [
+      "room_comp_mean",
+      "room_score_mean",
+      "comp_vs_room",
+      "score_vs_room",
+      "comp_rank_room",
+      "comp_vs_cat",
+      "access_vs_room",
+      "rk_gap",
+      "rk_signed",
+      "rk_gap_room",
+      "comp_per_period",
+      "comp_per_tenure",
+      "items_left",
+      "gap_x_silent",
+      "prod_x_recent"
+    ]
+  },
+  "runtime_s": 37.2
+}
