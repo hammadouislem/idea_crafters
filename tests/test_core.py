@@ -1,0 +1,89 @@
+"""Unit tests for the leakage guard, dedupe, survival estimator and economics formulas."""
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from src import economics
+from src.checks import assert_no_leakage, enforce_cutoff
+from src.load import Split, dedupe_events
+from src.survival import km_table, retention_curve
+
+
+def _ts(s: str) -> pd.Timestamp:
+    return pd.Timestamp(s, tz="UTC")
+
+
+def _toy_split() -> Split:
+    subs = pd.DataFrame({"subscription_id": [1], "user_id": [10], "starts_at": [_ts("2026-01-01")],
+                         "expires_at": [_ts("2026-02-01")]})
+    t = {
+        "subscriptions": subs,
+        "users": pd.DataFrame({"user_id": [10], "created_at": [_ts("2025-12-01")]}),
+        "analytics_events": pd.DataFrame({"user_id": [10, 10], "created_at": [_ts("2026-01-15"), _ts("2026-02-01")]}),
+        "quiz_attempts": pd.DataFrame({"user_id": [10], "started_at": [_ts("2026-01-10")],
+                                       "completed_at": pd.Series([pd.NaT], dtype="datetime64[ns, UTC]")}),
+        "student_room_progress": pd.DataFrame({"user_id": [10], "last_accessed_at": [_ts("2026-01-31")]}),
+        "payments": pd.DataFrame({"subscription_id": [1], "paid_at": [_ts("2026-01-01")], "failed_at": pd.Series([pd.NaT], dtype="datetime64[ns, UTC]")}),
+        "subscription_renewals": pd.DataFrame({"subscription_id": [1], "starts_at": [_ts("2026-03-01")],
+                                               "paid_at": pd.Series([pd.NaT], dtype="datetime64[ns, UTC]")}),
+    }
+    return Split(name="toy", tables=t)
+
+
+def test_cutoff_drops_rows_at_or_after_expiry() -> None:
+    sp = _toy_split()
+    rep = enforce_cutoff(sp)
+    assert rep["analytics_events.created_at"] == 1  # event exactly AT expires_at is dropped
+    assert rep["subscription_renewals.starts_at"] == 1
+    assert len(sp["analytics_events"]) == 1
+    assert_no_leakage(sp)
+
+
+def test_dedupe_ignores_event_id() -> None:
+    ev = pd.DataFrame({"event_id": [1, 2, 3], "user_id": [5, 5, 5], "event_type": ["view", "view", "search"],
+                       "created_at": ["a", "a", "a"]})
+    out, n = dedupe_events(ev)
+    assert n == 1 and len(out) == 2
+
+
+def test_km_matches_hand_computation() -> None:
+    # 4 students: churn at 1, churn at 2, censored at 2, censored at 3
+    tab = km_table(pd.Series([1, 2, 2, 3]), pd.Series([1, 1, 0, 0]))
+    assert tab.loc[0, "retention"] == pytest.approx(3 / 4)
+    assert tab.loc[1, "retention"] == pytest.approx(2 / 3)
+    assert tab.loc[1, "survival"] == pytest.approx(0.5)
+
+
+def test_expected_periods_constant_retention() -> None:
+    r = 0.6
+    E = economics.expected_periods([r], r, horizon=500)
+    assert E == pytest.approx(1 / (1 - r), rel=1e-6)
+
+
+def test_viability_rules_and_break_even() -> None:
+    v = economics.evaluate(price=3500, ad_cost=2500, commission=0.25, online_share=0.0, r1=0.6,
+                           exp_periods=1 / (1 - 0.6))
+    assert v.net_take == pytest.approx(0.25)
+    assert v.payback_2p == pytest.approx(0.25 * 3500 * 1.6)
+    assert not v.pass_payback
+    # break-even constant retention: c P / (1 - r*) = 3 A
+    r_star = v.r_star_const
+    E_star = 1 / (1 - r_star)
+    assert 0.25 * 3500 * E_star == pytest.approx(3 * 2500)
+    # min price for payback
+    assert 0.25 * v.p_min_payback * 1.6 == pytest.approx(2500)
+
+
+def test_card_fee_reduces_take() -> None:
+    assert economics.net_take(0.25, 1.0) == pytest.approx(0.23)
+    assert economics.net_take(0.25, 0.5) == pytest.approx(0.24)
+
+
+def test_retention_curve_tail() -> None:
+    tab = km_table(pd.Series(np.r_[np.ones(50), np.full(50, 2), np.full(100, 5)]),
+                   pd.Series(np.r_[np.ones(100), np.zeros(100)]))
+    cur = retention_curve(tab)
+    assert cur["r1"] == pytest.approx(150 / 200)
+    assert cur["expected_periods"] > 1

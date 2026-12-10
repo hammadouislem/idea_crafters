@@ -1,0 +1,458 @@
+{
+  "shap_top": [
+    {
+      "feature": "own_completion",
+      "mean_abs_shap": 0.78377,
+      "direction": 0.90249,
+      "group": "learning"
+    },
+    {
+      "feature": "quiz_score_mean",
+      "mean_abs_shap": 0.37324,
+      "direction": -0.44487,
+      "group": "learning"
+    },
+    {
+      "feature": "own_days_since_access",
+      "mean_abs_shap": 0.22404,
+      "direction": -0.85585,
+      "group": "learning"
+    },
+    {
+      "feature": "own_completed_items",
+      "mean_abs_shap": 0.13646,
+      "direction": 0.62794,
+      "group": "learning"
+    },
+    {
+      "feature": "quiz_score_last",
+      "mean_abs_shap": 0.12797,
+      "direction": -0.65724,
+      "group": "learning"
+    },
+    {
+      "feature": "own_watch_hours",
+      "mean_abs_shap": 0.11535,
+      "direction": 0.43984,
+      "group": "learning"
+    },
+    {
+      "feature": "n_items",
+      "mean_abs_shap": 0.09251,
+      "direction": -0.40872,
+      "group": "context"
+    },
+    {
+      "feature": "te_teacher_id",
+      "mean_abs_shap": 0.09,
+      "direction": -0.67169,
+      "group": "context"
+    },
+    {
+      "feature": "own_watch_h_per_day",
+      "mean_abs_shap": 0.06592,
+      "direction": -0.11456,
+      "group": "learning"
+    },
+    {
+      "feature": "ev_last14",
+      "mean_abs_shap": 0.06531,
+      "direction": 0.75681,
+      "group": "engagement"
+    },
+    {
+      "feature": "category",
+      "mean_abs_shap": 0.06416,
+      "direction": NaN,
+      "group": "context"
+    },
+    {
+      "feature": "avg_rating",
+      "mean_abs_shap": 0.0614,
+      "direction": 0.75469,
+      "group": "context"
+    },
+    {
+      "feature": "ev_days_since_first",
+      "mean_abs_shap": 0.0559,
+      "direction": -0.20102,
+      "group": "engagement"
+    },
+    {
+      "feature": "ev_view",
+      "mean_abs_shap": 0.05521,
+      "direction": 0.42413,
+      "group": "engagement"
+    },
+    {
+      "feature": "account_age_days",
+      "mean_abs_shap": 0.05452,
+      "direction": 0.19489,
+      "group": "context"
+    },
+    {
+      "feature": "quiz_time_min_median",
+      "mean_abs_shap": 0.04939,
+      "direction": 0.84008,
+      "group": "learning"
+    },
+    {
+      "feature": "last_bad_pay_days_before_exp",
+      "mean_abs_shap": 0.04842,
+      "direction": 0.69584,
+      "group": "payments"
+    },
+    {
+      "feature": "first_processor",
+      "mean_abs_shap": 0.04558,
+      "direction": NaN,
+      "group": "payments"
+    },
+    {
+      "feature": "first_pay_days_from_start",
+      "mean_abs_shap": 0.04355,
+      "direction": -0.21821,
+      "group": "payments"
+    },
+    {
+      "feature": "ren_fail_share",
+      "mean_abs_shap": 0.03871,
+      "direction": -0.95708,
+      "group": "renewal_intent"
+    },
+    {
+      "feature": "ev_other_room_share",
+      "mean_abs_shap": 0.03769,
+      "direction": -0.37507,
+      "group": "engagement"
+    },
+    {
+      "feature": "ev_days_since_last",
+      "mean_abs_shap": 0.03631,
+      "direction": -0.58764,
+      "group": "engagement"
+    },
+    {
+      "feature": "te_wilaya_id",
+      "mean_abs_shap": 0.03528,
+      "direction": -0.19275,
+      "group": "context"
+    },
+    {
+      "feature": "te_room_id",
+      "mean_abs_shap": 0.03498,
+      "direction": -0.4929,
+      "group": "context"
+    },
+    {
+      "feature": "device_type",
+      "mean_abs_shap": 0.03425,
+      "direction": NaN,
+      "group": "context"
+    }
+  ],
+  "shap_groups": [
+    {
+      "group": "learning",
+      "mean_abs_shap": 1.96572
+    },
+    {
+      "group": "context",
+      "mean_abs_shap": 0.70389
+    },
+    {
+      "group": "engagement",
+      "mean_abs_shap": 0.60966
+    },
+    {
+      "group": "payments",
+      "mean_abs_shap": 0.26333
+    },
+    {
+      "group": "renewal_intent",
+      "mean_abs_shap": 0.15021
+    },
+    {
+      "group": "cross_room",
+      "mean_abs_shap": 0.04483
+    }
+  ],
+  "segment_gaps": [
+    {
+      "driver": "Own-room completion",
+      "feature": "own_completion",
+      "strong_label": "completion >= median",
+      "weak_label": "completion < median / missing",
+      "strong_rate": 0.5914,
+      "weak_rate": 0.2366,
+      "gap": 0.3548,
+      "weak_share": 0.5395,
+      "n_strong": 2085,
+      "n_weak": 2443
+    },
+    {
+      "driver": "Activity in last 14 days",
+      "feature": "ev_last14",
+      "strong_label": "active in last 14 days",
+      "weak_label": "silent last 14 days",
+      "strong_rate": 0.4531,
+      "weak_rate": 0.2238,
+      "gap": 0.2293,
+      "weak_share": 0.2319,
+      "n_strong": 3478,
+      "n_weak": 1050
+    },
+    {
+      "driver": "First-14-day activation",
+      "feature": "ev_first14",
+      "strong_label": "first 2 weeks >= median",
+      "weak_label": "first 2 weeks < median",
+      "strong_rate": 0.4187,
+      "weak_rate": 0.3737,
+      "gap": 0.045,
+      "weak_share": 0.4161,
+      "n_strong": 2644,
+      "n_weak": 1884
+    },
+    {
+      "driver": "Completed renewals",
+      "feature": "n_ren_completed",
+      "strong_label": ">= 1 renewal",
+      "weak_label": "never renewed",
+      "strong_rate": 0.4566,
+      "weak_rate": 0.3686,
+      "gap": 0.0881,
+      "weak_share": 0.6436,
+      "n_strong": 1614,
+      "n_weak": 2914
+    },
+    {
+      "driver": "Auto-renew",
+      "feature": "autorenew",
+      "strong_label": "auto-renew on",
+      "weak_label": "auto-renew off",
+      "strong_rate": 0.4142,
+      "weak_rate": 0.3976,
+      "gap": 0.0166,
+      "weak_share": 0.8571,
+      "n_strong": 647,
+      "n_weak": 3881
+    },
+    {
+      "driver": "Payment friction",
+      "feature": "pay_bad_share",
+      "strong_label": "no failed/rejected payment",
+      "weak_label": ">= 1 failed/rejected payment",
+      "strong_rate": 0.4062,
+      "weak_rate": 0.3877,
+      "gap": 0.0185,
+      "weak_share": 0.3372,
+      "n_strong": 3001,
+      "n_weak": 1527
+    },
+    {
+      "driver": "Cross-room activity",
+      "feature": "n_other_rooms",
+      "strong_label": "uses >= 1 other room",
+      "weak_label": "single room",
+      "strong_rate": 0.3996,
+      "weak_rate": 0.4002,
+      "gap": -0.0007,
+      "weak_share": 0.6009,
+      "n_strong": 1807,
+      "n_weak": 2721
+    },
+    {
+      "driver": "Quiz engagement",
+      "feature": "quiz_n",
+      "strong_label": "took a quiz",
+      "weak_label": "no quiz",
+      "strong_rate": 0.4677,
+      "weak_rate": 0.2958,
+      "gap": 0.1719,
+      "weak_share": 0.3942,
+      "n_strong": 2743,
+      "n_weak": 1785
+    },
+    {
+      "driver": "Live sessions",
+      "feature": "ev_live_join",
+      "strong_label": "joined a live",
+      "weak_label": "never joined a live",
+      "strong_rate": 0.4504,
+      "weak_rate": 0.3253,
+      "gap": 0.1251,
+      "weak_share": 0.4033,
+      "n_strong": 2702,
+      "n_weak": 1826
+    },
+    {
+      "driver": "Room retention quality",
+      "feature": "room_loo_rate",
+      "strong_label": "room in top half (cross-fitted renewal rate)",
+      "weak_label": "room in bottom half",
+      "strong_rate": 0.3918,
+      "weak_rate": 0.4104,
+      "gap": -0.0186,
+      "weak_share": 0.4364,
+      "n_strong": 2552,
+      "n_weak": 1976
+    }
+  ],
+  "actions": [
+    {
+      "id": "reengage",
+      "title": "Re-engagement in the final 14 days",
+      "driver": "Activity in last 14 days",
+      "lever": "product",
+      "what": "Trigger push/WhatsApp nudges + a teacher 'next chapter' message when a student is silent 7 days before expiry; use the Part A model score to target the 30% lowest-probability students.",
+      "closure": 0.35,
+      "observed_gap": 0.2293,
+      "weak_share": 0.2319,
+      "lift": 0.0186,
+      "scenario_1m": {
+        "r1": 0.6122,
+        "expected_periods": 4.722,
+        "ltv_multiple": 1.644,
+        "payback_ratio": 0.561,
+        "viable": false,
+        "r_star": 0.884
+      }
+    },
+    {
+      "id": "onboarding",
+      "title": "First-week activation",
+      "driver": "First-14-day activation",
+      "lever": "onboarding",
+      "what": "Guided first session: plan the first 3 videos + 1 quiz within 72h, streak reminders in week 1.",
+      "closure": 0.3,
+      "observed_gap": 0.045,
+      "weak_share": 0.4161,
+      "lift": 0.0056,
+      "scenario_1m": {
+        "r1": 0.5992,
+        "expected_periods": 4.516,
+        "ltv_multiple": 1.572,
+        "payback_ratio": 0.557,
+        "viable": false,
+        "r_star": 0.884
+      }
+    },
+    {
+      "id": "completion",
+      "title": "Completion path & progress goals",
+      "driver": "Own-room completion",
+      "lever": "content",
+      "what": "Chapter checklists, weekly progress goal tied to the bac calendar, teacher shout-outs at 25/50/75%.",
+      "closure": 0.25,
+      "observed_gap": 0.3548,
+      "weak_share": 0.5395,
+      "lift": 0.0479,
+      "scenario_1m": {
+        "r1": 0.6415,
+        "expected_periods": 5.243,
+        "ltv_multiple": 1.825,
+        "payback_ratio": 0.571,
+        "viable": false,
+        "r_star": 0.884
+      }
+    },
+    {
+      "id": "payment",
+      "title": "Remove offline receipt friction",
+      "driver": "Payment friction",
+      "lever": "payment",
+      "what": "AI receipt pre-check with instant feedback (photo quality, amount), 24h grace access while a receipt is reviewed, BaridiMob deep link for renewals.",
+      "closure": 0.4,
+      "observed_gap": 0.0185,
+      "weak_share": 0.3372,
+      "lift": 0.0025,
+      "scenario_1m": {
+        "r1": 0.5961,
+        "expected_periods": 4.469,
+        "ltv_multiple": 1.556,
+        "payback_ratio": 0.556,
+        "viable": false,
+        "r_star": 0.884
+      }
+    },
+    {
+      "id": "explore_rank",
+      "title": "Rank Explore by retention, not reviews",
+      "driver": "Room retention quality",
+      "lever": "explore",
+      "what": "Order Explore by each room's 2nd-period retention (shrunk), show it as a badge, and coach bottom-half teachers; marketplace students land in rooms that keep students.",
+      "closure": 0.25,
+      "observed_gap": -0.0186,
+      "weak_share": 0.4364,
+      "lift": -0.002,
+      "scenario_1m": {
+        "r1": 0.5916,
+        "expected_periods": 4.402,
+        "ltv_multiple": 1.532,
+        "payback_ratio": 0.554,
+        "viable": false,
+        "r_star": 0.884
+      }
+    },
+    {
+      "id": "quiz_live",
+      "title": "Weekly quiz + live-session habit",
+      "driver": "Quiz engagement",
+      "lever": "content",
+      "what": "One short graded quiz per chapter and a weekly live slot announced in-app; students without a quiz by day 10 get a 5-question warm-up.",
+      "closure": 0.25,
+      "observed_gap": 0.1719,
+      "weak_share": 0.3942,
+      "lift": 0.0169,
+      "scenario_1m": {
+        "r1": 0.6105,
+        "expected_periods": 4.694,
+        "ltv_multiple": 1.634,
+        "payback_ratio": 0.561,
+        "viable": false,
+        "r_star": 0.884
+      }
+    }
+  ],
+  "action_summary": {
+    "total_lift": 0.0895,
+    "scenarios": {
+      "today": {
+        "r1": 0.5936,
+        "expected_periods": 4.431,
+        "ltv_multiple": 1.542,
+        "payback_ratio": 0.555,
+        "viable": false,
+        "r_star": 0.884
+      },
+      "all_actions_1m": {
+        "r1": 0.6831,
+        "expected_periods": 6.15,
+        "ltv_multiple": 2.141,
+        "payback_ratio": 0.586,
+        "viable": false,
+        "r_star": 0.884
+      },
+      "bundle_3m_no_actions": {
+        "r1": 0.4962,
+        "expected_periods": 4.183,
+        "ltv_multiple": 3.744,
+        "payback_ratio": 1.339,
+        "viable": true,
+        "r_star": 0.7016,
+        "price": 9000
+      },
+      "bundle_3m_all_actions": {
+        "r1": 0.5857,
+        "expected_periods": 5.623,
+        "ltv_multiple": 5.033,
+        "payback_ratio": 1.419,
+        "viable": true,
+        "r_star": 0.7016,
+        "price": 9000
+      }
+    },
+    "payback_floor_price": 5027.0
+  }
+}
