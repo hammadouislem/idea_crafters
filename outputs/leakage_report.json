@@ -1,0 +1,26 @@
+{
+  "train": {
+    "analytics_events.created_at": 0,
+    "quiz_attempts.started_at": 0,
+    "quiz_attempts.completed_at": 0,
+    "student_room_progress.last_accessed_at": 0,
+    "payments.paid_at": 0,
+    "payments.failed_at": 0,
+    "subscription_renewals.starts_at": 0,
+    "subscription_renewals.paid_at": 0,
+    "users.created_after_start": 0,
+    "analytics_events_duplicates_dropped": 1122
+  },
+  "test": {
+    "analytics_events.created_at": 0,
+    "quiz_attempts.started_at": 0,
+    "quiz_attempts.completed_at": 0,
+    "student_room_progress.last_accessed_at": 0,
+    "payments.paid_at": 0,
+    "payments.failed_at": 0,
+    "subscription_renewals.starts_at": 0,
+    "subscription_renewals.paid_at": 0,
+    "users.created_after_start": 0,
+    "analytics_events_duplicates_dropped": 274
+  }
+}

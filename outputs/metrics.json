@@ -1,0 +1,56 @@
+{
+  "cv": "RepeatedStratifiedKFold(5 folds x 1 repeats, seed 42)",
+  "final_model": "LightGBM (5 seeds)",
+  "final_oof_auc": 0.8431,
+  "models": {
+    "lgb_full": {
+      "name": "lgb_full",
+      "model": "lgb",
+      "n_features": 113,
+      "fold_auc": [
+        0.8318,
+        0.8467,
+        0.8159,
+        0.861,
+        0.8633
+      ],
+      "auc_mean": 0.8437291765059399,
+      "auc_std": 0.0179086622446031,
+      "oof_auc_per_repeat": [
+        0.8431
+      ]
+    }
+  },
+  "lgb_params": {
+    "objective": "binary",
+    "learning_rate": 0.02,
+    "n_estimators": 600,
+    "num_leaves": 15,
+    "min_child_samples": 40,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 5.0,
+    "min_split_gain": 0.0,
+    "verbose": -1,
+    "random_state": 42,
+    "max_cat_to_onehot": 8,
+    "cat_smooth": 30,
+    "cat_l2": 10
+  },
+  "cb_params": {
+    "iterations": 1200,
+    "learning_rate": 0.03,
+    "depth": 5,
+    "l2_leaf_reg": 6,
+    "random_seed": 42,
+    "verbose": 0,
+    "allow_writing_files": false,
+    "thread_count": -1
+  },
+  "target_encoding_smoothing": 30.0,
+  "n_train": 4528,
+  "n_test": 1132,
+  "positive_rate": 0.4,
+  "runtime_s": 16.3
+}
