@@ -1,0 +1,6297 @@
+{
+  "assumptions": {
+    "ad_cost": 2500.0,
+    "ad_cost_range": [
+      1500.0,
+      4000.0
+    ],
+    "commission": 0.25,
+    "commission_range": [
+      0.2,
+      0.3
+    ],
+    "commission_teacher": 0.1,
+    "card_fee": 0.02,
+    "ltv_multiple": 3.0,
+    "payback_periods": 2
+  },
+  "online_share": 0.0681,
+  "retention": {
+    "r": [
+      0.5936,
+      0.7626,
+      0.8299,
+      0.8469,
+      0.8672,
+      0.8269
+    ],
+    "r1": 0.5936,
+    "tail_r": 0.8388,
+    "expected_periods": 4.431
+  },
+  "base_overall": {
+    "price": 3500.0,
+    "ad_cost": 2500.0,
+    "commission": 0.25,
+    "online_share": 0.06809201792881572,
+    "r1": 0.5936,
+    "expected_periods": 4.431264697921787,
+    "net_take": 0.2486381596414237,
+    "platform_ltv": 3856.235247813488,
+    "teacher_ltv": 11632.06983204469,
+    "ltv_multiple": 1.5424940991253953,
+    "payback_2p": 1386.8041992160047,
+    "pass_ltv": false,
+    "pass_payback": false,
+    "viable": false,
+    "r_star_const": 0.8839688588340022,
+    "r1_needed_payback": 1.8727919934567945,
+    "p_min_payback": 6309.47036715536,
+    "p_min_ltv": 6807.157321349607
+  },
+  "base_by_plan": {
+    "1m": {
+      "price": 3500.0,
+      "ad_cost": 2500.0,
+      "commission": 0.25,
+      "online_share": 0.06809201792881572,
+      "r1": 0.6199,
+      "expected_periods": 4.797,
+      "net_take": 0.2486381596414237,
+      "platform_ltv": 4174.510381299683,
+      "teacher_ltv": 12592.125,
+      "ltv_multiple": 1.6698041525198732,
+      "payback_2p": 1409.6913418109978,
+      "pass_ltv": false,
+      "pass_payback": false,
+      "viable": false,
+      "r_star_const": 0.8839688588340022,
+      "r1_needed_payback": 1.8727919934567945,
+      "p_min_payback": 6207.032518734972,
+      "p_min_ltv": 6288.162587303803,
+      "n": 3838
+    },
+    "3m": {
+      "price": 3000.0,
+      "ad_cost": 2500.0,
+      "commission": 0.25,
+      "online_share": 0.06809201792881572,
+      "r1": 0.4962,
+      "expected_periods": 4.182,
+      "net_take": 0.2486381596414237,
+      "platform_ltv": 3119.414350861302,
+      "teacher_ltv": 9409.5,
+      "ltv_multiple": 1.2477657403445208,
+      "payback_2p": 1116.0372433664943,
+      "pass_ltv": false,
+      "pass_payback": false,
+      "viable": false,
+      "r_star_const": 0.9005447361434306,
+      "r1_needed_payback": 2.351590659032927,
+      "p_min_payback": 6720.205839525987,
+      "p_min_ltv": 7212.892379554361,
+      "n": 417
+    },
+    "6m": {
+      "price": 7000.0,
+      "ad_cost": 2500.0,
+      "commission": 0.25,
+      "online_share": 0.06809201792881572,
+      "r1": 0.402,
+      "expected_periods": 4.426,
+      "net_take": 0.2486381596414237,
+      "platform_ltv": 7703.307462010589,
+      "teacher_ltv": 23236.5,
+      "ltv_multiple": 3.0813229848042356,
+      "payback_2p": 2440.134898720932,
+      "pass_ltv": true,
+      "pass_payback": false,
+      "viable": false,
+      "r_star_const": 0.7679377176680046,
+      "r1_needed_payback": 0.43639599672839724,
+      "p_min_payback": 7171.734648429943,
+      "p_min_ltv": 6815.254390261261,
+      "n": 273
+    }
+  },
+  "share_students_viable_base": 0.0364,
+  "share_students_payback_base": 0.0621,
+  "share_students_ltv_base": 0.0364,
+  "best_corner": {
+    "price": 3500.0,
+    "ad_cost": 1500.0,
+    "commission": 0.3,
+    "online_share": 0.06809201792881572,
+    "r1": 0.5936,
+    "expected_periods": 4.431264697921787,
+    "net_take": 0.29863815964142365,
+    "platform_ltv": 4631.7065699498,
+    "teacher_ltv": 10856.598509908377,
+    "ltv_multiple": 3.087804379966533,
+    "payback_2p": 1665.6841992160043,
+    "pass_ltv": true,
+    "pass_payback": true,
+    "viable": true,
+    "r_star_const": 0.7677258758344483,
+    "r1_needed_payback": 0.4350859551438988,
+    "p_min_payback": 3151.8579587121276,
+    "p_min_ltv": 3400.4744821670993
+  },
+  "share_students_viable_best_corner": 0.7008,
+  "stress": [
+    {
+      "discount": 0.0,
+      "r1": 0.5936,
+      "expected_periods": 4.431,
+      "ltv_multiple_base": 1.542,
+      "viable_base": false,
+      "ltv_multiple_best": 3.088,
+      "viable_best": true,
+      "p_min_base": 6807.0
+    },
+    {
+      "discount": 0.2,
+      "r1": 0.4749,
+      "expected_periods": 2.359,
+      "ltv_multiple_base": 0.821,
+      "viable_base": false,
+      "ltv_multiple_best": 1.644,
+      "viable_best": false,
+      "p_min_base": 12784.0
+    },
+    {
+      "discount": 0.3,
+      "r1": 0.4155,
+      "expected_periods": 1.954,
+      "ltv_multiple_base": 0.68,
+      "viable_base": false,
+      "ltv_multiple_best": 1.362,
+      "viable_best": false,
+      "p_min_base": 15437.0
+    }
+  ],
+  "teacher": {
+    "own_student_share": 0.9,
+    "marketplace_share": 0.75,
+    "own_student_ltv": 13958.0,
+    "marketplace_student_ltv": 11632.0,
+    "max_cannibalised_share": 0.8333,
+    "note": "An incremental marketplace student adds 75% x P x E to the teacher. A student the teacher would have brought anyway but who enters via Explore costs the teacher 15% x P x E. Net gain per Explore student >= 0 iff cannibalised share <= 0.75/0.90 = 83%. Attribution rule: a student who follows the teacher's referral link, or who already interacted with the teacher's room before the ad click, stays at 10%."
+  },
+  "grids": {
+    "overall": [
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.2,
+        "ltv_multiple": 2.054,
+        "payback_ratio": 0.739,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.21,
+        "ltv_multiple": 2.157,
+        "payback_ratio": 0.776,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.22,
+        "ltv_multiple": 2.261,
+        "payback_ratio": 0.813,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.23,
+        "ltv_multiple": 2.364,
+        "payback_ratio": 0.85,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.24,
+        "ltv_multiple": 2.467,
+        "payback_ratio": 0.887,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.25,
+        "ltv_multiple": 2.571,
+        "payback_ratio": 0.925,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.26,
+        "ltv_multiple": 2.674,
+        "payback_ratio": 0.962,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.27,
+        "ltv_multiple": 2.778,
+        "payback_ratio": 0.999,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.28,
+        "ltv_multiple": 2.881,
+        "payback_ratio": 1.036,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.29,
+        "ltv_multiple": 2.984,
+        "payback_ratio": 1.073,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.3,
+        "ltv_multiple": 3.088,
+        "payback_ratio": 1.11,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.2,
+        "ltv_multiple": 1.76,
+        "payback_ratio": 0.633,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.21,
+        "ltv_multiple": 1.849,
+        "payback_ratio": 0.665,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.22,
+        "ltv_multiple": 1.938,
+        "payback_ratio": 0.697,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.23,
+        "ltv_multiple": 2.026,
+        "payback_ratio": 0.729,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.24,
+        "ltv_multiple": 2.115,
+        "payback_ratio": 0.761,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.25,
+        "ltv_multiple": 2.204,
+        "payback_ratio": 0.792,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.26,
+        "ltv_multiple": 2.292,
+        "payback_ratio": 0.824,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.27,
+        "ltv_multiple": 2.381,
+        "payback_ratio": 0.856,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.28,
+        "ltv_multiple": 2.469,
+        "payback_ratio": 0.888,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.29,
+        "ltv_multiple": 2.558,
+        "payback_ratio": 0.92,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.3,
+        "ltv_multiple": 2.647,
+        "payback_ratio": 0.952,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.2,
+        "ltv_multiple": 1.54,
+        "payback_ratio": 0.554,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.21,
+        "ltv_multiple": 1.618,
+        "payback_ratio": 0.582,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.22,
+        "ltv_multiple": 1.695,
+        "payback_ratio": 0.61,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.23,
+        "ltv_multiple": 1.773,
+        "payback_ratio": 0.638,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.24,
+        "ltv_multiple": 1.851,
+        "payback_ratio": 0.666,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.25,
+        "ltv_multiple": 1.928,
+        "payback_ratio": 0.693,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.26,
+        "ltv_multiple": 2.006,
+        "payback_ratio": 0.721,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.27,
+        "ltv_multiple": 2.083,
+        "payback_ratio": 0.749,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.28,
+        "ltv_multiple": 2.161,
+        "payback_ratio": 0.777,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.29,
+        "ltv_multiple": 2.238,
+        "payback_ratio": 0.805,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.3,
+        "ltv_multiple": 2.316,
+        "payback_ratio": 0.833,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.2,
+        "ltv_multiple": 1.369,
+        "payback_ratio": 0.492,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.21,
+        "ltv_multiple": 1.438,
+        "payback_ratio": 0.517,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.22,
+        "ltv_multiple": 1.507,
+        "payback_ratio": 0.542,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.23,
+        "ltv_multiple": 1.576,
+        "payback_ratio": 0.567,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.24,
+        "ltv_multiple": 1.645,
+        "payback_ratio": 0.592,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.25,
+        "ltv_multiple": 1.714,
+        "payback_ratio": 0.616,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.26,
+        "ltv_multiple": 1.783,
+        "payback_ratio": 0.641,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.27,
+        "ltv_multiple": 1.852,
+        "payback_ratio": 0.666,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.28,
+        "ltv_multiple": 1.921,
+        "payback_ratio": 0.691,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.29,
+        "ltv_multiple": 1.99,
+        "payback_ratio": 0.716,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.3,
+        "ltv_multiple": 2.059,
+        "payback_ratio": 0.74,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.2,
+        "ltv_multiple": 1.232,
+        "payback_ratio": 0.443,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.21,
+        "ltv_multiple": 1.294,
+        "payback_ratio": 0.465,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.22,
+        "ltv_multiple": 1.356,
+        "payback_ratio": 0.488,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.23,
+        "ltv_multiple": 1.418,
+        "payback_ratio": 0.51,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.24,
+        "ltv_multiple": 1.48,
+        "payback_ratio": 0.532,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.25,
+        "ltv_multiple": 1.542,
+        "payback_ratio": 0.555,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.26,
+        "ltv_multiple": 1.605,
+        "payback_ratio": 0.577,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.27,
+        "ltv_multiple": 1.667,
+        "payback_ratio": 0.599,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.28,
+        "ltv_multiple": 1.729,
+        "payback_ratio": 0.622,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.29,
+        "ltv_multiple": 1.791,
+        "payback_ratio": 0.644,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.3,
+        "ltv_multiple": 1.853,
+        "payback_ratio": 0.666,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.2,
+        "ltv_multiple": 1.12,
+        "payback_ratio": 0.403,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.21,
+        "ltv_multiple": 1.177,
+        "payback_ratio": 0.423,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.22,
+        "ltv_multiple": 1.233,
+        "payback_ratio": 0.443,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.23,
+        "ltv_multiple": 1.289,
+        "payback_ratio": 0.464,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.24,
+        "ltv_multiple": 1.346,
+        "payback_ratio": 0.484,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.25,
+        "ltv_multiple": 1.402,
+        "payback_ratio": 0.504,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.26,
+        "ltv_multiple": 1.459,
+        "payback_ratio": 0.525,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.27,
+        "ltv_multiple": 1.515,
+        "payback_ratio": 0.545,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.28,
+        "ltv_multiple": 1.571,
+        "payback_ratio": 0.565,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.29,
+        "ltv_multiple": 1.628,
+        "payback_ratio": 0.585,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.3,
+        "ltv_multiple": 1.684,
+        "payback_ratio": 0.606,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.2,
+        "ltv_multiple": 1.027,
+        "payback_ratio": 0.369,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.21,
+        "ltv_multiple": 1.079,
+        "payback_ratio": 0.388,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.22,
+        "ltv_multiple": 1.13,
+        "payback_ratio": 0.406,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.23,
+        "ltv_multiple": 1.182,
+        "payback_ratio": 0.425,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.24,
+        "ltv_multiple": 1.234,
+        "payback_ratio": 0.444,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.25,
+        "ltv_multiple": 1.285,
+        "payback_ratio": 0.462,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.26,
+        "ltv_multiple": 1.337,
+        "payback_ratio": 0.481,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.27,
+        "ltv_multiple": 1.389,
+        "payback_ratio": 0.499,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.28,
+        "ltv_multiple": 1.441,
+        "payback_ratio": 0.518,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.29,
+        "ltv_multiple": 1.492,
+        "payback_ratio": 0.537,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.3,
+        "ltv_multiple": 1.544,
+        "payback_ratio": 0.555,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.2,
+        "ltv_multiple": 0.948,
+        "payback_ratio": 0.341,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.21,
+        "ltv_multiple": 0.996,
+        "payback_ratio": 0.358,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.22,
+        "ltv_multiple": 1.043,
+        "payback_ratio": 0.375,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.23,
+        "ltv_multiple": 1.091,
+        "payback_ratio": 0.392,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.24,
+        "ltv_multiple": 1.139,
+        "payback_ratio": 0.41,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.25,
+        "ltv_multiple": 1.187,
+        "payback_ratio": 0.427,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.26,
+        "ltv_multiple": 1.234,
+        "payback_ratio": 0.444,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.27,
+        "ltv_multiple": 1.282,
+        "payback_ratio": 0.461,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.28,
+        "ltv_multiple": 1.33,
+        "payback_ratio": 0.478,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.29,
+        "ltv_multiple": 1.377,
+        "payback_ratio": 0.495,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.3,
+        "ltv_multiple": 1.425,
+        "payback_ratio": 0.513,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.2,
+        "ltv_multiple": 0.88,
+        "payback_ratio": 0.317,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.21,
+        "ltv_multiple": 0.925,
+        "payback_ratio": 0.332,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.22,
+        "ltv_multiple": 0.969,
+        "payback_ratio": 0.348,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.23,
+        "ltv_multiple": 1.013,
+        "payback_ratio": 0.364,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.24,
+        "ltv_multiple": 1.057,
+        "payback_ratio": 0.38,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.25,
+        "ltv_multiple": 1.102,
+        "payback_ratio": 0.396,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.26,
+        "ltv_multiple": 1.146,
+        "payback_ratio": 0.412,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.27,
+        "ltv_multiple": 1.19,
+        "payback_ratio": 0.428,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.28,
+        "ltv_multiple": 1.235,
+        "payback_ratio": 0.444,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.29,
+        "ltv_multiple": 1.279,
+        "payback_ratio": 0.46,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.3,
+        "ltv_multiple": 1.323,
+        "payback_ratio": 0.476,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.2,
+        "ltv_multiple": 0.822,
+        "payback_ratio": 0.295,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.21,
+        "ltv_multiple": 0.863,
+        "payback_ratio": 0.31,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.22,
+        "ltv_multiple": 0.904,
+        "payback_ratio": 0.325,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.23,
+        "ltv_multiple": 0.946,
+        "payback_ratio": 0.34,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.24,
+        "ltv_multiple": 0.987,
+        "payback_ratio": 0.355,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.25,
+        "ltv_multiple": 1.028,
+        "payback_ratio": 0.37,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.26,
+        "ltv_multiple": 1.07,
+        "payback_ratio": 0.385,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.27,
+        "ltv_multiple": 1.111,
+        "payback_ratio": 0.4,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.28,
+        "ltv_multiple": 1.152,
+        "payback_ratio": 0.414,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.29,
+        "ltv_multiple": 1.194,
+        "payback_ratio": 0.429,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.3,
+        "ltv_multiple": 1.235,
+        "payback_ratio": 0.444,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.2,
+        "ltv_multiple": 0.77,
+        "payback_ratio": 0.277,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.21,
+        "ltv_multiple": 0.809,
+        "payback_ratio": 0.291,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.22,
+        "ltv_multiple": 0.848,
+        "payback_ratio": 0.305,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.23,
+        "ltv_multiple": 0.887,
+        "payback_ratio": 0.319,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.24,
+        "ltv_multiple": 0.925,
+        "payback_ratio": 0.333,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.25,
+        "ltv_multiple": 0.964,
+        "payback_ratio": 0.347,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.26,
+        "ltv_multiple": 1.003,
+        "payback_ratio": 0.361,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.27,
+        "ltv_multiple": 1.042,
+        "payback_ratio": 0.375,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.28,
+        "ltv_multiple": 1.08,
+        "payback_ratio": 0.389,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.29,
+        "ltv_multiple": 1.119,
+        "payback_ratio": 0.402,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.3,
+        "ltv_multiple": 1.158,
+        "payback_ratio": 0.416,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      }
+    ],
+    "overall_stress20": [
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.2,
+        "ltv_multiple": 1.094,
+        "payback_ratio": 0.684,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.21,
+        "ltv_multiple": 1.149,
+        "payback_ratio": 0.718,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.22,
+        "ltv_multiple": 1.204,
+        "payback_ratio": 0.752,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.23,
+        "ltv_multiple": 1.259,
+        "payback_ratio": 0.787,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.24,
+        "ltv_multiple": 1.314,
+        "payback_ratio": 0.821,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.25,
+        "ltv_multiple": 1.369,
+        "payback_ratio": 0.856,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.26,
+        "ltv_multiple": 1.424,
+        "payback_ratio": 0.89,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.27,
+        "ltv_multiple": 1.479,
+        "payback_ratio": 0.924,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.28,
+        "ltv_multiple": 1.534,
+        "payback_ratio": 0.959,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.29,
+        "ltv_multiple": 1.589,
+        "payback_ratio": 0.993,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.3,
+        "ltv_multiple": 1.644,
+        "payback_ratio": 1.028,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.2,
+        "ltv_multiple": 0.937,
+        "payback_ratio": 0.586,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.21,
+        "ltv_multiple": 0.985,
+        "payback_ratio": 0.615,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.22,
+        "ltv_multiple": 1.032,
+        "payback_ratio": 0.645,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.23,
+        "ltv_multiple": 1.079,
+        "payback_ratio": 0.674,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.24,
+        "ltv_multiple": 1.126,
+        "payback_ratio": 0.704,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.25,
+        "ltv_multiple": 1.173,
+        "payback_ratio": 0.733,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.26,
+        "ltv_multiple": 1.221,
+        "payback_ratio": 0.763,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.27,
+        "ltv_multiple": 1.268,
+        "payback_ratio": 0.792,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.28,
+        "ltv_multiple": 1.315,
+        "payback_ratio": 0.822,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.29,
+        "ltv_multiple": 1.362,
+        "payback_ratio": 0.851,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.3,
+        "ltv_multiple": 1.409,
+        "payback_ratio": 0.881,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.2,
+        "ltv_multiple": 0.82,
+        "payback_ratio": 0.513,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.21,
+        "ltv_multiple": 0.861,
+        "payback_ratio": 0.539,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.22,
+        "ltv_multiple": 0.903,
+        "payback_ratio": 0.564,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.23,
+        "ltv_multiple": 0.944,
+        "payback_ratio": 0.59,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.24,
+        "ltv_multiple": 0.985,
+        "payback_ratio": 0.616,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.25,
+        "ltv_multiple": 1.027,
+        "payback_ratio": 0.642,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.26,
+        "ltv_multiple": 1.068,
+        "payback_ratio": 0.668,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.27,
+        "ltv_multiple": 1.109,
+        "payback_ratio": 0.693,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.28,
+        "ltv_multiple": 1.151,
+        "payback_ratio": 0.719,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.29,
+        "ltv_multiple": 1.192,
+        "payback_ratio": 0.745,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.3,
+        "ltv_multiple": 1.233,
+        "payback_ratio": 0.771,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.2,
+        "ltv_multiple": 0.729,
+        "payback_ratio": 0.456,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.21,
+        "ltv_multiple": 0.766,
+        "payback_ratio": 0.479,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.22,
+        "ltv_multiple": 0.802,
+        "payback_ratio": 0.502,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.23,
+        "ltv_multiple": 0.839,
+        "payback_ratio": 0.525,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.24,
+        "ltv_multiple": 0.876,
+        "payback_ratio": 0.547,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.25,
+        "ltv_multiple": 0.913,
+        "payback_ratio": 0.57,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.26,
+        "ltv_multiple": 0.949,
+        "payback_ratio": 0.593,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.27,
+        "ltv_multiple": 0.986,
+        "payback_ratio": 0.616,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.28,
+        "ltv_multiple": 1.023,
+        "payback_ratio": 0.639,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.29,
+        "ltv_multiple": 1.059,
+        "payback_ratio": 0.662,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.3,
+        "ltv_multiple": 1.096,
+        "payback_ratio": 0.685,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.2,
+        "ltv_multiple": 0.656,
+        "payback_ratio": 0.41,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.21,
+        "ltv_multiple": 0.689,
+        "payback_ratio": 0.431,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.22,
+        "ltv_multiple": 0.722,
+        "payback_ratio": 0.451,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.23,
+        "ltv_multiple": 0.755,
+        "payback_ratio": 0.472,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.24,
+        "ltv_multiple": 0.788,
+        "payback_ratio": 0.493,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.25,
+        "ltv_multiple": 0.821,
+        "payback_ratio": 0.513,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.26,
+        "ltv_multiple": 0.854,
+        "payback_ratio": 0.534,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.27,
+        "ltv_multiple": 0.887,
+        "payback_ratio": 0.555,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.28,
+        "ltv_multiple": 0.92,
+        "payback_ratio": 0.575,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.29,
+        "ltv_multiple": 0.953,
+        "payback_ratio": 0.596,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.3,
+        "ltv_multiple": 0.986,
+        "payback_ratio": 0.617,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.2,
+        "ltv_multiple": 0.597,
+        "payback_ratio": 0.373,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.21,
+        "ltv_multiple": 0.627,
+        "payback_ratio": 0.392,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.22,
+        "ltv_multiple": 0.657,
+        "payback_ratio": 0.41,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.23,
+        "ltv_multiple": 0.687,
+        "payback_ratio": 0.429,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.24,
+        "ltv_multiple": 0.717,
+        "payback_ratio": 0.448,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.25,
+        "ltv_multiple": 0.747,
+        "payback_ratio": 0.467,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.26,
+        "ltv_multiple": 0.777,
+        "payback_ratio": 0.485,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.27,
+        "ltv_multiple": 0.807,
+        "payback_ratio": 0.504,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.28,
+        "ltv_multiple": 0.837,
+        "payback_ratio": 0.523,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.29,
+        "ltv_multiple": 0.867,
+        "payback_ratio": 0.542,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.3,
+        "ltv_multiple": 0.897,
+        "payback_ratio": 0.561,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.2,
+        "ltv_multiple": 0.547,
+        "payback_ratio": 0.342,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.21,
+        "ltv_multiple": 0.574,
+        "payback_ratio": 0.359,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.22,
+        "ltv_multiple": 0.602,
+        "payback_ratio": 0.376,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.23,
+        "ltv_multiple": 0.629,
+        "payback_ratio": 0.393,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.24,
+        "ltv_multiple": 0.657,
+        "payback_ratio": 0.411,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.25,
+        "ltv_multiple": 0.684,
+        "payback_ratio": 0.428,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.26,
+        "ltv_multiple": 0.712,
+        "payback_ratio": 0.445,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.27,
+        "ltv_multiple": 0.739,
+        "payback_ratio": 0.462,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.28,
+        "ltv_multiple": 0.767,
+        "payback_ratio": 0.479,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.29,
+        "ltv_multiple": 0.795,
+        "payback_ratio": 0.497,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.3,
+        "ltv_multiple": 0.822,
+        "payback_ratio": 0.514,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.2,
+        "ltv_multiple": 0.505,
+        "payback_ratio": 0.316,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.21,
+        "ltv_multiple": 0.53,
+        "payback_ratio": 0.331,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.22,
+        "ltv_multiple": 0.556,
+        "payback_ratio": 0.347,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.23,
+        "ltv_multiple": 0.581,
+        "payback_ratio": 0.363,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.24,
+        "ltv_multiple": 0.606,
+        "payback_ratio": 0.379,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.25,
+        "ltv_multiple": 0.632,
+        "payback_ratio": 0.395,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.26,
+        "ltv_multiple": 0.657,
+        "payback_ratio": 0.411,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.27,
+        "ltv_multiple": 0.683,
+        "payback_ratio": 0.427,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.28,
+        "ltv_multiple": 0.708,
+        "payback_ratio": 0.443,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.29,
+        "ltv_multiple": 0.733,
+        "payback_ratio": 0.458,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.3,
+        "ltv_multiple": 0.759,
+        "payback_ratio": 0.474,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.2,
+        "ltv_multiple": 0.469,
+        "payback_ratio": 0.293,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.21,
+        "ltv_multiple": 0.492,
+        "payback_ratio": 0.308,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.22,
+        "ltv_multiple": 0.516,
+        "payback_ratio": 0.322,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.23,
+        "ltv_multiple": 0.539,
+        "payback_ratio": 0.337,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.24,
+        "ltv_multiple": 0.563,
+        "payback_ratio": 0.352,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.25,
+        "ltv_multiple": 0.587,
+        "payback_ratio": 0.367,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.26,
+        "ltv_multiple": 0.61,
+        "payback_ratio": 0.381,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.27,
+        "ltv_multiple": 0.634,
+        "payback_ratio": 0.396,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.28,
+        "ltv_multiple": 0.657,
+        "payback_ratio": 0.411,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.29,
+        "ltv_multiple": 0.681,
+        "payback_ratio": 0.426,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.3,
+        "ltv_multiple": 0.705,
+        "payback_ratio": 0.44,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.2,
+        "ltv_multiple": 0.437,
+        "payback_ratio": 0.273,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.21,
+        "ltv_multiple": 0.459,
+        "payback_ratio": 0.287,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.22,
+        "ltv_multiple": 0.481,
+        "payback_ratio": 0.301,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.23,
+        "ltv_multiple": 0.504,
+        "payback_ratio": 0.315,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.24,
+        "ltv_multiple": 0.526,
+        "payback_ratio": 0.328,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.25,
+        "ltv_multiple": 0.548,
+        "payback_ratio": 0.342,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.26,
+        "ltv_multiple": 0.57,
+        "payback_ratio": 0.356,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.27,
+        "ltv_multiple": 0.592,
+        "payback_ratio": 0.37,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.28,
+        "ltv_multiple": 0.614,
+        "payback_ratio": 0.384,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.29,
+        "ltv_multiple": 0.636,
+        "payback_ratio": 0.397,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.3,
+        "ltv_multiple": 0.658,
+        "payback_ratio": 0.411,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.2,
+        "ltv_multiple": 0.41,
+        "payback_ratio": 0.256,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.21,
+        "ltv_multiple": 0.431,
+        "payback_ratio": 0.269,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.22,
+        "ltv_multiple": 0.451,
+        "payback_ratio": 0.282,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.23,
+        "ltv_multiple": 0.472,
+        "payback_ratio": 0.295,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.24,
+        "ltv_multiple": 0.493,
+        "payback_ratio": 0.308,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.25,
+        "ltv_multiple": 0.513,
+        "payback_ratio": 0.321,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.26,
+        "ltv_multiple": 0.534,
+        "payback_ratio": 0.334,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.27,
+        "ltv_multiple": 0.555,
+        "payback_ratio": 0.347,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.28,
+        "ltv_multiple": 0.575,
+        "payback_ratio": 0.36,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.29,
+        "ltv_multiple": 0.596,
+        "payback_ratio": 0.372,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.3,
+        "ltv_multiple": 0.617,
+        "payback_ratio": 0.385,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      }
+    ],
+    "1m": [
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.2,
+        "ltv_multiple": 2.223,
+        "payback_ratio": 0.751,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.21,
+        "ltv_multiple": 2.335,
+        "payback_ratio": 0.789,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.22,
+        "ltv_multiple": 2.447,
+        "payback_ratio": 0.826,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.23,
+        "ltv_multiple": 2.559,
+        "payback_ratio": 0.864,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.24,
+        "ltv_multiple": 2.671,
+        "payback_ratio": 0.902,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.25,
+        "ltv_multiple": 2.783,
+        "payback_ratio": 0.94,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.26,
+        "ltv_multiple": 2.895,
+        "payback_ratio": 0.978,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.27,
+        "ltv_multiple": 3.006,
+        "payback_ratio": 1.015,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.28,
+        "ltv_multiple": 3.118,
+        "payback_ratio": 1.053,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.29,
+        "ltv_multiple": 3.23,
+        "payback_ratio": 1.091,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.3,
+        "ltv_multiple": 3.342,
+        "payback_ratio": 1.129,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.2,
+        "ltv_multiple": 1.905,
+        "payback_ratio": 0.644,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.21,
+        "ltv_multiple": 2.001,
+        "payback_ratio": 0.676,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.22,
+        "ltv_multiple": 2.097,
+        "payback_ratio": 0.708,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.23,
+        "ltv_multiple": 2.193,
+        "payback_ratio": 0.741,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.24,
+        "ltv_multiple": 2.289,
+        "payback_ratio": 0.773,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.25,
+        "ltv_multiple": 2.385,
+        "payback_ratio": 0.806,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.26,
+        "ltv_multiple": 2.481,
+        "payback_ratio": 0.838,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.27,
+        "ltv_multiple": 2.577,
+        "payback_ratio": 0.87,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.28,
+        "ltv_multiple": 2.673,
+        "payback_ratio": 0.903,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.29,
+        "ltv_multiple": 2.769,
+        "payback_ratio": 0.935,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.3,
+        "ltv_multiple": 2.865,
+        "payback_ratio": 0.968,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.2,
+        "ltv_multiple": 1.667,
+        "payback_ratio": 0.563,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.21,
+        "ltv_multiple": 1.751,
+        "payback_ratio": 0.591,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.22,
+        "ltv_multiple": 1.835,
+        "payback_ratio": 0.62,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.23,
+        "ltv_multiple": 1.919,
+        "payback_ratio": 0.648,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.24,
+        "ltv_multiple": 2.003,
+        "payback_ratio": 0.676,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.25,
+        "ltv_multiple": 2.087,
+        "payback_ratio": 0.705,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.26,
+        "ltv_multiple": 2.171,
+        "payback_ratio": 0.733,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.27,
+        "ltv_multiple": 2.255,
+        "payback_ratio": 0.762,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.28,
+        "ltv_multiple": 2.339,
+        "payback_ratio": 0.79,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.29,
+        "ltv_multiple": 2.423,
+        "payback_ratio": 0.818,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.3,
+        "ltv_multiple": 2.507,
+        "payback_ratio": 0.847,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.2,
+        "ltv_multiple": 1.482,
+        "payback_ratio": 0.501,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.21,
+        "ltv_multiple": 1.557,
+        "payback_ratio": 0.526,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.22,
+        "ltv_multiple": 1.631,
+        "payback_ratio": 0.551,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.23,
+        "ltv_multiple": 1.706,
+        "payback_ratio": 0.576,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.24,
+        "ltv_multiple": 1.78,
+        "payback_ratio": 0.601,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.25,
+        "ltv_multiple": 1.855,
+        "payback_ratio": 0.627,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.26,
+        "ltv_multiple": 1.93,
+        "payback_ratio": 0.652,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.27,
+        "ltv_multiple": 2.004,
+        "payback_ratio": 0.677,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.28,
+        "ltv_multiple": 2.079,
+        "payback_ratio": 0.702,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.29,
+        "ltv_multiple": 2.153,
+        "payback_ratio": 0.727,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.3,
+        "ltv_multiple": 2.228,
+        "payback_ratio": 0.753,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.2,
+        "ltv_multiple": 1.334,
+        "payback_ratio": 0.45,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.21,
+        "ltv_multiple": 1.401,
+        "payback_ratio": 0.473,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.22,
+        "ltv_multiple": 1.468,
+        "payback_ratio": 0.496,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.23,
+        "ltv_multiple": 1.535,
+        "payback_ratio": 0.519,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.24,
+        "ltv_multiple": 1.602,
+        "payback_ratio": 0.541,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.25,
+        "ltv_multiple": 1.67,
+        "payback_ratio": 0.564,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.26,
+        "ltv_multiple": 1.737,
+        "payback_ratio": 0.587,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.27,
+        "ltv_multiple": 1.804,
+        "payback_ratio": 0.609,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.28,
+        "ltv_multiple": 1.871,
+        "payback_ratio": 0.632,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.29,
+        "ltv_multiple": 1.938,
+        "payback_ratio": 0.655,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.3,
+        "ltv_multiple": 2.005,
+        "payback_ratio": 0.677,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.2,
+        "ltv_multiple": 1.213,
+        "payback_ratio": 0.41,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.21,
+        "ltv_multiple": 1.274,
+        "payback_ratio": 0.43,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.22,
+        "ltv_multiple": 1.335,
+        "payback_ratio": 0.451,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.23,
+        "ltv_multiple": 1.396,
+        "payback_ratio": 0.471,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.24,
+        "ltv_multiple": 1.457,
+        "payback_ratio": 0.492,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.25,
+        "ltv_multiple": 1.518,
+        "payback_ratio": 0.513,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.26,
+        "ltv_multiple": 1.579,
+        "payback_ratio": 0.533,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.27,
+        "ltv_multiple": 1.64,
+        "payback_ratio": 0.554,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.28,
+        "ltv_multiple": 1.701,
+        "payback_ratio": 0.574,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.29,
+        "ltv_multiple": 1.762,
+        "payback_ratio": 0.595,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.3,
+        "ltv_multiple": 1.823,
+        "payback_ratio": 0.616,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.2,
+        "ltv_multiple": 1.112,
+        "payback_ratio": 0.375,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.21,
+        "ltv_multiple": 1.167,
+        "payback_ratio": 0.394,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.22,
+        "ltv_multiple": 1.223,
+        "payback_ratio": 0.413,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.23,
+        "ltv_multiple": 1.279,
+        "payback_ratio": 0.432,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.24,
+        "ltv_multiple": 1.335,
+        "payback_ratio": 0.451,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.25,
+        "ltv_multiple": 1.391,
+        "payback_ratio": 0.47,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.26,
+        "ltv_multiple": 1.447,
+        "payback_ratio": 0.489,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.27,
+        "ltv_multiple": 1.503,
+        "payback_ratio": 0.508,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.28,
+        "ltv_multiple": 1.559,
+        "payback_ratio": 0.527,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.29,
+        "ltv_multiple": 1.615,
+        "payback_ratio": 0.545,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.3,
+        "ltv_multiple": 1.671,
+        "payback_ratio": 0.564,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.2,
+        "ltv_multiple": 1.026,
+        "payback_ratio": 0.347,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.21,
+        "ltv_multiple": 1.078,
+        "payback_ratio": 0.364,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.22,
+        "ltv_multiple": 1.129,
+        "payback_ratio": 0.381,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.23,
+        "ltv_multiple": 1.181,
+        "payback_ratio": 0.399,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.24,
+        "ltv_multiple": 1.233,
+        "payback_ratio": 0.416,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.25,
+        "ltv_multiple": 1.284,
+        "payback_ratio": 0.434,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.26,
+        "ltv_multiple": 1.336,
+        "payback_ratio": 0.451,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.27,
+        "ltv_multiple": 1.388,
+        "payback_ratio": 0.469,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.28,
+        "ltv_multiple": 1.439,
+        "payback_ratio": 0.486,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.29,
+        "ltv_multiple": 1.491,
+        "payback_ratio": 0.504,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.3,
+        "ltv_multiple": 1.543,
+        "payback_ratio": 0.521,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.2,
+        "ltv_multiple": 0.953,
+        "payback_ratio": 0.322,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.21,
+        "ltv_multiple": 1.001,
+        "payback_ratio": 0.338,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.22,
+        "ltv_multiple": 1.049,
+        "payback_ratio": 0.354,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.23,
+        "ltv_multiple": 1.097,
+        "payback_ratio": 0.37,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.24,
+        "ltv_multiple": 1.145,
+        "payback_ratio": 0.387,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.25,
+        "ltv_multiple": 1.193,
+        "payback_ratio": 0.403,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.26,
+        "ltv_multiple": 1.241,
+        "payback_ratio": 0.419,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.27,
+        "ltv_multiple": 1.288,
+        "payback_ratio": 0.435,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.28,
+        "ltv_multiple": 1.336,
+        "payback_ratio": 0.451,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.29,
+        "ltv_multiple": 1.384,
+        "payback_ratio": 0.468,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.3,
+        "ltv_multiple": 1.432,
+        "payback_ratio": 0.484,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.2,
+        "ltv_multiple": 0.889,
+        "payback_ratio": 0.3,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.21,
+        "ltv_multiple": 0.934,
+        "payback_ratio": 0.315,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.22,
+        "ltv_multiple": 0.979,
+        "payback_ratio": 0.331,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.23,
+        "ltv_multiple": 1.024,
+        "payback_ratio": 0.346,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.24,
+        "ltv_multiple": 1.068,
+        "payback_ratio": 0.361,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.25,
+        "ltv_multiple": 1.113,
+        "payback_ratio": 0.376,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.26,
+        "ltv_multiple": 1.158,
+        "payback_ratio": 0.391,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.27,
+        "ltv_multiple": 1.203,
+        "payback_ratio": 0.406,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.28,
+        "ltv_multiple": 1.247,
+        "payback_ratio": 0.421,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.29,
+        "ltv_multiple": 1.292,
+        "payback_ratio": 0.436,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.3,
+        "ltv_multiple": 1.337,
+        "payback_ratio": 0.452,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.2,
+        "ltv_multiple": 0.834,
+        "payback_ratio": 0.282,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.21,
+        "ltv_multiple": 0.876,
+        "payback_ratio": 0.296,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.22,
+        "ltv_multiple": 0.918,
+        "payback_ratio": 0.31,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.23,
+        "ltv_multiple": 0.96,
+        "payback_ratio": 0.324,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.24,
+        "ltv_multiple": 1.002,
+        "payback_ratio": 0.338,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.25,
+        "ltv_multiple": 1.043,
+        "payback_ratio": 0.352,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.26,
+        "ltv_multiple": 1.085,
+        "payback_ratio": 0.367,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.27,
+        "ltv_multiple": 1.127,
+        "payback_ratio": 0.381,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.28,
+        "ltv_multiple": 1.169,
+        "payback_ratio": 0.395,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.29,
+        "ltv_multiple": 1.211,
+        "payback_ratio": 0.409,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.3,
+        "ltv_multiple": 1.253,
+        "payback_ratio": 0.423,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      }
+    ],
+    "3m": [
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.2,
+        "ltv_multiple": 1.662,
+        "payback_ratio": 0.594,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.21,
+        "ltv_multiple": 1.745,
+        "payback_ratio": 0.624,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.22,
+        "ltv_multiple": 1.829,
+        "payback_ratio": 0.654,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.23,
+        "ltv_multiple": 1.913,
+        "payback_ratio": 0.684,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.24,
+        "ltv_multiple": 1.996,
+        "payback_ratio": 0.714,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.25,
+        "ltv_multiple": 2.08,
+        "payback_ratio": 0.744,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.26,
+        "ltv_multiple": 2.164,
+        "payback_ratio": 0.774,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.27,
+        "ltv_multiple": 2.247,
+        "payback_ratio": 0.804,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.28,
+        "ltv_multiple": 2.331,
+        "payback_ratio": 0.834,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.29,
+        "ltv_multiple": 2.414,
+        "payback_ratio": 0.864,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.3,
+        "ltv_multiple": 2.498,
+        "payback_ratio": 0.894,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.2,
+        "ltv_multiple": 1.424,
+        "payback_ratio": 0.509,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.21,
+        "ltv_multiple": 1.496,
+        "payback_ratio": 0.535,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.22,
+        "ltv_multiple": 1.568,
+        "payback_ratio": 0.561,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.23,
+        "ltv_multiple": 1.639,
+        "payback_ratio": 0.586,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.24,
+        "ltv_multiple": 1.711,
+        "payback_ratio": 0.612,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.25,
+        "ltv_multiple": 1.783,
+        "payback_ratio": 0.638,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.26,
+        "ltv_multiple": 1.854,
+        "payback_ratio": 0.663,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.27,
+        "ltv_multiple": 1.926,
+        "payback_ratio": 0.689,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.28,
+        "ltv_multiple": 1.998,
+        "payback_ratio": 0.715,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.29,
+        "ltv_multiple": 2.07,
+        "payback_ratio": 0.74,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.3,
+        "ltv_multiple": 2.141,
+        "payback_ratio": 0.766,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.2,
+        "ltv_multiple": 1.246,
+        "payback_ratio": 0.446,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.21,
+        "ltv_multiple": 1.309,
+        "payback_ratio": 0.468,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.22,
+        "ltv_multiple": 1.372,
+        "payback_ratio": 0.491,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.23,
+        "ltv_multiple": 1.434,
+        "payback_ratio": 0.513,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.24,
+        "ltv_multiple": 1.497,
+        "payback_ratio": 0.536,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.25,
+        "ltv_multiple": 1.56,
+        "payback_ratio": 0.558,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.26,
+        "ltv_multiple": 1.623,
+        "payback_ratio": 0.58,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.27,
+        "ltv_multiple": 1.685,
+        "payback_ratio": 0.603,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.28,
+        "ltv_multiple": 1.748,
+        "payback_ratio": 0.625,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.29,
+        "ltv_multiple": 1.811,
+        "payback_ratio": 0.648,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.3,
+        "ltv_multiple": 1.874,
+        "payback_ratio": 0.67,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.2,
+        "ltv_multiple": 1.108,
+        "payback_ratio": 0.396,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.21,
+        "ltv_multiple": 1.164,
+        "payback_ratio": 0.416,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.22,
+        "ltv_multiple": 1.219,
+        "payback_ratio": 0.436,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.23,
+        "ltv_multiple": 1.275,
+        "payback_ratio": 0.456,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.24,
+        "ltv_multiple": 1.331,
+        "payback_ratio": 0.476,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.25,
+        "ltv_multiple": 1.387,
+        "payback_ratio": 0.496,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.26,
+        "ltv_multiple": 1.442,
+        "payback_ratio": 0.516,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.27,
+        "ltv_multiple": 1.498,
+        "payback_ratio": 0.536,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.28,
+        "ltv_multiple": 1.554,
+        "payback_ratio": 0.556,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.29,
+        "ltv_multiple": 1.61,
+        "payback_ratio": 0.576,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.3,
+        "ltv_multiple": 1.665,
+        "payback_ratio": 0.596,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.2,
+        "ltv_multiple": 0.997,
+        "payback_ratio": 0.357,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.21,
+        "ltv_multiple": 1.047,
+        "payback_ratio": 0.375,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.22,
+        "ltv_multiple": 1.097,
+        "payback_ratio": 0.393,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.23,
+        "ltv_multiple": 1.148,
+        "payback_ratio": 0.411,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.24,
+        "ltv_multiple": 1.198,
+        "payback_ratio": 0.428,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.25,
+        "ltv_multiple": 1.248,
+        "payback_ratio": 0.446,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.26,
+        "ltv_multiple": 1.298,
+        "payback_ratio": 0.464,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.27,
+        "ltv_multiple": 1.348,
+        "payback_ratio": 0.482,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.28,
+        "ltv_multiple": 1.399,
+        "payback_ratio": 0.5,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.29,
+        "ltv_multiple": 1.449,
+        "payback_ratio": 0.518,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.3,
+        "ltv_multiple": 1.499,
+        "payback_ratio": 0.536,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.2,
+        "ltv_multiple": 0.906,
+        "payback_ratio": 0.324,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.21,
+        "ltv_multiple": 0.952,
+        "payback_ratio": 0.341,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.22,
+        "ltv_multiple": 0.998,
+        "payback_ratio": 0.357,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.23,
+        "ltv_multiple": 1.043,
+        "payback_ratio": 0.373,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.24,
+        "ltv_multiple": 1.089,
+        "payback_ratio": 0.39,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.25,
+        "ltv_multiple": 1.134,
+        "payback_ratio": 0.406,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.26,
+        "ltv_multiple": 1.18,
+        "payback_ratio": 0.422,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.27,
+        "ltv_multiple": 1.226,
+        "payback_ratio": 0.438,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.28,
+        "ltv_multiple": 1.271,
+        "payback_ratio": 0.455,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.29,
+        "ltv_multiple": 1.317,
+        "payback_ratio": 0.471,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.3,
+        "ltv_multiple": 1.363,
+        "payback_ratio": 0.487,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.2,
+        "ltv_multiple": 0.831,
+        "payback_ratio": 0.297,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.21,
+        "ltv_multiple": 0.873,
+        "payback_ratio": 0.312,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.22,
+        "ltv_multiple": 0.914,
+        "payback_ratio": 0.327,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.23,
+        "ltv_multiple": 0.956,
+        "payback_ratio": 0.342,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.24,
+        "ltv_multiple": 0.998,
+        "payback_ratio": 0.357,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.25,
+        "ltv_multiple": 1.04,
+        "payback_ratio": 0.372,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.26,
+        "ltv_multiple": 1.082,
+        "payback_ratio": 0.387,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.27,
+        "ltv_multiple": 1.124,
+        "payback_ratio": 0.402,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.28,
+        "ltv_multiple": 1.165,
+        "payback_ratio": 0.417,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.29,
+        "ltv_multiple": 1.207,
+        "payback_ratio": 0.432,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.3,
+        "ltv_multiple": 1.249,
+        "payback_ratio": 0.447,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.2,
+        "ltv_multiple": 0.767,
+        "payback_ratio": 0.274,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.21,
+        "ltv_multiple": 0.806,
+        "payback_ratio": 0.288,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.22,
+        "ltv_multiple": 0.844,
+        "payback_ratio": 0.302,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.23,
+        "ltv_multiple": 0.883,
+        "payback_ratio": 0.316,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.24,
+        "ltv_multiple": 0.921,
+        "payback_ratio": 0.33,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.25,
+        "ltv_multiple": 0.96,
+        "payback_ratio": 0.343,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.26,
+        "ltv_multiple": 0.999,
+        "payback_ratio": 0.357,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.27,
+        "ltv_multiple": 1.037,
+        "payback_ratio": 0.371,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.28,
+        "ltv_multiple": 1.076,
+        "payback_ratio": 0.385,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.29,
+        "ltv_multiple": 1.114,
+        "payback_ratio": 0.399,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.3,
+        "ltv_multiple": 1.153,
+        "payback_ratio": 0.412,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.2,
+        "ltv_multiple": 0.712,
+        "payback_ratio": 0.255,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.21,
+        "ltv_multiple": 0.748,
+        "payback_ratio": 0.268,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.22,
+        "ltv_multiple": 0.784,
+        "payback_ratio": 0.28,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.23,
+        "ltv_multiple": 0.82,
+        "payback_ratio": 0.293,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.24,
+        "ltv_multiple": 0.856,
+        "payback_ratio": 0.306,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.25,
+        "ltv_multiple": 0.891,
+        "payback_ratio": 0.319,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.26,
+        "ltv_multiple": 0.927,
+        "payback_ratio": 0.332,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.27,
+        "ltv_multiple": 0.963,
+        "payback_ratio": 0.345,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.28,
+        "ltv_multiple": 0.999,
+        "payback_ratio": 0.357,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.29,
+        "ltv_multiple": 1.035,
+        "payback_ratio": 0.37,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.3,
+        "ltv_multiple": 1.071,
+        "payback_ratio": 0.383,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.2,
+        "ltv_multiple": 0.665,
+        "payback_ratio": 0.238,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.21,
+        "ltv_multiple": 0.698,
+        "payback_ratio": 0.25,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.22,
+        "ltv_multiple": 0.732,
+        "payback_ratio": 0.262,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.23,
+        "ltv_multiple": 0.765,
+        "payback_ratio": 0.274,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.24,
+        "ltv_multiple": 0.798,
+        "payback_ratio": 0.286,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.25,
+        "ltv_multiple": 0.832,
+        "payback_ratio": 0.298,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.26,
+        "ltv_multiple": 0.865,
+        "payback_ratio": 0.31,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.27,
+        "ltv_multiple": 0.899,
+        "payback_ratio": 0.322,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.28,
+        "ltv_multiple": 0.932,
+        "payback_ratio": 0.334,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.29,
+        "ltv_multiple": 0.966,
+        "payback_ratio": 0.345,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.3,
+        "ltv_multiple": 0.999,
+        "payback_ratio": 0.357,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.2,
+        "ltv_multiple": 0.623,
+        "payback_ratio": 0.223,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.21,
+        "ltv_multiple": 0.654,
+        "payback_ratio": 0.234,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.22,
+        "ltv_multiple": 0.686,
+        "payback_ratio": 0.245,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.23,
+        "ltv_multiple": 0.717,
+        "payback_ratio": 0.257,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.24,
+        "ltv_multiple": 0.749,
+        "payback_ratio": 0.268,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.25,
+        "ltv_multiple": 0.78,
+        "payback_ratio": 0.279,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.26,
+        "ltv_multiple": 0.811,
+        "payback_ratio": 0.29,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.27,
+        "ltv_multiple": 0.843,
+        "payback_ratio": 0.301,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.28,
+        "ltv_multiple": 0.874,
+        "payback_ratio": 0.313,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.29,
+        "ltv_multiple": 0.905,
+        "payback_ratio": 0.324,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.3,
+        "ltv_multiple": 0.937,
+        "payback_ratio": 0.335,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      }
+    ],
+    "6m": [
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.2,
+        "ltv_multiple": 4.104,
+        "payback_ratio": 1.3,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.21,
+        "ltv_multiple": 4.31,
+        "payback_ratio": 1.365,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.22,
+        "ltv_multiple": 4.517,
+        "payback_ratio": 1.43,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.23,
+        "ltv_multiple": 4.723,
+        "payback_ratio": 1.496,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.24,
+        "ltv_multiple": 4.93,
+        "payback_ratio": 1.561,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.25,
+        "ltv_multiple": 5.136,
+        "payback_ratio": 1.627,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.26,
+        "ltv_multiple": 5.343,
+        "payback_ratio": 1.692,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.27,
+        "ltv_multiple": 5.55,
+        "payback_ratio": 1.758,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.28,
+        "ltv_multiple": 5.756,
+        "payback_ratio": 1.823,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.29,
+        "ltv_multiple": 5.963,
+        "payback_ratio": 1.888,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 1500.0,
+        "commission": 0.3,
+        "ltv_multiple": 6.169,
+        "payback_ratio": 1.954,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.2,
+        "ltv_multiple": 3.517,
+        "payback_ratio": 1.114,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.21,
+        "ltv_multiple": 3.694,
+        "payback_ratio": 1.17,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.22,
+        "ltv_multiple": 3.871,
+        "payback_ratio": 1.226,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.23,
+        "ltv_multiple": 4.049,
+        "payback_ratio": 1.282,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.24,
+        "ltv_multiple": 4.226,
+        "payback_ratio": 1.338,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.25,
+        "ltv_multiple": 4.403,
+        "payback_ratio": 1.394,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.26,
+        "ltv_multiple": 4.58,
+        "payback_ratio": 1.45,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.27,
+        "ltv_multiple": 4.757,
+        "payback_ratio": 1.507,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.28,
+        "ltv_multiple": 4.934,
+        "payback_ratio": 1.563,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.29,
+        "ltv_multiple": 5.111,
+        "payback_ratio": 1.619,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 1750.0,
+        "commission": 0.3,
+        "ltv_multiple": 5.288,
+        "payback_ratio": 1.675,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.2,
+        "ltv_multiple": 3.078,
+        "payback_ratio": 0.975,
+        "viable": false,
+        "pass_ltv": true,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.21,
+        "ltv_multiple": 3.233,
+        "payback_ratio": 1.024,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.22,
+        "ltv_multiple": 3.388,
+        "payback_ratio": 1.073,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.23,
+        "ltv_multiple": 3.542,
+        "payback_ratio": 1.122,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.24,
+        "ltv_multiple": 3.697,
+        "payback_ratio": 1.171,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.25,
+        "ltv_multiple": 3.852,
+        "payback_ratio": 1.22,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.26,
+        "ltv_multiple": 4.007,
+        "payback_ratio": 1.269,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.27,
+        "ltv_multiple": 4.162,
+        "payback_ratio": 1.318,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.28,
+        "ltv_multiple": 4.317,
+        "payback_ratio": 1.367,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.29,
+        "ltv_multiple": 4.472,
+        "payback_ratio": 1.416,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 2000.0,
+        "commission": 0.3,
+        "ltv_multiple": 4.627,
+        "payback_ratio": 1.465,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.2,
+        "ltv_multiple": 2.736,
+        "payback_ratio": 0.866,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.21,
+        "ltv_multiple": 2.873,
+        "payback_ratio": 0.91,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.22,
+        "ltv_multiple": 3.011,
+        "payback_ratio": 0.954,
+        "viable": false,
+        "pass_ltv": true,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.23,
+        "ltv_multiple": 3.149,
+        "payback_ratio": 0.997,
+        "viable": false,
+        "pass_ltv": true,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.24,
+        "ltv_multiple": 3.287,
+        "payback_ratio": 1.041,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.25,
+        "ltv_multiple": 3.424,
+        "payback_ratio": 1.085,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.26,
+        "ltv_multiple": 3.562,
+        "payback_ratio": 1.128,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.27,
+        "ltv_multiple": 3.7,
+        "payback_ratio": 1.172,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.28,
+        "ltv_multiple": 3.837,
+        "payback_ratio": 1.215,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.29,
+        "ltv_multiple": 3.975,
+        "payback_ratio": 1.259,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 2250.0,
+        "commission": 0.3,
+        "ltv_multiple": 4.113,
+        "payback_ratio": 1.303,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.2,
+        "ltv_multiple": 2.462,
+        "payback_ratio": 0.78,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.21,
+        "ltv_multiple": 2.586,
+        "payback_ratio": 0.819,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.22,
+        "ltv_multiple": 2.71,
+        "payback_ratio": 0.858,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.23,
+        "ltv_multiple": 2.834,
+        "payback_ratio": 0.898,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.24,
+        "ltv_multiple": 2.958,
+        "payback_ratio": 0.937,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.25,
+        "ltv_multiple": 3.082,
+        "payback_ratio": 0.976,
+        "viable": false,
+        "pass_ltv": true,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.26,
+        "ltv_multiple": 3.206,
+        "payback_ratio": 1.015,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.27,
+        "ltv_multiple": 3.33,
+        "payback_ratio": 1.055,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.28,
+        "ltv_multiple": 3.454,
+        "payback_ratio": 1.094,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.29,
+        "ltv_multiple": 3.578,
+        "payback_ratio": 1.133,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 2500.0,
+        "commission": 0.3,
+        "ltv_multiple": 3.702,
+        "payback_ratio": 1.172,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.2,
+        "ltv_multiple": 2.238,
+        "payback_ratio": 0.709,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.21,
+        "ltv_multiple": 2.351,
+        "payback_ratio": 0.745,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.22,
+        "ltv_multiple": 2.464,
+        "payback_ratio": 0.78,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.23,
+        "ltv_multiple": 2.576,
+        "payback_ratio": 0.816,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.24,
+        "ltv_multiple": 2.689,
+        "payback_ratio": 0.852,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.25,
+        "ltv_multiple": 2.802,
+        "payback_ratio": 0.887,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.26,
+        "ltv_multiple": 2.914,
+        "payback_ratio": 0.923,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.27,
+        "ltv_multiple": 3.027,
+        "payback_ratio": 0.959,
+        "viable": false,
+        "pass_ltv": true,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.28,
+        "ltv_multiple": 3.14,
+        "payback_ratio": 0.994,
+        "viable": false,
+        "pass_ltv": true,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.29,
+        "ltv_multiple": 3.252,
+        "payback_ratio": 1.03,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 2750.0,
+        "commission": 0.3,
+        "ltv_multiple": 3.365,
+        "payback_ratio": 1.066,
+        "viable": true,
+        "pass_ltv": true,
+        "pass_payback": true
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.2,
+        "ltv_multiple": 2.052,
+        "payback_ratio": 0.65,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.21,
+        "ltv_multiple": 2.155,
+        "payback_ratio": 0.683,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.22,
+        "ltv_multiple": 2.258,
+        "payback_ratio": 0.715,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.23,
+        "ltv_multiple": 2.362,
+        "payback_ratio": 0.748,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.24,
+        "ltv_multiple": 2.465,
+        "payback_ratio": 0.781,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.25,
+        "ltv_multiple": 2.568,
+        "payback_ratio": 0.813,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.26,
+        "ltv_multiple": 2.672,
+        "payback_ratio": 0.846,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.27,
+        "ltv_multiple": 2.775,
+        "payback_ratio": 0.879,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.28,
+        "ltv_multiple": 2.878,
+        "payback_ratio": 0.912,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.29,
+        "ltv_multiple": 2.981,
+        "payback_ratio": 0.944,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3000.0,
+        "commission": 0.3,
+        "ltv_multiple": 3.085,
+        "payback_ratio": 0.977,
+        "viable": false,
+        "pass_ltv": true,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.2,
+        "ltv_multiple": 1.894,
+        "payback_ratio": 0.6,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.21,
+        "ltv_multiple": 1.989,
+        "payback_ratio": 0.63,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.22,
+        "ltv_multiple": 2.085,
+        "payback_ratio": 0.66,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.23,
+        "ltv_multiple": 2.18,
+        "payback_ratio": 0.69,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.24,
+        "ltv_multiple": 2.275,
+        "payback_ratio": 0.721,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.25,
+        "ltv_multiple": 2.371,
+        "payback_ratio": 0.751,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.26,
+        "ltv_multiple": 2.466,
+        "payback_ratio": 0.781,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.27,
+        "ltv_multiple": 2.561,
+        "payback_ratio": 0.811,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.28,
+        "ltv_multiple": 2.657,
+        "payback_ratio": 0.841,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.29,
+        "ltv_multiple": 2.752,
+        "payback_ratio": 0.872,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3250.0,
+        "commission": 0.3,
+        "ltv_multiple": 2.847,
+        "payback_ratio": 0.902,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.2,
+        "ltv_multiple": 1.759,
+        "payback_ratio": 0.557,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.21,
+        "ltv_multiple": 1.847,
+        "payback_ratio": 0.585,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.22,
+        "ltv_multiple": 1.936,
+        "payback_ratio": 0.613,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.23,
+        "ltv_multiple": 2.024,
+        "payback_ratio": 0.641,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.24,
+        "ltv_multiple": 2.113,
+        "payback_ratio": 0.669,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.25,
+        "ltv_multiple": 2.201,
+        "payback_ratio": 0.697,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.26,
+        "ltv_multiple": 2.29,
+        "payback_ratio": 0.725,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.27,
+        "ltv_multiple": 2.378,
+        "payback_ratio": 0.753,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.28,
+        "ltv_multiple": 2.467,
+        "payback_ratio": 0.781,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.29,
+        "ltv_multiple": 2.555,
+        "payback_ratio": 0.809,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3500.0,
+        "commission": 0.3,
+        "ltv_multiple": 2.644,
+        "payback_ratio": 0.837,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.2,
+        "ltv_multiple": 1.641,
+        "payback_ratio": 0.52,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.21,
+        "ltv_multiple": 1.724,
+        "payback_ratio": 0.546,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.22,
+        "ltv_multiple": 1.807,
+        "payback_ratio": 0.572,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.23,
+        "ltv_multiple": 1.889,
+        "payback_ratio": 0.598,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.24,
+        "ltv_multiple": 1.972,
+        "payback_ratio": 0.625,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.25,
+        "ltv_multiple": 2.055,
+        "payback_ratio": 0.651,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.26,
+        "ltv_multiple": 2.137,
+        "payback_ratio": 0.677,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.27,
+        "ltv_multiple": 2.22,
+        "payback_ratio": 0.703,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.28,
+        "ltv_multiple": 2.302,
+        "payback_ratio": 0.729,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.29,
+        "ltv_multiple": 2.385,
+        "payback_ratio": 0.755,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 3750.0,
+        "commission": 0.3,
+        "ltv_multiple": 2.468,
+        "payback_ratio": 0.782,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.2,
+        "ltv_multiple": 1.539,
+        "payback_ratio": 0.487,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.21,
+        "ltv_multiple": 1.616,
+        "payback_ratio": 0.512,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.22,
+        "ltv_multiple": 1.694,
+        "payback_ratio": 0.536,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.23,
+        "ltv_multiple": 1.771,
+        "payback_ratio": 0.561,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.24,
+        "ltv_multiple": 1.849,
+        "payback_ratio": 0.585,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.25,
+        "ltv_multiple": 1.926,
+        "payback_ratio": 0.61,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.26,
+        "ltv_multiple": 2.004,
+        "payback_ratio": 0.635,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.27,
+        "ltv_multiple": 2.081,
+        "payback_ratio": 0.659,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.28,
+        "ltv_multiple": 2.159,
+        "payback_ratio": 0.684,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.29,
+        "ltv_multiple": 2.236,
+        "payback_ratio": 0.708,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      },
+      {
+        "ad_cost": 4000.0,
+        "commission": 0.3,
+        "ltv_multiple": 2.314,
+        "payback_ratio": 0.733,
+        "viable": false,
+        "pass_ltv": false,
+        "pass_payback": false
+      }
+    ]
+  },
+  "segments": [
+    {
+      "segment": "plan",
+      "value": "1m",
+      "n": 3838,
+      "label_rate": 0.4039,
+      "r1": 0.6199,
+      "expected_periods": 4.797,
+      "median_price": 3500.0,
+      "platform_ltv": 4175.0,
+      "teacher_ltv": 12592.0,
+      "ltv_multiple": 1.67,
+      "payback_ratio": 0.56,
+      "viable": false,
+      "r_star": 0.884
+    },
+    {
+      "segment": "plan",
+      "value": "3m",
+      "n": 417,
+      "label_rate": 0.3765,
+      "r1": 0.4962,
+      "expected_periods": 4.182,
+      "median_price": 3000.0,
+      "platform_ltv": 3119.0,
+      "teacher_ltv": 9410.0,
+      "ltv_multiple": 1.25,
+      "payback_ratio": 0.45,
+      "viable": false,
+      "r_star": 0.901
+    },
+    {
+      "segment": "plan",
+      "value": "6m",
+      "n": 273,
+      "label_rate": 0.381,
+      "r1": 0.402,
+      "expected_periods": 4.426,
+      "median_price": 7000.0,
+      "platform_ltv": 7703.0,
+      "teacher_ltv": 23236.0,
+      "ltv_multiple": 3.08,
+      "payback_ratio": 0.98,
+      "viable": false,
+      "r_star": 0.768
+    },
+    {
+      "segment": "price_tier",
+      "value": "<=2500",
+      "n": 726,
+      "label_rate": 0.4242,
+      "r1": 0.6175,
+      "expected_periods": 5.06,
+      "median_price": 1500.0,
+      "platform_ltv": 1887.0,
+      "teacher_ltv": 5692.0,
+      "ltv_multiple": 0.75,
+      "payback_ratio": 0.24,
+      "viable": false,
+      "r_star": 0.95
+    },
+    {
+      "segment": "price_tier",
+      "value": "3000-3500",
+      "n": 1991,
+      "label_rate": 0.4008,
+      "r1": 0.6154,
+      "expected_periods": 4.679,
+      "median_price": 3500.0,
+      "platform_ltv": 4072.0,
+      "teacher_ltv": 12282.0,
+      "ltv_multiple": 1.63,
+      "payback_ratio": 0.56,
+      "viable": false,
+      "r_star": 0.884
+    },
+    {
+      "segment": "price_tier",
+      "value": "4000-5000",
+      "n": 1015,
+      "label_rate": 0.4039,
+      "r1": 0.5931,
+      "expected_periods": 5.018,
+      "median_price": 4500.0,
+      "platform_ltv": 5614.0,
+      "teacher_ltv": 16936.0,
+      "ltv_multiple": 2.25,
+      "payback_ratio": 0.71,
+      "viable": false,
+      "r_star": 0.851
+    },
+    {
+      "segment": "price_tier",
+      "value": ">5000",
+      "n": 796,
+      "label_rate": 0.3706,
+      "r1": 0.5191,
+      "expected_periods": 3.887,
+      "median_price": 6000.0,
+      "platform_ltv": 5799.0,
+      "teacher_ltv": 17492.0,
+      "ltv_multiple": 2.32,
+      "payback_ratio": 0.91,
+      "viable": false,
+      "r_star": 0.801
+    },
+    {
+      "segment": "category",
+      "value": "economie-gestion",
+      "n": 379,
+      "label_rate": 0.4248,
+      "r1": 0.5741,
+      "expected_periods": 5.547,
+      "median_price": 4000.0,
+      "platform_ltv": 5517.0,
+      "teacher_ltv": 16641.0,
+      "ltv_multiple": 2.21,
+      "payback_ratio": 0.63,
+      "viable": false,
+      "r_star": 0.867
+    },
+    {
+      "segment": "category",
+      "value": "histoire-geographie",
+      "n": 498,
+      "label_rate": 0.3996,
+      "r1": 0.5792,
+      "expected_periods": 4.225,
+      "median_price": 3500.0,
+      "platform_ltv": 3677.0,
+      "teacher_ltv": 11091.0,
+      "ltv_multiple": 1.47,
+      "payback_ratio": 0.55,
+      "viable": false,
+      "r_star": 0.884
+    },
+    {
+      "segment": "category",
+      "value": "informatique",
+      "n": 467,
+      "label_rate": 0.3812,
+      "r1": 0.6173,
+      "expected_periods": 4.216,
+      "median_price": 4000.0,
+      "platform_ltv": 4193.0,
+      "teacher_ltv": 12648.0,
+      "ltv_multiple": 1.68,
+      "payback_ratio": 0.64,
+      "viable": false,
+      "r_star": 0.867
+    },
+    {
+      "segment": "category",
+      "value": "langues",
+      "n": 321,
+      "label_rate": 0.4237,
+      "r1": 0.612,
+      "expected_periods": 4.769,
+      "median_price": 4000.0,
+      "platform_ltv": 4743.0,
+      "teacher_ltv": 14307.0,
+      "ltv_multiple": 1.9,
+      "payback_ratio": 0.64,
+      "viable": false,
+      "r_star": 0.867
+    },
+    {
+      "segment": "category",
+      "value": "mathematiques",
+      "n": 407,
+      "label_rate": 0.3636,
+      "r1": 0.5831,
+      "expected_periods": 4.179,
+      "median_price": 4000.0,
+      "platform_ltv": 4156.0,
+      "teacher_ltv": 12537.0,
+      "ltv_multiple": 1.66,
+      "payback_ratio": 0.63,
+      "viable": false,
+      "r_star": 0.867
+    },
+    {
+      "segment": "category",
+      "value": "philosophie-lettres",
+      "n": 756,
+      "label_rate": 0.4034,
+      "r1": 0.5901,
+      "expected_periods": 4.872,
+      "median_price": 3500.0,
+      "platform_ltv": 4240.0,
+      "teacher_ltv": 12789.0,
+      "ltv_multiple": 1.7,
+      "payback_ratio": 0.55,
+      "viable": false,
+      "r_star": 0.884
+    },
+    {
+      "segment": "category",
+      "value": "physique-chimie",
+      "n": 477,
+      "label_rate": 0.3899,
+      "r1": 0.6012,
+      "expected_periods": 4.403,
+      "median_price": 3500.0,
+      "platform_ltv": 3832.0,
+      "teacher_ltv": 11558.0,
+      "ltv_multiple": 1.53,
+      "payback_ratio": 0.56,
+      "viable": false,
+      "r_star": 0.884
+    },
+    {
+      "segment": "category",
+      "value": "preparation-bac",
+      "n": 348,
+      "label_rate": 0.4224,
+      "r1": 0.5947,
+      "expected_periods": 5.405,
+      "median_price": 3750.0,
+      "platform_ltv": 5040.0,
+      "teacher_ltv": 15202.0,
+      "ltv_multiple": 2.02,
+      "payback_ratio": 0.59,
+      "viable": false,
+      "r_star": 0.876
+    },
+    {
+      "segment": "category",
+      "value": "preparation-bem",
+      "n": 408,
+      "label_rate": 0.3824,
+      "r1": 0.5863,
+      "expected_periods": 4.933,
+      "median_price": 3000.0,
+      "platform_ltv": 3680.0,
+      "teacher_ltv": 11099.0,
+      "ltv_multiple": 1.47,
+      "payback_ratio": 0.47,
+      "viable": false,
+      "r_star": 0.901
+    },
+    {
+      "segment": "category",
+      "value": "sciences-naturelles",
+      "n": 467,
+      "label_rate": 0.4176,
+      "r1": 0.6012,
+      "expected_periods": 4.641,
+      "median_price": 3500.0,
+      "platform_ltv": 4039.0,
+      "teacher_ltv": 12183.0,
+      "ltv_multiple": 1.62,
+      "payback_ratio": 0.56,
+      "viable": false,
+      "r_star": 0.884
+    },
+    {
+      "segment": "first_channel",
+      "value": "offline",
+      "n": 4217,
+      "label_rate": 0.4003,
+      "r1": 0.5931,
+      "expected_periods": 4.741,
+      "median_price": 3500.0,
+      "platform_ltv": 4126.0,
+      "teacher_ltv": 12445.0,
+      "ltv_multiple": 1.65,
+      "payback_ratio": 0.55,
+      "viable": false,
+      "r_star": 0.884
+    },
+    {
+      "segment": "first_channel",
+      "value": "online",
+      "n": 311,
+      "label_rate": 0.3955,
+      "r1": 0.6006,
+      "expected_periods": 4.444,
+      "median_price": 3500.0,
+      "platform_ltv": 3867.0,
+      "teacher_ltv": 11666.0,
+      "ltv_multiple": 1.55,
+      "payback_ratio": 0.56,
+      "viable": false,
+      "r_star": 0.884
+    },
+    {
+      "segment": "device_type",
+      "value": "android_app",
+      "n": 1973,
+      "label_rate": 0.4197,
+      "r1": 0.604,
+      "expected_periods": 4.627,
+      "median_price": 3500.0,
+      "platform_ltv": 4027.0,
+      "teacher_ltv": 12146.0,
+      "ltv_multiple": 1.61,
+      "payback_ratio": 0.56,
+      "viable": false,
+      "r_star": 0.884
+    },
+    {
+      "segment": "device_type",
+      "value": "ios_app",
+      "n": 455,
+      "label_rate": 0.4264,
+      "r1": 0.6202,
+      "expected_periods": 5.182,
+      "median_price": 3500.0,
+      "platform_ltv": 4510.0,
+      "teacher_ltv": 13603.0,
+      "ltv_multiple": 1.8,
+      "payback_ratio": 0.56,
+      "viable": false,
+      "r_star": 0.884
+    },
+    {
+      "segment": "device_type",
+      "value": "web_desktop",
+      "n": 712,
+      "label_rate": 0.3806,
+      "r1": 0.5685,
+      "expected_periods": 4.469,
+      "median_price": 3500.0,
+      "platform_ltv": 3889.0,
+      "teacher_ltv": 11731.0,
+      "ltv_multiple": 1.56,
+      "payback_ratio": 0.55,
+      "viable": false,
+      "r_star": 0.884
+    },
+    {
+      "segment": "device_type",
+      "value": "web_mobile",
+      "n": 1388,
+      "label_rate": 0.3732,
+      "r1": 0.5831,
+      "expected_periods": 4.222,
+      "median_price": 3500.0,
+      "platform_ltv": 3674.0,
+      "teacher_ltv": 11083.0,
+      "ltv_multiple": 1.47,
+      "payback_ratio": 0.55,
+      "viable": false,
+      "r_star": 0.884
+    },
+    {
+      "segment": "region",
+      "value": "NA",
+      "n": 290,
+      "label_rate": 0.3552,
+      "r1": 0.5338,
+      "expected_periods": 4.866,
+      "median_price": 3500.0,
+      "platform_ltv": 4235.0,
+      "teacher_ltv": 12773.0,
+      "ltv_multiple": 1.69,
+      "payback_ratio": 0.53,
+      "viable": false,
+      "r_star": 0.884
+    },
+    {
+      "segment": "region",
+      "value": "hauts_plateaux",
+      "n": 1062,
+      "label_rate": 0.3974,
+      "r1": 0.6097,
+      "expected_periods": 4.423,
+      "median_price": 3500.0,
+      "platform_ltv": 3849.0,
+      "teacher_ltv": 11610.0,
+      "ltv_multiple": 1.54,
+      "payback_ratio": 0.56,
+      "viable": false,
+      "r_star": 0.884
+    },
+    {
+      "segment": "region",
+      "value": "north",
+      "n": 2622,
+      "label_rate": 0.4035,
+      "r1": 0.5938,
+      "expected_periods": 4.798,
+      "median_price": 3500.0,
+      "platform_ltv": 4175.0,
+      "teacher_ltv": 12595.0,
+      "ltv_multiple": 1.67,
+      "payback_ratio": 0.55,
+      "viable": false,
+      "r_star": 0.884
+    },
+    {
+      "segment": "region",
+      "value": "south",
+      "n": 554,
+      "label_rate": 0.4116,
+      "r1": 0.5956,
+      "expected_periods": 4.756,
+      "median_price": 3500.0,
+      "platform_ltv": 4139.0,
+      "teacher_ltv": 12484.0,
+      "ltv_multiple": 1.66,
+      "payback_ratio": 0.56,
+      "viable": false,
+      "r_star": 0.884
+    },
+    {
+      "segment": "autorenew",
+      "value": "0",
+      "n": 3881,
+      "label_rate": 0.3976,
+      "r1": 0.5901,
+      "expected_periods": 4.619,
+      "median_price": 3500.0,
+      "platform_ltv": 4020.0,
+      "teacher_ltv": 12125.0,
+      "ltv_multiple": 1.61,
+      "payback_ratio": 0.55,
+      "viable": false,
+      "r_star": 0.884
+    },
+    {
+      "segment": "autorenew",
+      "value": "1",
+      "n": 647,
+      "label_rate": 0.4142,
+      "r1": 0.6142,
+      "expected_periods": 5.074,
+      "median_price": 3500.0,
+      "platform_ltv": 4416.0,
+      "teacher_ltv": 13319.0,
+      "ltv_multiple": 1.77,
+      "payback_ratio": 0.56,
+      "viable": false,
+      "r_star": 0.884
+    }
+  ],
+  "price_hist": [
+    {
+      "duration_months": 1,
+      "price_dzd": 500,
+      "n": 101
+    },
+    {
+      "duration_months": 1,
+      "price_dzd": 1000,
+      "n": 176
+    },
+    {
+      "duration_months": 1,
+      "price_dzd": 1500,
+      "n": 145
+    },
+    {
+      "duration_months": 1,
+      "price_dzd": 2000,
+      "n": 44
+    },
+    {
+      "duration_months": 1,
+      "price_dzd": 2500,
+      "n": 61
+    },
+    {
+      "duration_months": 1,
+      "price_dzd": 3000,
+      "n": 596
+    },
+    {
+      "duration_months": 1,
+      "price_dzd": 3500,
+      "n": 1302
+    },
+    {
+      "duration_months": 1,
+      "price_dzd": 4000,
+      "n": 244
+    },
+    {
+      "duration_months": 1,
+      "price_dzd": 4500,
+      "n": 398
+    },
+    {
+      "duration_months": 1,
+      "price_dzd": 5000,
+      "n": 225
+    },
+    {
+      "duration_months": 1,
+      "price_dzd": 5500,
+      "n": 160
+    },
+    {
+      "duration_months": 1,
+      "price_dzd": 6000,
+      "n": 312
+    },
+    {
+      "duration_months": 1,
+      "price_dzd": 6500,
+      "n": 74
+    },
+    {
+      "duration_months": 3,
+      "price_dzd": 1500,
+      "n": 38
+    },
+    {
+      "duration_months": 3,
+      "price_dzd": 2000,
+      "n": 78
+    },
+    {
+      "duration_months": 3,
+      "price_dzd": 2500,
+      "n": 62
+    },
+    {
+      "duration_months": 3,
+      "price_dzd": 3000,
+      "n": 31
+    },
+    {
+      "duration_months": 3,
+      "price_dzd": 3500,
+      "n": 34
+    },
+    {
+      "duration_months": 3,
+      "price_dzd": 4000,
+      "n": 46
+    },
+    {
+      "duration_months": 3,
+      "price_dzd": 4500,
+      "n": 18
+    },
+    {
+      "duration_months": 3,
+      "price_dzd": 5000,
+      "n": 69
+    },
+    {
+      "duration_months": 3,
+      "price_dzd": 5500,
+      "n": 18
+    },
+    {
+      "duration_months": 3,
+      "price_dzd": 6000,
+      "n": 1
+    },
+    {
+      "duration_months": 3,
+      "price_dzd": 6500,
+      "n": 3
+    },
+    {
+      "duration_months": 3,
+      "price_dzd": 7000,
+      "n": 6
+    },
+    {
+      "duration_months": 3,
+      "price_dzd": 7500,
+      "n": 13
+    },
+    {
+      "duration_months": 6,
+      "price_dzd": 2000,
+      "n": 12
+    },
+    {
+      "duration_months": 6,
+      "price_dzd": 2500,
+      "n": 9
+    },
+    {
+      "duration_months": 6,
+      "price_dzd": 3000,
+      "n": 2
+    },
+    {
+      "duration_months": 6,
+      "price_dzd": 3500,
+      "n": 26
+    },
+    {
+      "duration_months": 6,
+      "price_dzd": 4000,
+      "n": 4
+    },
+    {
+      "duration_months": 6,
+      "price_dzd": 4500,
+      "n": 8
+    },
+    {
+      "duration_months": 6,
+      "price_dzd": 5000,
+      "n": 3
+    },
+    {
+      "duration_months": 6,
+      "price_dzd": 5500,
+      "n": 11
+    },
+    {
+      "duration_months": 6,
+      "price_dzd": 6000,
+      "n": 13
+    },
+    {
+      "duration_months": 6,
+      "price_dzd": 6500,
+      "n": 39
+    },
+    {
+      "duration_months": 6,
+      "price_dzd": 7000,
+      "n": 122
+    },
+    {
+      "duration_months": 6,
+      "price_dzd": 9000,
+      "n": 2
+    },
+    {
+      "duration_months": 6,
+      "price_dzd": 9500,
+      "n": 2
+    },
+    {
+      "duration_months": 6,
+      "price_dzd": 10000,
+      "n": 1
+    },
+    {
+      "duration_months": 6,
+      "price_dzd": 10500,
+      "n": 3
+    },
+    {
+      "duration_months": 6,
+      "price_dzd": 11000,
+      "n": 1
+    },
+    {
+      "duration_months": 6,
+      "price_dzd": 12000,
+      "n": 11
+    },
+    {
+      "duration_months": 6,
+      "price_dzd": 13000,
+      "n": 4
+    }
+  ]
+}

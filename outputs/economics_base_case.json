@@ -1,0 +1,20 @@
+{
+  "price": 3500.0,
+  "ad_cost": 2500.0,
+  "commission": 0.25,
+  "online_share": 0.06809201792881572,
+  "r1": 0.5936,
+  "expected_periods": 4.431264697921787,
+  "net_take": 0.2486381596414237,
+  "platform_ltv": 3856.235247813488,
+  "teacher_ltv": 11632.06983204469,
+  "ltv_multiple": 1.5424940991253953,
+  "payback_2p": 1386.8041992160047,
+  "pass_ltv": false,
+  "pass_payback": false,
+  "viable": false,
+  "r_star_const": 0.8839688588340022,
+  "r1_needed_payback": 1.8727919934567945,
+  "p_min_payback": 6309.47036715536,
+  "p_min_ltv": 6807.157321349607
+}

@@ -91,8 +91,8 @@ def fit_predict_lgb(Xa: pd.DataFrame, ya: pd.Series, Xb: pd.DataFrame, cols: lis
 def _cb_frame(X: pd.DataFrame, cols: list[str]) -> tuple[pd.DataFrame, list[str]]:
     D = X[cols + ID_COLS].copy()
     cats = [c for c in D.columns if c in CAT_COLS or c in ID_COLS]
-    for c in cats:
-        D[c] = D[c].astype(str)
+    for c in cats:  # CatBoost needs str categories; pandas 3 keeps NaN through astype(str)
+        D[c] = D[c].astype(object).where(D[c].notna(), "NA").astype(str)
     return D, cats
 
 
