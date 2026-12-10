@@ -1,6 +1,7 @@
 import { Badge, Card, PageHeader, fmt } from "@/components/ui";
 import { GapBars } from "@/components/charts";
 import { actions } from "@/lib/data";
+import { QuizParadox } from "@/components/Robustness";
 
 const SCEN: Record<string, string> = {
   today: "Today, 1-month plan",
@@ -45,7 +46,7 @@ export default function ActionsPage() {
           </table>
           <p className="mt-3 text-xs text-muted">
             The bundle is priced at 2.6× the monthly price (≈13% discount) and uses the observed 3-month retention curve. Total lift
-            from all actions: +{(s.total_lift * 100).toFixed(1)} pts of r1.
+            from all actions: +{(s.total_lift * 100).toFixed(1)} pts on the renewal rate.
           </p>
         </Card>
       </div>
@@ -61,15 +62,17 @@ export default function ActionsPage() {
             <dl className="mt-4 grid grid-cols-3 gap-2 text-xs">
               <div><dt className="text-muted">driver gap</dt><dd className="text-base font-semibold tabular-nums">{(a.observed_gap * 100).toFixed(1)} pts</dd></div>
               <div><dt className="text-muted">weak segment</dt><dd className="text-base font-semibold tabular-nums">{fmt.pct(a.weak_share)}</dd></div>
-              <div><dt className="text-muted">est. lift r1</dt><dd className="text-base font-semibold tabular-nums text-accent">+{(a.lift * 100).toFixed(1)} pts</dd></div>
+              <div><dt className="text-muted">model lift</dt><dd className="text-base font-semibold tabular-nums text-accent">+{(a.lift * 100).toFixed(1)} pts</dd></div>
             </dl>
             <div className="mt-3 flex items-center justify-between border-t border-line pt-3 text-xs">
-              <span className="text-muted">driver: {a.driver} · evidence: {a.evidence}</span>
+              <span className="text-muted">evidence: {a.evidence} · naive gap lift +{(a.naive_lift * 100).toFixed(1)}</span>
               <span className="tabular-nums">r1 → {fmt.pct(a.scenario_1m.r1)} vs r* {fmt.pct(a.scenario_1m.r_star)}</span>
             </div>
           </Card>
         ))}
       </div>
+
+      <div className="mt-4"><QuizParadox /></div>
 
       <Card title="One honest limit" className="mt-4">
         <p className="text-sm">

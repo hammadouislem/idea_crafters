@@ -12,7 +12,7 @@ export default function VerdictPage() {
       </PageHeader>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Kpi label="Model OOF ROC AUC" value={k.auc.toFixed(3)} sub={`±${k.auc_std.toFixed(3)} across 15 folds`} tone="accent" />
+        <Kpi label="Model OOF ROC AUC" value={k.auc.toFixed(3)} sub={`fold std ±${k.auc_std.toFixed(3)} · without learning features ${k.learning_ablation_auc?.toFixed(2)}`} tone="accent" />
         <Kpi label="Observed retention r1" value={fmt.pct(k.r1)} sub={`E[periods] = ${k.expected_periods.toFixed(2)}`} />
         <Kpi label="Break-even retention r*" value={fmt.pct(k.r_star)} sub="constant retention for the 3× rule, base case" tone="bad" />
         <Kpi label="Minimum viable price" value={fmt.dzd(k.p_min)} sub={`median paid today: ${fmt.dzd(k.median_price)}`} tone="bad" />
@@ -24,9 +24,9 @@ export default function VerdictPage() {
             <Stat label="Platform lifetime share / ad cost" value={fmt.x(k.ltv_multiple)} need="need 3×" bad={k.ltv_multiple < 3} />
             <Stat label="Paid back in 2 periods" value={fmt.pct(k.payback_ratio)} need="need 100%" bad={k.payback_ratio < 1} />
             <Stat label="Students viable at own price" value={fmt.pct(k.share_viable, 1)} need={`best corner: ${fmt.pct(k.share_viable_best)}`} bad />
-            <Stat label="Payment value paid online" value={fmt.pct(k.online_share, 1)} need="card fee barely matters" />
+            <Stat label="Base case viable in bootstrap" value={fmt.pct(k.p_viable_base)} need={`3-month bundle: ${fmt.pct(k.p_viable_bundle)} of resamples`} bad />
             <Stat label="Payback floor (r1 = 100%)" value={fmt.dzd(k.payback_floor_price)} need="no retention fixes a cheaper plan" bad />
-            <Stat label="Teacher: own vs Explore student" value={`90% vs 75%`} need={`OK if ≤ ${fmt.pct(economics.teacher.max_cannibalised_share)} cannibalised`} />
+            <Stat label="Cheapest viable 3-month bundle" value={fmt.dzd(k.bundle_min_price)} need={`teacher still gains if ≤ ${fmt.pct(economics.teacher.max_cannibalised_share)} cannibalised`} />
           </dl>
         </Card>
         <Card title="What makes it work">

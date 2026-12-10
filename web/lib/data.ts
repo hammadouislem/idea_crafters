@@ -6,6 +6,7 @@ import retentionRaw from "@/public/data/retention.json";
 import economicsRaw from "@/public/data/economics.json";
 import segmentsRaw from "@/public/data/segments.json";
 import actionsRaw from "@/public/data/actions.json";
+import robustnessRaw from "@/public/data/robustness.json";
 
 const VerdictSchema = z.object({
   headline: z.string(),
@@ -14,7 +15,8 @@ const VerdictSchema = z.object({
     auc: z.number(), auc_std: z.number(), r1: z.number(), expected_periods: z.number(), r_star: z.number(),
     p_min: z.number(), median_price: z.number(), ltv_multiple: z.number(), payback_ratio: z.number(),
     share_viable: z.number(), share_viable_best: z.number(), online_share: z.number(),
-    payback_floor_price: z.number(),
+    payback_floor_price: z.number(), p_viable_base: z.number(), p_viable_bundle: z.number(),
+    bundle_min_price: z.number(), learning_ablation_auc: z.number().nullable(),
   }),
 });
 
@@ -80,9 +82,10 @@ const ActionsSchema = z.object({
   actions: z.array(z.object({
     id: z.string(), title: z.string(), driver: z.string(), lever: z.string(), what: z.string(),
     closure: z.number(), observed_gap: z.number(), weak_share: z.number(), lift: z.number(), evidence: z.string(),
+    naive_lift: z.number(), full_move_lift: z.number(),
     scenario_1m: Scenario,
   })),
-  summary: z.object({ total_lift: z.number(), scenarios: z.record(z.string(), Scenario), payback_floor_price: z.number() }),
+  summary: z.object({ total_lift: z.number(), total_naive_lift: z.number(), lift_method: z.string(), scenarios: z.record(z.string(), Scenario), payback_floor_price: z.number() }),
   gaps: z.array(z.object({
     driver: z.string(), feature: z.string(), strong_label: z.string(), weak_label: z.string(),
     strong_rate: z.number(), weak_rate: z.number(), gap: z.number(), weak_share: z.number(),
@@ -98,12 +101,29 @@ const ModelSchema = z.object({
   leakage: z.array(z.string()), n_train: z.number(), n_test: z.number(), positive_rate: z.number(),
 });
 
+const Ci = z.tuple([z.number(), z.number()]);
+const RobustnessSchema = z.object({
+  bootstrap: z.record(z.string(), z.object({
+    n: z.number(), price: z.number(), r1_90ci: Ci, expected_periods_90ci: Ci, ltv_multiple_90ci: Ci,
+    payback_ratio_90ci: Ci, p_viable: z.number(), p_pass_ltv: z.number(), p_pass_payback: z.number(),
+  })),
+  tail: z.array(z.object({ tail: z.number(), expected_periods: z.number(), ltv_multiple: z.number(), payback_ratio: z.number(), viable: z.boolean() })),
+  bundle: z.object({
+    r1_3m: z.number(), expected_periods_3m: z.number(), min_viable_price: z.number(), min_viable_price_rounded: z.number(),
+    grid: z.array(z.object({ price: z.number(), discount_vs_3_months: z.number(), ltv_multiple: z.number(), payback_ratio: z.number(), viable: z.boolean(), max_conversion_drop: z.number() })),
+  }),
+  plan_mix: z.record(z.string(), z.number()),
+  quiz: z.object({ cells: z.array(z.object({ completion: z.string(), score: z.string(), rate: z.number(), n: z.number() })), n_quiz_takers: z.number(), stalled_high_scorers_share_of_all: z.number() }),
+  n_boot: z.number(), adoption: z.number(),
+});
+
 export const verdict = VerdictSchema.parse(verdictRaw);
 export const model = ModelSchema.parse(modelRaw);
 export const retention = RetentionSchema.parse(retentionRaw);
 export const economics = EconomicsSchema.parse(economicsRaw);
 export const segments = SegmentsSchema.parse(segmentsRaw);
 export const actions = ActionsSchema.parse(actionsRaw);
+export const robustness = RobustnessSchema.parse(robustnessRaw);
 
 export type Retention = z.infer<typeof RetentionSchema>;
 export type Economics = z.infer<typeof EconomicsSchema>;

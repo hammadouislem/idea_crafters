@@ -2,6 +2,7 @@ import { Badge, Card, PageHeader, fmt } from "@/components/ui";
 import Simulator from "@/components/Simulator";
 import Heatmap from "@/components/Heatmap";
 import { economics as e } from "@/lib/data";
+import { BootstrapCard, BundleCard, TailCard } from "@/components/Robustness";
 
 export default function EconomicsPage() {
   const b = e.base_overall;
@@ -65,6 +66,12 @@ export default function EconomicsPage() {
           </table>
           <p className="mt-3 text-xs text-muted">Best corner = ad cost 1,500 DZD and 30% commission. Today&apos;s students mostly come through their own teacher; students from ads have no prior bond.</p>
         </Card>
+      </div>
+
+      <div className="mt-4"><BootstrapCard /></div>
+      <div className="mt-4 grid gap-4 lg:grid-cols-2">
+        <BundleCard />
+        <TailCard />
       </div>
 
       <Card title="Teacher side" className="mt-4">

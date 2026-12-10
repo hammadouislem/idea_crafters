@@ -58,8 +58,8 @@ def _write(name: str, obj: object) -> None:
 
 
 def build_payloads() -> dict[str, dict]:
-    metrics, surv, econ, expl = (_load("metrics.json"), _load("survival.json"),
-                                 _load("economics.json"), _load("explain.json"))
+    metrics, surv, econ, expl, rob = (_load("metrics.json"), _load("survival.json"),
+                                      _load("economics.json"), _load("explain.json"), _load("robustness.json"))
     oof = pd.read_csv(config.OUT_DIR / "oof.csv")
     fpr, tpr, _ = roc_curve(oof["y"], oof["oof_final"])
     idx = np.unique(np.linspace(0, len(fpr) - 1, 120).astype(int))
@@ -76,15 +76,20 @@ def build_payloads() -> dict[str, dict]:
         headline=("Not viable in the base case: at today's prices and retention the platform earns back "
                   f"{base['ltv_multiple']:.1f}x the ad cost over a student's lifetime (needs 3x) and only "
                   f"{100 * base['payback_2p'] / base['ad_cost']:.0f}% of it within two periods."),
-        fix=("It becomes viable with longer prepaid plans (3-month bundle >= ~5,000 DZD per paid period) plus "
-             "learning-driven retention actions, or at the cheap end of the ad-cost range."),
+        fix=(f"It becomes viable with 3-month prepaid bundles (from {rob['bundle']['min_viable_price_rounded']:,} DZD; "
+             f"at 9,000 DZD it holds in {100 * rob['bootstrap']['bundle_3m']['p_viable']:.0f}% of bootstrap resamples) plus "
+             "learning-driven retention actions."),
         kpis=dict(auc=metrics["final_oof_auc"], auc_std=round(full["auc_std"], 4), r1=econ["retention"]["r1"],
                   expected_periods=econ["retention"]["expected_periods"], r_star=round(base["r_star_const"], 3),
                   p_min=round(p_min, 0), median_price=base["price"], ltv_multiple=round(base["ltv_multiple"], 2),
                   payback_ratio=round(base["payback_2p"] / base["ad_cost"], 3),
                   share_viable=econ["share_students_viable_base"],
                   share_viable_best=econ["share_students_viable_best_corner"],
-                  online_share=econ["online_share"], payback_floor_price=expl["action_summary"]["payback_floor_price"]),
+                  online_share=econ["online_share"], payback_floor_price=expl["action_summary"]["payback_floor_price"],
+                  p_viable_base=rob["bootstrap"]["overall"]["p_viable"],
+                  p_viable_bundle=rob["bootstrap"]["bundle_3m"]["p_viable"],
+                  bundle_min_price=rob["bundle"]["min_viable_price_rounded"],
+                  learning_ablation_auc=round(models["lgb_minus_learning"]["auc_mean"], 4) if "lgb_minus_learning" in models else None),
     )
     model = dict(
         cv=metrics["cv"], final_model=metrics["final_model"], final_oof_auc=metrics["final_oof_auc"],
@@ -102,8 +107,10 @@ def build_payloads() -> dict[str, dict]:
                                       "share_students_viable_base", "share_students_viable_best_corner")}
     segments = dict(rows=econ["segments"])
     actions = dict(actions=expl["actions"], summary=expl["action_summary"], gaps=expl["segment_gaps"])
+    robustness = dict(bootstrap=rob["bootstrap"], tail=rob["tail_sensitivity"], bundle=rob["bundle"],
+                      plan_mix=rob["plan_mix"], quiz=rob["quiz_paradox"], n_boot=rob["n_boot"], adoption=rob["adoption"])
     return dict(verdict=verdict, model=model, retention=retention, economics=economics,
-                segments=segments, actions=actions)
+                segments=segments, actions=actions, robustness=robustness)
 
 
 # --------------------------------------------------------------------------- slide charts
@@ -221,6 +228,43 @@ def make_figures(p: dict[str, dict]) -> list[str]:
     _style(ax)
     _save(fig, "price_vs_floor")
     names.append("price_vs_floor")
+
+    # 7. ablation: AUC without each feature family
+    ab = pd.DataFrame(p["model"]["ablation"])
+    ab = ab[ab["name"].str.startswith("lgb_minus") | (ab["name"] == "lgb_full")].copy()
+    ab["label"] = ab["name"].str.replace("lgb_minus_", "without ").str.replace("lgb_full", "all features").str.replace("_", " ")
+    ab = ab.sort_values("auc")
+    fig, ax = plt.subplots(figsize=(7, 3.8))
+    ax.barh(ab["label"], ab["auc"], color=[BAD if a < 0.8 else ACCENT if n == "lgb_full" else MUTED
+                                           for a, n in zip(ab["auc"], ab["name"])])
+    for yv, a in enumerate(ab["auc"]):
+        ax.text(a + 0.004, yv, f"{a:.3f}", va="center", fontsize=9, color=INK)
+    ax.set_xlim(0.5, 0.9)
+    ax.set_xlabel("CV ROC AUC")
+    _style(ax)
+    ax.grid(axis="x", color=GRID)
+    ax.grid(axis="y", visible=False)
+    _save(fig, "ablation")
+    names.append("ablation")
+
+    # 8. quiz paradox: renewal by quiz score within completion tiers
+    qc = pd.DataFrame(p["robustness"]["quiz"]["cells"])
+    order = ["low", "mid", "high"]
+    piv = qc.pivot(index="completion", columns="score", values="rate").loc[order[::-1], order]
+    nn = qc.pivot(index="completion", columns="score", values="n").loc[order[::-1], order]
+    fig, ax = plt.subplots(figsize=(5.6, 4.2))
+    ax.imshow(piv.values, cmap=matplotlib.colors.LinearSegmentedColormap.from_list("q", [BAD, "#fde68a", GOOD]),
+              vmin=0, vmax=1)
+    for i in range(3):
+        for j in range(3):
+            ax.text(j, i, f"{piv.values[i, j]:.0%}\nn={nn.values[i, j]}", ha="center", va="center", fontsize=11, color=INK)
+    ax.set_xticks(range(3), [f"{o} score" for o in order])
+    ax.set_yticks(range(3), [f"{o} completion" for o in order[::-1]])
+    for s in ax.spines.values():
+        s.set_visible(False)
+    ax.tick_params(colors=MUTED, length=0)
+    _save(fig, "quiz_paradox")
+    names.append("quiz_paradox")
     return names
 
 

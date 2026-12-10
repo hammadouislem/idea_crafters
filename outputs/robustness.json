@@ -1,0 +1,392 @@
+{
+  "bootstrap": {
+    "overall": {
+      "n": 4528,
+      "price": 3500.0,
+      "r1_90ci": [
+        0.582,
+        0.606
+      ],
+      "expected_periods_90ci": [
+        4.086,
+        4.741
+      ],
+      "ltv_multiple_90ci": [
+        1.422,
+        1.65
+      ],
+      "payback_ratio_90ci": [
+        0.551,
+        0.559
+      ],
+      "p_viable": 0.0,
+      "p_pass_ltv": 0.0,
+      "p_pass_payback": 0.0
+    },
+    "1m": {
+      "n": 3838,
+      "price": 3500.0,
+      "r1_90ci": [
+        0.608,
+        0.633
+      ],
+      "expected_periods_90ci": [
+        4.502,
+        5.151
+      ],
+      "ltv_multiple_90ci": [
+        1.567,
+        1.793
+      ],
+      "payback_ratio_90ci": [
+        0.56,
+        0.568
+      ],
+      "p_viable": 0.0,
+      "p_pass_ltv": 0.0,
+      "p_pass_payback": 0.0
+    },
+    "3m": {
+      "n": 417,
+      "price": 3000.0,
+      "r1_90ci": [
+        0.461,
+        0.535
+      ],
+      "expected_periods_90ci": [
+        3.62,
+        4.933
+      ],
+      "ltv_multiple_90ci": [
+        1.08,
+        1.472
+      ],
+      "payback_ratio_90ci": [
+        0.436,
+        0.458
+      ],
+      "p_viable": 0.0,
+      "p_pass_ltv": 0.0,
+      "p_pass_payback": 0.0
+    },
+    "6m": {
+      "n": 273,
+      "price": 7000.0,
+      "r1_90ci": [
+        0.365,
+        0.439
+      ],
+      "expected_periods_90ci": [
+        3.86,
+        5.03
+      ],
+      "ltv_multiple_90ci": [
+        2.687,
+        3.502
+      ],
+      "payback_ratio_90ci": [
+        0.95,
+        1.002
+      ],
+      "p_viable": 0.067,
+      "p_pass_ltv": 0.627,
+      "p_pass_payback": 0.067
+    },
+    "bundle_3m": {
+      "n": 417,
+      "price": 9000,
+      "r1_90ci": [
+        0.461,
+        0.532
+      ],
+      "expected_periods_90ci": [
+        3.538,
+        4.879
+      ],
+      "ltv_multiple_90ci": [
+        3.167,
+        4.368
+      ],
+      "payback_ratio_90ci": [
+        1.308,
+        1.371
+      ],
+      "p_viable": 0.987,
+      "p_pass_ltv": 0.987,
+      "p_pass_payback": 1.0
+    }
+  },
+  "tail_sensitivity": [
+    {
+      "tail": 0.7,
+      "expected_periods": 3.103,
+      "ltv_multiple": 1.08,
+      "payback_ratio": 0.555,
+      "viable": false
+    },
+    {
+      "tail": 0.75,
+      "expected_periods": 3.404,
+      "ltv_multiple": 1.185,
+      "payback_ratio": 0.555,
+      "viable": false
+    },
+    {
+      "tail": 0.8,
+      "expected_periods": 3.857,
+      "ltv_multiple": 1.343,
+      "payback_ratio": 0.555,
+      "viable": false
+    },
+    {
+      "tail": 0.84,
+      "expected_periods": 4.423,
+      "ltv_multiple": 1.54,
+      "payback_ratio": 0.555,
+      "viable": false
+    },
+    {
+      "tail": 0.88,
+      "expected_periods": 5.364,
+      "ltv_multiple": 1.867,
+      "payback_ratio": 0.555,
+      "viable": false
+    },
+    {
+      "tail": 0.92,
+      "expected_periods": 7.211,
+      "ltv_multiple": 2.51,
+      "payback_ratio": 0.555,
+      "viable": false
+    }
+  ],
+  "bundle": {
+    "r1_3m": 0.4962,
+    "expected_periods_3m": 4.182,
+    "min_viable_price": 7213.0,
+    "min_viable_price_rounded": 7500,
+    "grid": [
+      {
+        "price": 6000,
+        "discount_vs_3_months": 0.429,
+        "ltv_multiple": 2.496,
+        "payback_ratio": 0.893,
+        "viable": false,
+        "max_conversion_drop": 0.0
+      },
+      {
+        "price": 6500,
+        "discount_vs_3_months": 0.381,
+        "ltv_multiple": 2.703,
+        "payback_ratio": 0.967,
+        "viable": false,
+        "max_conversion_drop": 0.0
+      },
+      {
+        "price": 7000,
+        "discount_vs_3_months": 0.333,
+        "ltv_multiple": 2.911,
+        "payback_ratio": 1.042,
+        "viable": false,
+        "max_conversion_drop": 0.0
+      },
+      {
+        "price": 7500,
+        "discount_vs_3_months": 0.286,
+        "ltv_multiple": 3.119,
+        "payback_ratio": 1.116,
+        "viable": true,
+        "max_conversion_drop": 0.038
+      },
+      {
+        "price": 8000,
+        "discount_vs_3_months": 0.238,
+        "ltv_multiple": 3.327,
+        "payback_ratio": 1.19,
+        "viable": true,
+        "max_conversion_drop": 0.098
+      },
+      {
+        "price": 8500,
+        "discount_vs_3_months": 0.19,
+        "ltv_multiple": 3.535,
+        "payback_ratio": 1.265,
+        "viable": true,
+        "max_conversion_drop": 0.151
+      },
+      {
+        "price": 9000,
+        "discount_vs_3_months": 0.143,
+        "ltv_multiple": 3.743,
+        "payback_ratio": 1.339,
+        "viable": true,
+        "max_conversion_drop": 0.199
+      },
+      {
+        "price": 9500,
+        "discount_vs_3_months": 0.095,
+        "ltv_multiple": 3.951,
+        "payback_ratio": 1.414,
+        "viable": true,
+        "max_conversion_drop": 0.241
+      },
+      {
+        "price": 10000,
+        "discount_vs_3_months": 0.048,
+        "ltv_multiple": 4.159,
+        "payback_ratio": 1.488,
+        "viable": true,
+        "max_conversion_drop": 0.279
+      },
+      {
+        "price": 10500,
+        "discount_vs_3_months": 0.0,
+        "ltv_multiple": 4.367,
+        "payback_ratio": 1.562,
+        "viable": true,
+        "max_conversion_drop": 0.313
+      },
+      {
+        "price": 11000,
+        "discount_vs_3_months": -0.048,
+        "ltv_multiple": 4.575,
+        "payback_ratio": 1.637,
+        "viable": true,
+        "max_conversion_drop": 0.344
+      },
+      {
+        "price": 11500,
+        "discount_vs_3_months": -0.095,
+        "ltv_multiple": 4.783,
+        "payback_ratio": 1.711,
+        "viable": true,
+        "max_conversion_drop": 0.373
+      },
+      {
+        "price": 12000,
+        "discount_vs_3_months": -0.143,
+        "ltv_multiple": 4.991,
+        "payback_ratio": 1.786,
+        "viable": true,
+        "max_conversion_drop": 0.399
+      }
+    ]
+  },
+  "plan_mix": {
+    "1m": 0.8476,
+    "3m": 0.0921,
+    "6m": 0.0603
+  },
+  "quiz_paradox": {
+    "cells": [
+      {
+        "completion": "low",
+        "score": "low",
+        "rate": 0.4608,
+        "n": 408
+      },
+      {
+        "completion": "low",
+        "score": "mid",
+        "rate": 0.0401,
+        "n": 299
+      },
+      {
+        "completion": "low",
+        "score": "high",
+        "rate": 0.0144,
+        "n": 209
+      },
+      {
+        "completion": "mid",
+        "score": "low",
+        "rate": 0.443,
+        "n": 307
+      },
+      {
+        "completion": "mid",
+        "score": "mid",
+        "rate": 0.2984,
+        "n": 315
+      },
+      {
+        "completion": "mid",
+        "score": "high",
+        "rate": 0.3251,
+        "n": 283
+      },
+      {
+        "completion": "high",
+        "score": "low",
+        "rate": 0.4742,
+        "n": 194
+      },
+      {
+        "completion": "high",
+        "score": "mid",
+        "rate": 0.898,
+        "n": 294
+      },
+      {
+        "completion": "high",
+        "score": "high",
+        "rate": 0.9567,
+        "n": 416
+      }
+    ],
+    "n_quiz_takers": 2725,
+    "stalled_high_scorers_share_of_all": 0.0462
+  },
+  "whatif": [
+    {
+      "action": "completion",
+      "weak_share": 0.5395,
+      "mean_delta_weak": 0.24,
+      "full_move_lift": 0.1295,
+      "lift": 0.0388,
+      "lift_on_r1_scale": 0.0263
+    },
+    {
+      "action": "reengage",
+      "weak_share": 0.2319,
+      "mean_delta_weak": 0.1023,
+      "full_move_lift": 0.0237,
+      "lift": 0.0071,
+      "lift_on_r1_scale": 0.0048
+    },
+    {
+      "action": "quiz_live",
+      "weak_share": 0.3942,
+      "mean_delta_weak": 0.0658,
+      "full_move_lift": 0.0259,
+      "lift": 0.0078,
+      "lift_on_r1_scale": 0.0053
+    },
+    {
+      "action": "onboarding",
+      "weak_share": 0.4161,
+      "mean_delta_weak": -0.0032,
+      "full_move_lift": -0.0013,
+      "lift": -0.0004,
+      "lift_on_r1_scale": -0.0003
+    },
+    {
+      "action": "payment",
+      "weak_share": 0.3372,
+      "mean_delta_weak": 0.0314,
+      "full_move_lift": 0.0106,
+      "lift": 0.0032,
+      "lift_on_r1_scale": 0.0022
+    },
+    {
+      "action": "stalled_high_scorers",
+      "weak_share": 0.0481,
+      "mean_delta_weak": 0.3234,
+      "full_move_lift": 0.0156,
+      "lift": 0.0047,
+      "lift_on_r1_scale": 0.0032
+    }
+  ],
+  "adoption": 0.3,
+  "n_boot": 300
+}

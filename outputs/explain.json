@@ -179,6 +179,18 @@
   ],
   "segment_gaps": [
     {
+      "driver": "Stalled high scorers",
+      "feature": "own_completion | high quiz score",
+      "strong_label": "high scorer, completion >= bottom third",
+      "weak_label": "high scorer, completion in bottom third",
+      "strong_rate": 0.7077,
+      "weak_rate": 0.0138,
+      "gap": 0.694,
+      "weak_share": 0.0481,
+      "n_strong": 698,
+      "n_weak": 218
+    },
+    {
       "driver": "Own-room completion",
       "feature": "own_completion",
       "strong_label": "completion >= median",
@@ -309,13 +321,15 @@
       "closure": 0.35,
       "observed_gap": 0.2293,
       "weak_share": 0.2319,
-      "lift": 0.0186,
-      "evidence": "strong",
+      "lift": 0.0071,
+      "naive_lift": 0.0186,
+      "evidence": "weak",
+      "full_move_lift": 0.0237,
       "scenario_1m": {
-        "r1": 0.6122,
-        "expected_periods": 4.722,
-        "ltv_multiple": 1.644,
-        "payback_ratio": 0.561,
+        "r1": 0.5984,
+        "expected_periods": 4.504,
+        "ltv_multiple": 1.568,
+        "payback_ratio": 0.556,
         "viable": false,
         "r_star": 0.884
       }
@@ -329,13 +343,15 @@
       "closure": 0.3,
       "observed_gap": 0.045,
       "weak_share": 0.4161,
-      "lift": 0.0056,
-      "evidence": "weak",
+      "lift": 0.0,
+      "naive_lift": 0.0056,
+      "evidence": "none",
+      "full_move_lift": -0.0013,
       "scenario_1m": {
-        "r1": 0.5992,
-        "expected_periods": 4.516,
-        "ltv_multiple": 1.572,
-        "payback_ratio": 0.557,
+        "r1": 0.5936,
+        "expected_periods": 4.431,
+        "ltv_multiple": 1.542,
+        "payback_ratio": 0.555,
         "viable": false,
         "r_star": 0.884
       }
@@ -349,13 +365,15 @@
       "closure": 0.25,
       "observed_gap": 0.3548,
       "weak_share": 0.5395,
-      "lift": 0.0479,
+      "lift": 0.0388,
+      "naive_lift": 0.0479,
       "evidence": "strong",
+      "full_move_lift": 0.1295,
       "scenario_1m": {
-        "r1": 0.6415,
-        "expected_periods": 5.243,
-        "ltv_multiple": 1.825,
-        "payback_ratio": 0.571,
+        "r1": 0.6199,
+        "expected_periods": 4.851,
+        "ltv_multiple": 1.688,
+        "payback_ratio": 0.564,
         "viable": false,
         "r_star": 0.884
       }
@@ -369,13 +387,15 @@
       "closure": 0.4,
       "observed_gap": 0.0185,
       "weak_share": 0.3372,
-      "lift": 0.0025,
+      "lift": 0.0032,
+      "naive_lift": 0.0025,
       "evidence": "none",
+      "full_move_lift": 0.0106,
       "scenario_1m": {
-        "r1": 0.5961,
-        "expected_periods": 4.469,
-        "ltv_multiple": 1.556,
-        "payback_ratio": 0.556,
+        "r1": 0.5958,
+        "expected_periods": 4.464,
+        "ltv_multiple": 1.554,
+        "payback_ratio": 0.555,
         "viable": false,
         "r_star": 0.884
       }
@@ -390,12 +410,36 @@
       "observed_gap": -0.0186,
       "weak_share": 0.4364,
       "lift": 0.0,
+      "naive_lift": 0.0,
       "evidence": "none",
+      "full_move_lift": 0.0,
       "scenario_1m": {
         "r1": 0.5936,
         "expected_periods": 4.431,
         "ltv_multiple": 1.542,
         "payback_ratio": 0.555,
+        "viable": false,
+        "r_star": 0.884
+      }
+    },
+    {
+      "id": "stalled_high_scorers",
+      "title": "Advanced track for stalled high scorers",
+      "driver": "Stalled high scorers",
+      "lever": "content",
+      "what": "Students in the top third of quiz scores but bottom third of completion renew 1% of the time (vs 96% when they keep progressing). Detect them in week 2 and unlock a harder chapter, past bac papers or a next-level room instead of more of the same.",
+      "closure": 0.25,
+      "observed_gap": 0.694,
+      "weak_share": 0.0481,
+      "lift": 0.0047,
+      "naive_lift": 0.0083,
+      "evidence": "weak",
+      "full_move_lift": 0.0156,
+      "scenario_1m": {
+        "r1": 0.5968,
+        "expected_periods": 4.479,
+        "ltv_multiple": 1.559,
+        "payback_ratio": 0.556,
         "viable": false,
         "r_star": 0.884
       }
@@ -409,20 +453,24 @@
       "closure": 0.25,
       "observed_gap": 0.1719,
       "weak_share": 0.3942,
-      "lift": 0.0169,
-      "evidence": "strong",
+      "lift": 0.0078,
+      "naive_lift": 0.0169,
+      "evidence": "weak",
+      "full_move_lift": 0.0259,
       "scenario_1m": {
-        "r1": 0.6105,
-        "expected_periods": 4.694,
-        "ltv_multiple": 1.634,
-        "payback_ratio": 0.561,
+        "r1": 0.5989,
+        "expected_periods": 4.511,
+        "ltv_multiple": 1.57,
+        "payback_ratio": 0.557,
         "viable": false,
         "r_star": 0.884
       }
     }
   ],
   "action_summary": {
-    "total_lift": 0.0915,
+    "total_lift": 0.0616,
+    "total_naive_lift": 0.0998,
+    "lift_method": "model what-if, 30% adoption",
     "scenarios": {
       "today": {
         "r1": 0.5936,
@@ -433,10 +481,10 @@
         "r_star": 0.884
       },
       "all_actions_1m": {
-        "r1": 0.6851,
-        "expected_periods": 6.2,
-        "ltv_multiple": 2.158,
-        "payback_ratio": 0.587,
+        "r1": 0.6353,
+        "expected_periods": 5.126,
+        "ltv_multiple": 1.784,
+        "payback_ratio": 0.569,
         "viable": false,
         "r_star": 0.884
       },
@@ -450,10 +498,10 @@
         "price": 9000
       },
       "bundle_3m_all_actions": {
-        "r1": 0.5877,
-        "expected_periods": 5.662,
-        "ltv_multiple": 5.068,
-        "payback_ratio": 1.421,
+        "r1": 0.5479,
+        "expected_periods": 4.944,
+        "ltv_multiple": 4.425,
+        "payback_ratio": 1.386,
         "viable": true,
         "r_star": 0.7016,
         "price": 9000

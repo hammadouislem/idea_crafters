@@ -1,12 +1,12 @@
 """Drivers of renewal (SHAP + segment gaps) and action sizing.
 
-Lift estimation (explicitly heuristic, stated in the README / app):
-    lift = share of students in the weak segment x observed gap (strong - weak rate)
-           x closure (fraction of the gap the action can realistically close)
-The observed gap is correlational, so ``closure`` is kept at 25-40% to account for
-self-selection (engaged students both enable auto-renew and renew). The absolute
-lift (measured at period 1) is turned into a proportional churn reduction
-k = lift / (1 - r1), applied to every period, and pushed through ``economics.evaluate``.
+Lift estimation (model-based what-if, see ``robustness.whatif_lifts``):
+    weak-segment students receive the driver features of a random strong-segment donor,
+    the Part A model re-predicts with every other feature fixed, and 30% of the weak
+    students are assumed to be moved (adoption). This controls for the other features,
+    unlike the raw segment gap, but it is still observational, not an experiment.
+    The naive "gap x closure" lift is kept for comparison. A lift on the renewal label
+    becomes a proportional churn reduction k = lift / (1 - mean label) on every period.
 """
 from __future__ import annotations
 
@@ -21,6 +21,7 @@ import shap
 from . import config, economics
 from .build_features import load_cached
 from .features import ID_COLS, group_of
+from .robustness import whatif_lifts
 from .train import target_encode
 
 log = logging.getLogger(__name__)
@@ -84,6 +85,14 @@ def segment_gaps(X: pd.DataFrame, y: pd.Series) -> list[dict]:
          "room in top half (cross-fitted renewal rate)", "room in bottom half"),
     ]
     out = []
+    hs = X["quiz_score_mean"] >= X["quiz_score_mean"].quantile(2 / 3)
+    stalled = hs & (X["own_completion"].fillna(0) < X["own_completion"].quantile(1 / 3))
+    progressing = hs & ~stalled
+    out.append(dict(driver="Stalled high scorers", feature="own_completion | high quiz score",
+                    strong_label="high scorer, completion >= bottom third", weak_label="high scorer, completion in bottom third",
+                    strong_rate=round(float(y[progressing].mean()), 4), weak_rate=round(float(y[stalled].mean()), 4),
+                    gap=round(float(y[progressing].mean() - y[stalled].mean()), 4),
+                    weak_share=round(float(stalled.mean()), 4), n_strong=int(progressing.sum()), n_weak=int(stalled.sum())))
     for name, col, strong, s_lab, w_lab in defs:
         rs, ns = _rate(y, strong)
         rw, nw = _rate(y, ~strong)
@@ -117,6 +126,12 @@ ACTIONS = [
          what="Order Explore by each room's 2nd-period retention (shrunk), show it as a badge, and coach "
               "bottom-half teachers; marketplace students land in rooms that keep students.",
          closure=0.25),
+    dict(id="stalled_high_scorers", title="Advanced track for stalled high scorers",
+         driver="Stalled high scorers", lever="content",
+         what="Students in the top third of quiz scores but bottom third of completion renew 1% of the time "
+              "(vs 96% when they keep progressing). Detect them in week 2 and unlock a harder chapter, past bac "
+              "papers or a next-level room instead of more of the same.",
+         closure=0.25),
     dict(id="quiz_live", title="Weekly quiz + live-session habit",
          driver="Quiz engagement", lever="content",
          what="One short graded quiz per chapter and a weekly live slot announced in-app; students without a "
@@ -125,23 +140,30 @@ ACTIONS = [
 ]
 
 
-def size_actions(gaps: list[dict], econ: dict) -> list[dict]:
+def size_actions(gaps: list[dict], econ: dict, whatif: list[dict], y_mean: float) -> tuple[list[dict], dict]:
+    """Lifts come from the model-based what-if (robustness.whatif_lifts): weak-segment students take the
+    driver features of strong-segment donors, the Part A model re-predicts, ADOPTION of them are moved.
+    The naive gap x closure lift is kept only for comparison. A lift on the renewal label becomes a
+    proportional churn reduction k = lift / (1 - mean label), applied to every period."""
     g = {x["driver"]: x for x in gaps}
+    w = {x["action"]: x for x in whatif}
     ret = econ["retention"]
     online = econ["online_share"]
     P = econ["base_overall"]["price"]
     rows = []
     for a in ACTIONS:
         d = g[a["driver"]]
-        lift = max(0.0, d["weak_share"] * d["gap"] * a["closure"])
-        evidence = "strong" if d["gap"] >= 0.10 else "weak" if d["gap"] >= 0.02 else "none"
+        naive = max(0.0, d["weak_share"] * d["gap"] * a["closure"])
+        lift = max(0.0, w[a["id"]]["lift"]) if a["id"] in w else 0.0
+        evidence = ("none" if a["id"] not in w or lift < 0.001 or d["gap"] < 0.02
+                    else "strong" if lift >= 0.01 else "weak")
         rows.append(a | dict(observed_gap=d["gap"], weak_share=d["weak_share"], lift=round(lift, 4),
-                             evidence=evidence))
+                             naive_lift=round(naive, 4), evidence=evidence,
+                             full_move_lift=w[a["id"]]["full_move_lift"] if a["id"] in w else 0.0))
     total = sum(r["lift"] for r in rows)
 
     def scen(delta: float, price: float, r: list[float] = ret["r"], tail: float = ret["tail_r"]) -> dict:
-        # lift measured at period 1 -> proportional churn reduction applied to every period
-        k = delta / (1 - r[0])
+        k = delta / (1 - y_mean)
         rr = [1 - (1 - x) * (1 - k) for x in r]
         E = economics.expected_periods(rr, 1 - (1 - tail) * (1 - k))
         v = economics.evaluate(price, config.AD_COST_BASE, config.COMMISSION_BASE, online, rr[0], E)
@@ -151,7 +173,6 @@ def size_actions(gaps: list[dict], econ: dict) -> list[dict]:
 
     for r in rows:
         r["scenario_1m"] = scen(r["lift"], P)
-    # longer prepaid plan: 3-month bundle priced at 2.6 x monthly (≈13% discount)
     surv = json.loads((config.OUT_DIR / "survival.json").read_text())
     plan3 = next(x for x in surv["segments"]["plan"] if x["value"] == "3m")
     plan3_r, plan3_tail = plan3["r"], plan3["tail_r"]
@@ -162,7 +183,8 @@ def size_actions(gaps: list[dict], econ: dict) -> list[dict]:
         bundle_3m_no_actions=scen(0.0, bundle_price, plan3_r, plan3_tail) | {"price": bundle_price},
         bundle_3m_all_actions=scen(total, bundle_price, plan3_r, plan3_tail) | {"price": bundle_price},
     )
-    return rows, dict(total_lift=round(total, 4), scenarios=scenarios,
+    return rows, dict(total_lift=round(total, 4), total_naive_lift=round(sum(r["naive_lift"] for r in rows), 4),
+                      lift_method="model what-if, 30% adoption", scenarios=scenarios,
                       payback_floor_price=round(config.AD_COST_BASE / (2 * economics.net_take(
                           config.COMMISSION_BASE, online)), 0))
 
@@ -172,7 +194,9 @@ def main() -> dict:
     imp, grp = shap_importance(X, y)
     gaps = segment_gaps(X, y)
     econ = json.loads((config.OUT_DIR / "economics.json").read_text())
-    actions, summary = size_actions(gaps, econ)
+    surv = json.loads((config.OUT_DIR / "survival.json").read_text())
+    whatif = whatif_lifts(X, y, surv["overall"]["r1"])
+    actions, summary = size_actions(gaps, econ, whatif, float(y.mean()))
     res = dict(shap_top=imp.head(25).round(5).to_dict(orient="records"),
                shap_groups=grp.round(5).to_dict(orient="records"),
                segment_gaps=gaps, actions=actions, action_summary=summary)
@@ -187,5 +211,5 @@ if __name__ == "__main__":
     print(pd.DataFrame(r["shap_top"]).head(15).to_string())
     print(pd.DataFrame(r["shap_groups"]).to_string())
     print(pd.DataFrame(r["segment_gaps"])[["driver", "strong_rate", "weak_rate", "gap", "weak_share"]].to_string())
-    print(pd.DataFrame(r["actions"])[["id", "observed_gap", "weak_share", "closure", "lift"]].to_string())
+    print(pd.DataFrame(r["actions"])[["id", "observed_gap", "weak_share", "naive_lift", "lift", "evidence"]].to_string())
     print(json.dumps(r["action_summary"], indent=1))

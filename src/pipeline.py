@@ -1,5 +1,5 @@
 """End-to-end pipeline (same as `make all`):
-load -> checks -> features -> train -> survival -> economics -> explain -> export.
+load -> checks -> features -> train -> survival -> economics -> explain -> robustness -> export.
 
     python -m src.pipeline            # full run (3 CV repeats, CatBoost blend, ablation)
     python -m src.pipeline --fast     # 1 repeat, no ablation (smoke test)
@@ -10,7 +10,7 @@ import argparse
 import logging
 import time
 
-from . import build_features, economics, explain, export_web, survival, train
+from . import build_features, economics, explain, export_web, robustness, survival, train
 
 
 def main(fast: bool = False) -> None:
@@ -22,6 +22,7 @@ def main(fast: bool = False) -> None:
         ("survival", survival.main),
         ("economics", economics.main),
         ("explain", explain.main),
+        ("robustness (bootstrap, tail, bundle, quiz paradox)", robustness.main),
         ("export", export_web.main),
     ]
     for name, fn in steps:
