@@ -1,0 +1,693 @@
+{
+ "cv": "RepeatedStratifiedKFold(5 folds x 3 repeats, seed 42)",
+ "final_model": "rank blend LightGBM (5 seeds) + CatBoost, w_cb=0.6",
+ "final_oof_auc": 0.8492,
+ "fold_auc": [
+  0.8318,
+  0.8467,
+  0.8159,
+  0.861,
+  0.8633,
+  0.8295,
+  0.8609,
+  0.8443,
+  0.8452,
+  0.8357,
+  0.8432,
+  0.8542,
+  0.8555,
+  0.8511,
+  0.816
+ ],
+ "auc_mean": 0.8436097808555637,
+ "auc_std": 0.014700106498661138,
+ "roc": [
+  {
+   "fpr": 0.0,
+   "tpr": 0.0
+  },
+  {
+   "fpr": 0.0004,
+   "tpr": 0.0547
+  },
+  {
+   "fpr": 0.0004,
+   "tpr": 0.1281
+  },
+  {
+   "fpr": 0.0015,
+   "tpr": 0.1767
+  },
+  {
+   "fpr": 0.0015,
+   "tpr": 0.2038
+  },
+  {
+   "fpr": 0.0037,
+   "tpr": 0.2396
+  },
+  {
+   "fpr": 0.0048,
+   "tpr": 0.2755
+  },
+  {
+   "fpr": 0.0074,
+   "tpr": 0.2943
+  },
+  {
+   "fpr": 0.0096,
+   "tpr": 0.3103
+  },
+  {
+   "fpr": 0.0125,
+   "tpr": 0.3379
+  },
+  {
+   "fpr": 0.0155,
+   "tpr": 0.3556
+  },
+  {
+   "fpr": 0.0184,
+   "tpr": 0.3771
+  },
+  {
+   "fpr": 0.021,
+   "tpr": 0.3954
+  },
+  {
+   "fpr": 0.0243,
+   "tpr": 0.4053
+  },
+  {
+   "fpr": 0.0272,
+   "tpr": 0.4163
+  },
+  {
+   "fpr": 0.0298,
+   "tpr": 0.4274
+  },
+  {
+   "fpr": 0.0331,
+   "tpr": 0.4412
+  },
+  {
+   "fpr": 0.0357,
+   "tpr": 0.4511
+  },
+  {
+   "fpr": 0.0394,
+   "tpr": 0.46
+  },
+  {
+   "fpr": 0.0423,
+   "tpr": 0.4682
+  },
+  {
+   "fpr": 0.0467,
+   "tpr": 0.4754
+  },
+  {
+   "fpr": 0.0501,
+   "tpr": 0.4892
+  },
+  {
+   "fpr": 0.053,
+   "tpr": 0.5019
+  },
+  {
+   "fpr": 0.0582,
+   "tpr": 0.508
+  },
+  {
+   "fpr": 0.0622,
+   "tpr": 0.5163
+  },
+  {
+   "fpr": 0.0651,
+   "tpr": 0.5284
+  },
+  {
+   "fpr": 0.0688,
+   "tpr": 0.5362
+  },
+  {
+   "fpr": 0.0721,
+   "tpr": 0.5511
+  },
+  {
+   "fpr": 0.0769,
+   "tpr": 0.5583
+  },
+  {
+   "fpr": 0.0788,
+   "tpr": 0.5665
+  },
+  {
+   "fpr": 0.0832,
+   "tpr": 0.5748
+  },
+  {
+   "fpr": 0.0872,
+   "tpr": 0.5814
+  },
+  {
+   "fpr": 0.0939,
+   "tpr": 0.5908
+  },
+  {
+   "fpr": 0.0986,
+   "tpr": 0.5964
+  },
+  {
+   "fpr": 0.1012,
+   "tpr": 0.6057
+  },
+  {
+   "fpr": 0.1056,
+   "tpr": 0.614
+  },
+  {
+   "fpr": 0.1104,
+   "tpr": 0.6201
+  },
+  {
+   "fpr": 0.1145,
+   "tpr": 0.6284
+  },
+  {
+   "fpr": 0.1185,
+   "tpr": 0.6345
+  },
+  {
+   "fpr": 0.1229,
+   "tpr": 0.6422
+  },
+  {
+   "fpr": 0.1277,
+   "tpr": 0.6483
+  },
+  {
+   "fpr": 0.1325,
+   "tpr": 0.6549
+  },
+  {
+   "fpr": 0.1354,
+   "tpr": 0.6626
+  },
+  {
+   "fpr": 0.141,
+   "tpr": 0.6715
+  },
+  {
+   "fpr": 0.1446,
+   "tpr": 0.6781
+  },
+  {
+   "fpr": 0.1509,
+   "tpr": 0.6853
+  },
+  {
+   "fpr": 0.1579,
+   "tpr": 0.6902
+  },
+  {
+   "fpr": 0.163,
+   "tpr": 0.698
+  },
+  {
+   "fpr": 0.17,
+   "tpr": 0.7035
+  },
+  {
+   "fpr": 0.1745,
+   "tpr": 0.7079
+  },
+  {
+   "fpr": 0.1815,
+   "tpr": 0.7167
+  },
+  {
+   "fpr": 0.1873,
+   "tpr": 0.7223
+  },
+  {
+   "fpr": 0.194,
+   "tpr": 0.7294
+  },
+  {
+   "fpr": 0.2006,
+   "tpr": 0.7333
+  },
+  {
+   "fpr": 0.2065,
+   "tpr": 0.7383
+  },
+  {
+   "fpr": 0.212,
+   "tpr": 0.7465
+  },
+  {
+   "fpr": 0.2183,
+   "tpr": 0.7499
+  },
+  {
+   "fpr": 0.2227,
+   "tpr": 0.7543
+  },
+  {
+   "fpr": 0.233,
+   "tpr": 0.7587
+  },
+  {
+   "fpr": 0.24,
+   "tpr": 0.762
+  },
+  {
+   "fpr": 0.2437,
+   "tpr": 0.7681
+  },
+  {
+   "fpr": 0.2536,
+   "tpr": 0.7725
+  },
+  {
+   "fpr": 0.2584,
+   "tpr": 0.7786
+  },
+  {
+   "fpr": 0.2687,
+   "tpr": 0.7863
+  },
+  {
+   "fpr": 0.2768,
+   "tpr": 0.7902
+  },
+  {
+   "fpr": 0.2863,
+   "tpr": 0.7946
+  },
+  {
+   "fpr": 0.2959,
+   "tpr": 0.799
+  },
+  {
+   "fpr": 0.304,
+   "tpr": 0.8045
+  },
+  {
+   "fpr": 0.311,
+   "tpr": 0.8095
+  },
+  {
+   "fpr": 0.3206,
+   "tpr": 0.8161
+  },
+  {
+   "fpr": 0.3268,
+   "tpr": 0.8211
+  },
+  {
+   "fpr": 0.3338,
+   "tpr": 0.8261
+  },
+  {
+   "fpr": 0.3504,
+   "tpr": 0.8305
+  },
+  {
+   "fpr": 0.3603,
+   "tpr": 0.8338
+  },
+  {
+   "fpr": 0.3684,
+   "tpr": 0.8377
+  },
+  {
+   "fpr": 0.3762,
+   "tpr": 0.8421
+  },
+  {
+   "fpr": 0.382,
+   "tpr": 0.8476
+  },
+  {
+   "fpr": 0.3898,
+   "tpr": 0.8531
+  },
+  {
+   "fpr": 0.3957,
+   "tpr": 0.8581
+  },
+  {
+   "fpr": 0.406,
+   "tpr": 0.8614
+  },
+  {
+   "fpr": 0.4137,
+   "tpr": 0.868
+  },
+  {
+   "fpr": 0.4177,
+   "tpr": 0.8741
+  },
+  {
+   "fpr": 0.4247,
+   "tpr": 0.878
+  },
+  {
+   "fpr": 0.4336,
+   "tpr": 0.8807
+  },
+  {
+   "fpr": 0.4402,
+   "tpr": 0.8829
+  },
+  {
+   "fpr": 0.4479,
+   "tpr": 0.8874
+  },
+  {
+   "fpr": 0.4568,
+   "tpr": 0.8907
+  },
+  {
+   "fpr": 0.4667,
+   "tpr": 0.8956
+  },
+  {
+   "fpr": 0.477,
+   "tpr": 0.8995
+  },
+  {
+   "fpr": 0.4855,
+   "tpr": 0.9045
+  },
+  {
+   "fpr": 0.4965,
+   "tpr": 0.9061
+  },
+  {
+   "fpr": 0.5053,
+   "tpr": 0.9094
+  },
+  {
+   "fpr": 0.5164,
+   "tpr": 0.9139
+  },
+  {
+   "fpr": 0.5274,
+   "tpr": 0.9199
+  },
+  {
+   "fpr": 0.5436,
+   "tpr": 0.9238
+  },
+  {
+   "fpr": 0.5565,
+   "tpr": 0.9271
+  },
+  {
+   "fpr": 0.5683,
+   "tpr": 0.9304
+  },
+  {
+   "fpr": 0.5793,
+   "tpr": 0.9337
+  },
+  {
+   "fpr": 0.5918,
+   "tpr": 0.9382
+  },
+  {
+   "fpr": 0.5992,
+   "tpr": 0.9415
+  },
+  {
+   "fpr": 0.6143,
+   "tpr": 0.9459
+  },
+  {
+   "fpr": 0.6231,
+   "tpr": 0.9503
+  },
+  {
+   "fpr": 0.6349,
+   "tpr": 0.9536
+  },
+  {
+   "fpr": 0.6426,
+   "tpr": 0.9586
+  },
+  {
+   "fpr": 0.6507,
+   "tpr": 0.9613
+  },
+  {
+   "fpr": 0.664,
+   "tpr": 0.9658
+  },
+  {
+   "fpr": 0.6831,
+   "tpr": 0.9702
+  },
+  {
+   "fpr": 0.7052,
+   "tpr": 0.9713
+  },
+  {
+   "fpr": 0.7199,
+   "tpr": 0.9746
+  },
+  {
+   "fpr": 0.7284,
+   "tpr": 0.9779
+  },
+  {
+   "fpr": 0.7523,
+   "tpr": 0.9801
+  },
+  {
+   "fpr": 0.7689,
+   "tpr": 0.9818
+  },
+  {
+   "fpr": 0.7972,
+   "tpr": 0.9862
+  },
+  {
+   "fpr": 0.8053,
+   "tpr": 0.9895
+  },
+  {
+   "fpr": 0.8208,
+   "tpr": 0.9923
+  },
+  {
+   "fpr": 0.8432,
+   "tpr": 0.9945
+  },
+  {
+   "fpr": 0.8745,
+   "tpr": 0.9967
+  },
+  {
+   "fpr": 0.9153,
+   "tpr": 0.9983
+  },
+  {
+   "fpr": 0.9647,
+   "tpr": 0.9994
+  },
+  {
+   "fpr": 1.0,
+   "tpr": 1.0
+  }
+ ],
+ "shap_top": [
+  {
+   "feature": "own_completion",
+   "mean_abs_shap": 0.78377,
+   "direction": 0.90249,
+   "group": "learning"
+  },
+  {
+   "feature": "quiz_score_mean",
+   "mean_abs_shap": 0.37324,
+   "direction": -0.44487,
+   "group": "learning"
+  },
+  {
+   "feature": "own_days_since_access",
+   "mean_abs_shap": 0.22404,
+   "direction": -0.85585,
+   "group": "learning"
+  },
+  {
+   "feature": "own_completed_items",
+   "mean_abs_shap": 0.13646,
+   "direction": 0.62794,
+   "group": "learning"
+  },
+  {
+   "feature": "quiz_score_last",
+   "mean_abs_shap": 0.12797,
+   "direction": -0.65724,
+   "group": "learning"
+  },
+  {
+   "feature": "own_watch_hours",
+   "mean_abs_shap": 0.11535,
+   "direction": 0.43984,
+   "group": "learning"
+  },
+  {
+   "feature": "n_items",
+   "mean_abs_shap": 0.09251,
+   "direction": -0.40872,
+   "group": "context"
+  },
+  {
+   "feature": "te_teacher_id",
+   "mean_abs_shap": 0.09,
+   "direction": -0.67169,
+   "group": "context"
+  },
+  {
+   "feature": "own_watch_h_per_day",
+   "mean_abs_shap": 0.06592,
+   "direction": -0.11456,
+   "group": "learning"
+  },
+  {
+   "feature": "ev_last14",
+   "mean_abs_shap": 0.06531,
+   "direction": 0.75681,
+   "group": "engagement"
+  },
+  {
+   "feature": "category",
+   "mean_abs_shap": 0.06416,
+   "direction": null,
+   "group": "context"
+  },
+  {
+   "feature": "avg_rating",
+   "mean_abs_shap": 0.0614,
+   "direction": 0.75469,
+   "group": "context"
+  },
+  {
+   "feature": "ev_days_since_first",
+   "mean_abs_shap": 0.0559,
+   "direction": -0.20102,
+   "group": "engagement"
+  },
+  {
+   "feature": "ev_view",
+   "mean_abs_shap": 0.05521,
+   "direction": 0.42413,
+   "group": "engagement"
+  },
+  {
+   "feature": "account_age_days",
+   "mean_abs_shap": 0.05452,
+   "direction": 0.19489,
+   "group": "context"
+  }
+ ],
+ "shap_groups": [
+  {
+   "group": "learning",
+   "mean_abs_shap": 1.96572
+  },
+  {
+   "group": "context",
+   "mean_abs_shap": 0.70389
+  },
+  {
+   "group": "engagement",
+   "mean_abs_shap": 0.60966
+  },
+  {
+   "group": "payments",
+   "mean_abs_shap": 0.26333
+  },
+  {
+   "group": "renewal_intent",
+   "mean_abs_shap": 0.15021
+  },
+  {
+   "group": "cross_room",
+   "mean_abs_shap": 0.04483
+  }
+ ],
+ "ablation": [
+  {
+   "name": "lgb_full",
+   "auc": 0.8436,
+   "std": 0.0147,
+   "delta": 0.0
+  },
+  {
+   "name": "catboost_full",
+   "auc": 0.8448,
+   "std": 0.0145,
+   "delta": 0.0012
+  },
+  {
+   "name": "lgb_minus_renewal_intent",
+   "auc": 0.8424,
+   "std": 0.015,
+   "delta": -0.0012
+  },
+  {
+   "name": "lgb_minus_payments",
+   "auc": 0.8429,
+   "std": 0.0144,
+   "delta": -0.0007
+  },
+  {
+   "name": "lgb_minus_engagement",
+   "auc": 0.8418,
+   "std": 0.0133,
+   "delta": -0.0018
+  },
+  {
+   "name": "lgb_minus_learning",
+   "auc": 0.6492,
+   "std": 0.015,
+   "delta": -0.1944
+  },
+  {
+   "name": "lgb_minus_cross_room",
+   "auc": 0.8435,
+   "std": 0.015,
+   "delta": -0.0001
+  },
+  {
+   "name": "lgb_minus_context",
+   "auc": 0.8431,
+   "std": 0.0137,
+   "delta": -0.0005
+  },
+  {
+   "name": "lgb_no_target_encoding",
+   "auc": 0.8424,
+   "std": 0.0144,
+   "delta": -0.0012
+  }
+ ],
+ "leakage": [
+  "Every table cut strictly before the student's expires_at (asserted in checks.py; 0 violations found, any would be dropped and logged).",
+  "All time features are relative to expires_at (days before expiry, last 7/14/30 days) or to starts_at (first 14 days); no absolute timestamps except expiry month/week (bac seasonality).",
+  "analytics_events de-duplicated on all columns except event_id (1,122 train / 274 test rows dropped).",
+  "Pending/failed renewal attempts and payments dated before expiry are kept: they exist at prediction time. All of them start 30-180 days before expiry (retries of past periods), none at expiry.",
+  "room_id / teacher_id / wilaya_id target-encoded only inside each training fold (nested 5-fold OOF); CatBoost uses ordered target statistics.",
+  "Explicit missing flags: own progress row (8%), last_accessed_at, avg_rating, wilaya_id, bac_stream; recurring_amount -> auto-renew flag.",
+  "scope dropped: always 'full' in subscriptions (constant). No 12-month plans exist.",
+  "Retention curve uses train only: test is censored exactly at its final transition (informative censoring would inflate r1 from 0.594 to 0.675)."
+ ],
+ "n_train": 4528,
+ "n_test": 1132,
+ "positive_rate": 0.4
+}

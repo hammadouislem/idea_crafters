@@ -1,0 +1,334 @@
+{
+ "actions": [
+  {
+   "id": "reengage",
+   "title": "Re-engagement in the final 14 days",
+   "driver": "Activity in last 14 days",
+   "lever": "product",
+   "what": "Trigger push/WhatsApp nudges + a teacher 'next chapter' message when a student is silent 7 days before expiry; use the Part A model score to target the 30% lowest-probability students.",
+   "closure": 0.35,
+   "observed_gap": 0.2293,
+   "weak_share": 0.2319,
+   "lift": 0.0071,
+   "naive_lift": 0.0186,
+   "evidence": "weak",
+   "full_move_lift": 0.0237,
+   "scenario_1m": {
+    "r1": 0.5984,
+    "expected_periods": 4.504,
+    "ltv_multiple": 1.568,
+    "payback_ratio": 0.556,
+    "viable": false,
+    "r_star": 0.884
+   }
+  },
+  {
+   "id": "onboarding",
+   "title": "First-week activation",
+   "driver": "First-14-day activation",
+   "lever": "onboarding",
+   "what": "Guided first session: plan the first 3 videos + 1 quiz within 72h, streak reminders in week 1.",
+   "closure": 0.3,
+   "observed_gap": 0.045,
+   "weak_share": 0.4161,
+   "lift": 0.0,
+   "naive_lift": 0.0056,
+   "evidence": "none",
+   "full_move_lift": -0.0013,
+   "scenario_1m": {
+    "r1": 0.5936,
+    "expected_periods": 4.431,
+    "ltv_multiple": 1.542,
+    "payback_ratio": 0.555,
+    "viable": false,
+    "r_star": 0.884
+   }
+  },
+  {
+   "id": "completion",
+   "title": "Completion path & progress goals",
+   "driver": "Own-room completion",
+   "lever": "content",
+   "what": "Chapter checklists, weekly progress goal tied to the bac calendar, teacher shout-outs at 25/50/75%.",
+   "closure": 0.25,
+   "observed_gap": 0.3548,
+   "weak_share": 0.5395,
+   "lift": 0.0388,
+   "naive_lift": 0.0479,
+   "evidence": "strong",
+   "full_move_lift": 0.1295,
+   "scenario_1m": {
+    "r1": 0.6199,
+    "expected_periods": 4.851,
+    "ltv_multiple": 1.688,
+    "payback_ratio": 0.564,
+    "viable": false,
+    "r_star": 0.884
+   }
+  },
+  {
+   "id": "payment",
+   "title": "Remove offline receipt friction",
+   "driver": "Payment friction",
+   "lever": "payment",
+   "what": "AI receipt pre-check with instant feedback (photo quality, amount), 24h grace access while a receipt is reviewed, BaridiMob deep link for renewals.",
+   "closure": 0.4,
+   "observed_gap": 0.0185,
+   "weak_share": 0.3372,
+   "lift": 0.0032,
+   "naive_lift": 0.0025,
+   "evidence": "none",
+   "full_move_lift": 0.0106,
+   "scenario_1m": {
+    "r1": 0.5958,
+    "expected_periods": 4.464,
+    "ltv_multiple": 1.554,
+    "payback_ratio": 0.555,
+    "viable": false,
+    "r_star": 0.884
+   }
+  },
+  {
+   "id": "explore_rank",
+   "title": "Rank Explore by retention, not reviews",
+   "driver": "Room retention quality",
+   "lever": "explore",
+   "what": "Order Explore by each room's 2nd-period retention (shrunk), show it as a badge, and coach bottom-half teachers; marketplace students land in rooms that keep students.",
+   "closure": 0.25,
+   "observed_gap": -0.0186,
+   "weak_share": 0.4364,
+   "lift": 0.0,
+   "naive_lift": 0.0,
+   "evidence": "none",
+   "full_move_lift": 0.0,
+   "scenario_1m": {
+    "r1": 0.5936,
+    "expected_periods": 4.431,
+    "ltv_multiple": 1.542,
+    "payback_ratio": 0.555,
+    "viable": false,
+    "r_star": 0.884
+   }
+  },
+  {
+   "id": "stalled_high_scorers",
+   "title": "Advanced track for stalled high scorers",
+   "driver": "Stalled high scorers",
+   "lever": "content",
+   "what": "Students in the top third of quiz scores but bottom third of completion renew 1% of the time (vs 96% when they keep progressing). Detect them in week 2 and unlock a harder chapter, past bac papers or a next-level room instead of more of the same.",
+   "closure": 0.25,
+   "observed_gap": 0.694,
+   "weak_share": 0.0481,
+   "lift": 0.0047,
+   "naive_lift": 0.0083,
+   "evidence": "weak",
+   "full_move_lift": 0.0156,
+   "scenario_1m": {
+    "r1": 0.5968,
+    "expected_periods": 4.479,
+    "ltv_multiple": 1.559,
+    "payback_ratio": 0.556,
+    "viable": false,
+    "r_star": 0.884
+   }
+  },
+  {
+   "id": "quiz_live",
+   "title": "Weekly quiz + live-session habit",
+   "driver": "Quiz engagement",
+   "lever": "content",
+   "what": "One short graded quiz per chapter and a weekly live slot announced in-app; students without a quiz by day 10 get a 5-question warm-up.",
+   "closure": 0.25,
+   "observed_gap": 0.1719,
+   "weak_share": 0.3942,
+   "lift": 0.0078,
+   "naive_lift": 0.0169,
+   "evidence": "weak",
+   "full_move_lift": 0.0259,
+   "scenario_1m": {
+    "r1": 0.5989,
+    "expected_periods": 4.511,
+    "ltv_multiple": 1.57,
+    "payback_ratio": 0.557,
+    "viable": false,
+    "r_star": 0.884
+   }
+  }
+ ],
+ "summary": {
+  "total_lift": 0.0616,
+  "total_naive_lift": 0.0998,
+  "lift_method": "model what-if, 30% adoption",
+  "scenarios": {
+   "today": {
+    "r1": 0.5936,
+    "expected_periods": 4.431,
+    "ltv_multiple": 1.542,
+    "payback_ratio": 0.555,
+    "viable": false,
+    "r_star": 0.884
+   },
+   "all_actions_1m": {
+    "r1": 0.6353,
+    "expected_periods": 5.126,
+    "ltv_multiple": 1.784,
+    "payback_ratio": 0.569,
+    "viable": false,
+    "r_star": 0.884
+   },
+   "bundle_3m_no_actions": {
+    "r1": 0.4962,
+    "expected_periods": 4.183,
+    "ltv_multiple": 3.744,
+    "payback_ratio": 1.339,
+    "viable": true,
+    "r_star": 0.7016,
+    "price": 9000
+   },
+   "bundle_3m_all_actions": {
+    "r1": 0.5479,
+    "expected_periods": 4.944,
+    "ltv_multiple": 4.425,
+    "payback_ratio": 1.386,
+    "viable": true,
+    "r_star": 0.7016,
+    "price": 9000
+   }
+  },
+  "payback_floor_price": 5027.0
+ },
+ "gaps": [
+  {
+   "driver": "Stalled high scorers",
+   "feature": "own_completion | high quiz score",
+   "strong_label": "high scorer, completion >= bottom third",
+   "weak_label": "high scorer, completion in bottom third",
+   "strong_rate": 0.7077,
+   "weak_rate": 0.0138,
+   "gap": 0.694,
+   "weak_share": 0.0481,
+   "n_strong": 698,
+   "n_weak": 218
+  },
+  {
+   "driver": "Own-room completion",
+   "feature": "own_completion",
+   "strong_label": "completion >= median",
+   "weak_label": "completion < median / missing",
+   "strong_rate": 0.5914,
+   "weak_rate": 0.2366,
+   "gap": 0.3548,
+   "weak_share": 0.5395,
+   "n_strong": 2085,
+   "n_weak": 2443
+  },
+  {
+   "driver": "Activity in last 14 days",
+   "feature": "ev_last14",
+   "strong_label": "active in last 14 days",
+   "weak_label": "silent last 14 days",
+   "strong_rate": 0.4531,
+   "weak_rate": 0.2238,
+   "gap": 0.2293,
+   "weak_share": 0.2319,
+   "n_strong": 3478,
+   "n_weak": 1050
+  },
+  {
+   "driver": "First-14-day activation",
+   "feature": "ev_first14",
+   "strong_label": "first 2 weeks >= median",
+   "weak_label": "first 2 weeks < median",
+   "strong_rate": 0.4187,
+   "weak_rate": 0.3737,
+   "gap": 0.045,
+   "weak_share": 0.4161,
+   "n_strong": 2644,
+   "n_weak": 1884
+  },
+  {
+   "driver": "Completed renewals",
+   "feature": "n_ren_completed",
+   "strong_label": ">= 1 renewal",
+   "weak_label": "never renewed",
+   "strong_rate": 0.4566,
+   "weak_rate": 0.3686,
+   "gap": 0.0881,
+   "weak_share": 0.6436,
+   "n_strong": 1614,
+   "n_weak": 2914
+  },
+  {
+   "driver": "Auto-renew",
+   "feature": "autorenew",
+   "strong_label": "auto-renew on",
+   "weak_label": "auto-renew off",
+   "strong_rate": 0.4142,
+   "weak_rate": 0.3976,
+   "gap": 0.0166,
+   "weak_share": 0.8571,
+   "n_strong": 647,
+   "n_weak": 3881
+  },
+  {
+   "driver": "Payment friction",
+   "feature": "pay_bad_share",
+   "strong_label": "no failed/rejected payment",
+   "weak_label": ">= 1 failed/rejected payment",
+   "strong_rate": 0.4062,
+   "weak_rate": 0.3877,
+   "gap": 0.0185,
+   "weak_share": 0.3372,
+   "n_strong": 3001,
+   "n_weak": 1527
+  },
+  {
+   "driver": "Cross-room activity",
+   "feature": "n_other_rooms",
+   "strong_label": "uses >= 1 other room",
+   "weak_label": "single room",
+   "strong_rate": 0.3996,
+   "weak_rate": 0.4002,
+   "gap": -0.0007,
+   "weak_share": 0.6009,
+   "n_strong": 1807,
+   "n_weak": 2721
+  },
+  {
+   "driver": "Quiz engagement",
+   "feature": "quiz_n",
+   "strong_label": "took a quiz",
+   "weak_label": "no quiz",
+   "strong_rate": 0.4677,
+   "weak_rate": 0.2958,
+   "gap": 0.1719,
+   "weak_share": 0.3942,
+   "n_strong": 2743,
+   "n_weak": 1785
+  },
+  {
+   "driver": "Live sessions",
+   "feature": "ev_live_join",
+   "strong_label": "joined a live",
+   "weak_label": "never joined a live",
+   "strong_rate": 0.4504,
+   "weak_rate": 0.3253,
+   "gap": 0.1251,
+   "weak_share": 0.4033,
+   "n_strong": 2702,
+   "n_weak": 1826
+  },
+  {
+   "driver": "Room retention quality",
+   "feature": "room_loo_rate",
+   "strong_label": "room in top half (cross-fitted renewal rate)",
+   "weak_label": "room in bottom half",
+   "strong_rate": 0.3918,
+   "weak_rate": 0.4104,
+   "gap": -0.0186,
+   "weak_share": 0.4364,
+   "n_strong": 2552,
+   "n_weak": 1976
+  }
+ ]
+}
