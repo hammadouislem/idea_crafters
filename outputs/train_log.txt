@@ -1,11 +1,1 @@
-INFO __main__: lgb_full                     lgb AUC 0.8436 +/- 0.0147 (OOF per repeat [0.8431, 0.8428, 0.8437])
-INFO __main__: catboost_full                cb AUC 0.8448 +/- 0.0145 (OOF per repeat [0.8456, 0.845, 0.8422])
-INFO __main__: blend weight CatBoost=0.6 -> OOF AUC 0.8492 (lgb 0.8466, cb 0.8478)
-INFO __main__: lgb_minus_renewal_intent     lgb AUC 0.8424 +/- 0.0150 (OOF per repeat [0.8416, 0.8422, 0.8423])
-INFO __main__: lgb_minus_payments           lgb AUC 0.8429 +/- 0.0144 (OOF per repeat [0.842, 0.8421, 0.8432])
-INFO __main__: lgb_minus_engagement         lgb AUC 0.8418 +/- 0.0133 (OOF per repeat [0.8404, 0.8425, 0.8416])
-INFO __main__: lgb_minus_learning           lgb AUC 0.6492 +/- 0.0150 (OOF per repeat [0.6524, 0.6451, 0.6499])
-INFO __main__: lgb_minus_cross_room         lgb AUC 0.8435 +/- 0.0150 (OOF per repeat [0.8418, 0.8435, 0.8441])
-INFO __main__: lgb_minus_context            lgb AUC 0.8431 +/- 0.0137 (OOF per repeat [0.8426, 0.8419, 0.8434])
-INFO __main__: lgb_no_te                    lgb AUC 0.8424 +/- 0.0144 (OOF per repeat [0.8418, 0.8422, 0.8422])
-INFO __main__: wrote submission.csv, oof.csv, metrics.json in 1380s
+INFO __main__: lgb_full                     lgb AUC 0.8547 +/- 0.0146 (OOF per repeat [0.8529, 0.8555, 0.8545])

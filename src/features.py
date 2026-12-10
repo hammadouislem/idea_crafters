@@ -187,6 +187,20 @@ def learning_features(split: Split, s: pd.DataFrame) -> pd.DataFrame:
     out["quiz_other_room_n"] = q[~q["own"]].groupby("subscription_id").size()
     out[["quiz_n", "quiz_n_distinct", "quiz_last14", "quiz_other_room_n"]] = \
         out[["quiz_n", "quiz_n_distinct", "quiz_last14", "quiz_other_room_n"]].fillna(0)
+
+    # completion-vs-score mismatch. EDA: renewal is high when completion and quiz score
+    # "match" (low/low or high/high) and ~0 when they diverge -- a diagonal that
+    # axis-aligned tree splits only approximate, so we give it explicitly.
+    graded = q.dropna(subset=["ratio"])
+    out["quiz_score_own"] = graded[graded["own"]].groupby("subscription_id")["ratio"].mean()
+    out["quiz_score_first"] = graded[graded["attempt_number"] == 1].groupby("subscription_id")["ratio"].mean()
+    out["quiz_score_max"] = graded.groupby("subscription_id")["ratio"].max()
+    comp = out["own_completion"].fillna(0) / 100
+    for src in ["quiz_score_mean", "quiz_score_last", "quiz_score_own", "quiz_score_first"]:
+        sfx = src.replace("quiz_score_", "")
+        out[f"cs_gap_{sfx}"] = (comp - out[src]).abs()
+        out[f"cs_signed_{sfx}"] = comp - out[src]
+    out["cs_product"] = comp * out["quiz_score_mean"]
     return out
 
 
@@ -284,7 +298,7 @@ def group_of(col: str) -> str:
         return "payments"
     if col.startswith(("ev_", "main_event", "video_", "search_")):
         return "engagement"
-    if col.startswith(("own_", "quiz_")):
+    if col.startswith(("own_", "quiz_", "cs_")):
         return "learning"
     if col.startswith(("other_", "n_other")):
         return "cross_room"

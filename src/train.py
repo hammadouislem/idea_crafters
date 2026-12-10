@@ -30,13 +30,13 @@ from .features import CAT_COLS, ID_COLS, group_of
 log = logging.getLogger(__name__)
 
 LGB_PARAMS: dict = dict(
-    objective="binary", learning_rate=0.02, n_estimators=600, num_leaves=15,
+    objective="binary", learning_rate=0.02, n_estimators=600, num_leaves=4,  # sweep: 3-7 leaves plateau at 0.853-0.855, 15 -> 0.850, 31 -> 0.846
     min_child_samples=40, subsample=0.8, subsample_freq=1, colsample_bytree=0.6,
     reg_lambda=5.0, min_split_gain=0.0, verbose=-1, random_state=config.SEED,
     max_cat_to_onehot=8, cat_smooth=30, cat_l2=10,
 )
 CB_PARAMS: dict = dict(
-    iterations=1200, learning_rate=0.03, depth=5, l2_leaf_reg=6, random_seed=config.SEED,
+    iterations=1200, learning_rate=0.03, depth=4, l2_leaf_reg=6, random_seed=config.SEED,
     verbose=0, allow_writing_files=False, thread_count=-1,
 )
 TE_SMOOTH = 30.0

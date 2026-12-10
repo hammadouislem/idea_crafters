@@ -44,7 +44,7 @@ ACTION_FEATURES: dict[str, dict] = {
     "quiz_live": dict(
         cols=["quiz_n", "quiz_n_distinct", "quiz_last14", "quiz_days_since_last", "quiz_retry_share",
               "quiz_inprogress_share", "quiz_tab_switch_mean", "quiz_time_min_median", "quiz_score_mean",
-              "quiz_score_last", "ev_quiz_start", "ev_live_join"],
+              "quiz_score_last", "quiz_score_own", "quiz_score_first", "quiz_score_max", "ev_quiz_start", "ev_live_join"],
         weak=lambda X: X["quiz_n"] == 0),
     "onboarding": dict(
         cols=["ev_first14", "ev_trend_14"],
@@ -151,6 +151,23 @@ def _model_matrix(X: pd.DataFrame, y: pd.Series) -> tuple[lgb.Booster, list[str]
     return booster, cols, X[base_cols].join(enc)[cols]
 
 
+def _recompute_derived(M: pd.DataFrame) -> pd.DataFrame:
+    """Keep derived completion x score features consistent after a what-if swap."""
+    if "own_completion" not in M:
+        return M
+    comp = M["own_completion"].fillna(0) / 100
+    for sfx in ["mean", "last", "own", "first"]:
+        src = f"quiz_score_{sfx}"
+        if src in M:
+            if f"cs_gap_{sfx}" in M:
+                M[f"cs_gap_{sfx}"] = (comp - M[src]).abs()
+            if f"cs_signed_{sfx}" in M:
+                M[f"cs_signed_{sfx}"] = comp - M[src]
+    if "cs_product" in M and "quiz_score_mean" in M:
+        M["cs_product"] = comp * M["quiz_score_mean"]
+    return M
+
+
 def whatif_lifts(X: pd.DataFrame, y: pd.Series, r1: float) -> list[dict]:
     booster, cols, M = _model_matrix(X, y)
     p0 = booster.predict(M)
@@ -171,6 +188,7 @@ def whatif_lifts(X: pd.DataFrame, y: pd.Series, r1: float) -> list[dict]:
                     M2.iloc[weak_idx, M2.columns.get_loc(c)] = pd.Categorical(vals, categories=M[c].cat.categories)
                 else:
                     M2.iloc[weak_idx, M2.columns.get_loc(c)] = vals
+            M2 = _recompute_derived(M2)
             deltas.append(booster.predict(M2)[weak_idx] - p0[weak_idx])
         d = np.mean(deltas, axis=0)
         full_move_pop = float(d.sum() / len(X))  # if EVERY weak student moved
