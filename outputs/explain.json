@@ -310,6 +310,7 @@
       "observed_gap": 0.2293,
       "weak_share": 0.2319,
       "lift": 0.0186,
+      "evidence": "strong",
       "scenario_1m": {
         "r1": 0.6122,
         "expected_periods": 4.722,
@@ -329,6 +330,7 @@
       "observed_gap": 0.045,
       "weak_share": 0.4161,
       "lift": 0.0056,
+      "evidence": "weak",
       "scenario_1m": {
         "r1": 0.5992,
         "expected_periods": 4.516,
@@ -348,6 +350,7 @@
       "observed_gap": 0.3548,
       "weak_share": 0.5395,
       "lift": 0.0479,
+      "evidence": "strong",
       "scenario_1m": {
         "r1": 0.6415,
         "expected_periods": 5.243,
@@ -367,6 +370,7 @@
       "observed_gap": 0.0185,
       "weak_share": 0.3372,
       "lift": 0.0025,
+      "evidence": "none",
       "scenario_1m": {
         "r1": 0.5961,
         "expected_periods": 4.469,
@@ -385,12 +389,13 @@
       "closure": 0.25,
       "observed_gap": -0.0186,
       "weak_share": 0.4364,
-      "lift": -0.002,
+      "lift": 0.0,
+      "evidence": "none",
       "scenario_1m": {
-        "r1": 0.5916,
-        "expected_periods": 4.402,
-        "ltv_multiple": 1.532,
-        "payback_ratio": 0.554,
+        "r1": 0.5936,
+        "expected_periods": 4.431,
+        "ltv_multiple": 1.542,
+        "payback_ratio": 0.555,
         "viable": false,
         "r_star": 0.884
       }
@@ -405,6 +410,7 @@
       "observed_gap": 0.1719,
       "weak_share": 0.3942,
       "lift": 0.0169,
+      "evidence": "strong",
       "scenario_1m": {
         "r1": 0.6105,
         "expected_periods": 4.694,
@@ -416,7 +422,7 @@
     }
   ],
   "action_summary": {
-    "total_lift": 0.0895,
+    "total_lift": 0.0915,
     "scenarios": {
       "today": {
         "r1": 0.5936,
@@ -427,10 +433,10 @@
         "r_star": 0.884
       },
       "all_actions_1m": {
-        "r1": 0.6831,
-        "expected_periods": 6.15,
-        "ltv_multiple": 2.141,
-        "payback_ratio": 0.586,
+        "r1": 0.6851,
+        "expected_periods": 6.2,
+        "ltv_multiple": 2.158,
+        "payback_ratio": 0.587,
         "viable": false,
         "r_star": 0.884
       },
@@ -444,10 +450,10 @@
         "price": 9000
       },
       "bundle_3m_all_actions": {
-        "r1": 0.5857,
-        "expected_periods": 5.623,
-        "ltv_multiple": 5.033,
-        "payback_ratio": 1.419,
+        "r1": 0.5877,
+        "expected_periods": 5.662,
+        "ltv_multiple": 5.068,
+        "payback_ratio": 1.421,
         "viable": true,
         "r_star": 0.7016,
         "price": 9000
