@@ -341,50 +341,50 @@
     {
       "action": "completion",
       "weak_share": 0.5395,
-      "mean_delta_weak": 0.24,
-      "full_move_lift": 0.1295,
-      "lift": 0.0388,
-      "lift_on_r1_scale": 0.0263
+      "mean_delta_weak": 0.2316,
+      "full_move_lift": 0.1249,
+      "lift": 0.0375,
+      "lift_on_r1_scale": 0.0254
     },
     {
       "action": "reengage",
       "weak_share": 0.2319,
-      "mean_delta_weak": 0.1023,
-      "full_move_lift": 0.0237,
-      "lift": 0.0071,
-      "lift_on_r1_scale": 0.0048
+      "mean_delta_weak": 0.099,
+      "full_move_lift": 0.0229,
+      "lift": 0.0069,
+      "lift_on_r1_scale": 0.0047
     },
     {
       "action": "quiz_live",
       "weak_share": 0.3942,
-      "mean_delta_weak": 0.0658,
-      "full_move_lift": 0.0259,
-      "lift": 0.0078,
-      "lift_on_r1_scale": 0.0053
+      "mean_delta_weak": 0.0624,
+      "full_move_lift": 0.0246,
+      "lift": 0.0074,
+      "lift_on_r1_scale": 0.005
     },
     {
       "action": "onboarding",
       "weak_share": 0.4161,
-      "mean_delta_weak": -0.0032,
-      "full_move_lift": -0.0013,
-      "lift": -0.0004,
-      "lift_on_r1_scale": -0.0003
+      "mean_delta_weak": -0.0006,
+      "full_move_lift": -0.0002,
+      "lift": -0.0001,
+      "lift_on_r1_scale": -0.0001
     },
     {
       "action": "payment",
       "weak_share": 0.3372,
-      "mean_delta_weak": 0.0314,
-      "full_move_lift": 0.0106,
-      "lift": 0.0032,
-      "lift_on_r1_scale": 0.0022
+      "mean_delta_weak": 0.021,
+      "full_move_lift": 0.0071,
+      "lift": 0.0021,
+      "lift_on_r1_scale": 0.0014
     },
     {
       "action": "stalled_high_scorers",
       "weak_share": 0.0481,
-      "mean_delta_weak": 0.3234,
-      "full_move_lift": 0.0156,
-      "lift": 0.0047,
-      "lift_on_r1_scale": 0.0032
+      "mean_delta_weak": 0.3407,
+      "full_move_lift": 0.0164,
+      "lift": 0.0049,
+      "lift_on_r1_scale": 0.0033
     }
   ],
   "adoption": 0.3,

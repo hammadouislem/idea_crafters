@@ -40,6 +40,11 @@ CB_PARAMS: dict = dict(
     verbose=0, allow_writing_files=False, thread_count=-1,
 )
 TE_SMOOTH = 30.0
+# In-fold feature selection (mentor request: fewer variables). Sweep, LightGBM, 5x2 CV:
+# all 125 -> 0.8546 | top 80 -> 0.8548 | 50 -> 0.8542 | 35 -> 0.8536 | 15 -> 0.8527.
+# 80 keeps the score with 36% fewer features; 15 keeps 99.8% of it (reported as a compact model).
+FINAL_TOP_K = 80
+COMPACT_TOP_K = 15
 
 
 # --------------------------------------------------------------------------- target encoding
@@ -71,6 +76,7 @@ class ModelSpec:
     name: str
     drop_groups: tuple[str, ...] = ()
     use_te: bool = True
+    top_k: int | None = None  # keep the k most important features, chosen INSIDE each training fold
 
 
 def feature_cols(X: pd.DataFrame, drop_groups: tuple[str, ...] = ()) -> list[str]:
@@ -86,6 +92,21 @@ def fit_predict_lgb(Xa: pd.DataFrame, ya: pd.Series, Xb: pd.DataFrame, cols: lis
     m = lgb.LGBMClassifier(**{**LGB_PARAMS, "random_state": seed})
     m.fit(A, ya)
     return m.predict_proba(B)[:, 1], m, list(A.columns)
+
+
+def select_top_k(Xa: pd.DataFrame, ya: pd.Series, cols: list[str], k: int, seed: int) -> list[str]:
+    """Rank features by LightGBM gain on the TRAINING part only and keep the top k.
+
+    Called inside every CV fold, so the held-out students never influence which
+    features are kept (selecting on the full train set would leak and inflate CV).
+    Gain is averaged over 3 seeds to stabilise the ranking.
+    """
+    gain = pd.Series(0.0, index=cols)
+    for j in range(3):
+        m = lgb.LGBMClassifier(**{**LGB_PARAMS, "random_state": seed + 1000 * (j + 1), "importance_type": "gain"})
+        m.fit(Xa[cols], ya)
+        gain += pd.Series(m.feature_importances_, index=cols)
+    return gain.sort_values(ascending=False).index[:k].tolist()
 
 
 def _cb_frame(X: pd.DataFrame, cols: list[str]) -> tuple[pd.DataFrame, list[str]]:
@@ -115,14 +136,15 @@ def cross_validate(X: pd.DataFrame, y: pd.Series, spec: ModelSpec, model: str = 
     for i, (a, b) in enumerate(rskf.split(X, y)):
         rep = i // config.N_FOLDS
         seed = config.SEED + i
+        fcols = select_top_k(X.iloc[a], y.iloc[a], cols, spec.top_k, seed) if spec.top_k else cols
         if model == "lgb":
-            p, _, _ = fit_predict_lgb(X.iloc[a], y.iloc[a], X.iloc[b], cols, spec.use_te, seed)
+            p, _, _ = fit_predict_lgb(X.iloc[a], y.iloc[a], X.iloc[b], fcols, spec.use_te, seed)
         else:
-            p = fit_predict_cb(X.iloc[a], y.iloc[a], X.iloc[b], cols, seed)
+            p = fit_predict_cb(X.iloc[a], y.iloc[a], X.iloc[b], fcols, seed)
         oof[rep, b] = p
         fold_auc.append(roc_auc_score(y.iloc[b], p))
     rep_auc = [roc_auc_score(y, oof[r]) for r in range(n_repeats)]
-    res = dict(name=spec.name, model=model, n_features=len(cols),
+    res = dict(name=spec.name, model=model, n_features=spec.top_k or len(cols),
                fold_auc=[round(a, 4) for a in fold_auc],
                auc_mean=float(np.mean(fold_auc)), auc_std=float(np.std(fold_auc)),
                oof_auc_per_repeat=[round(a, 4) for a in rep_auc],
@@ -134,7 +156,7 @@ def cross_validate(X: pd.DataFrame, y: pd.Series, spec: ModelSpec, model: str = 
 
 def fit_full_and_predict(X: pd.DataFrame, y: pd.Series, Xt: pd.DataFrame, use_cb: bool,
                          w_cb: float, n_seeds: int = 5) -> tuple[np.ndarray, lgb.LGBMClassifier, list[str]]:
-    cols = feature_cols(X)
+    cols = select_top_k(X, y, feature_cols(X), FINAL_TOP_K, config.SEED) if FINAL_TOP_K else feature_cols(X)
     preds, model, used = [], None, []
     for k in range(n_seeds):
         p, model, used = fit_predict_lgb(X, y, Xt, cols, True, config.SEED + 100 + k)
@@ -156,12 +178,12 @@ def main(fast: bool = False, use_cb: bool = True, ablation: bool = True) -> dict
     t0 = time.time()
     X, y, Xt = load_cached()
     n_rep = 1 if fast else config.N_REPEATS
-    base = cross_validate(X, y, ModelSpec("lgb_full"), "lgb", n_rep)
+    base = cross_validate(X, y, ModelSpec("lgb_full", top_k=FINAL_TOP_K), "lgb", n_rep)
     results = {"lgb_full": base}
 
     w_cb, blend_auc = 0.0, roc_auc_score(y, base["oof"])
     if use_cb:
-        cb = cross_validate(X, y, ModelSpec("catboost_full"), "cb", n_rep)
+        cb = cross_validate(X, y, ModelSpec("catboost_full", top_k=FINAL_TOP_K), "cb", n_rep)
         results["catboost_full"] = cb
         grid = np.round(np.arange(0, 1.01, 0.1), 1)
         scores = {w: roc_auc_score(y, _rank_blend(base["oof"], cb["oof"], w)) for w in grid}
@@ -174,6 +196,8 @@ def main(fast: bool = False, use_cb: bool = True, ablation: bool = True) -> dict
         for g in ["renewal_intent", "payments", "engagement", "learning", "cross_room", "context"]:
             results[f"lgb_minus_{g}"] = cross_validate(X, y, ModelSpec(f"lgb_minus_{g}", (g,)), "lgb", n_rep)
         results["lgb_no_target_encoding"] = cross_validate(X, y, ModelSpec("lgb_no_te", use_te=False), "lgb", n_rep)
+        results["lgb_all_features"] = cross_validate(X, y, ModelSpec("lgb_all_features"), "lgb", n_rep)
+        results["lgb_compact_top15"] = cross_validate(X, y, ModelSpec("lgb_compact_top15", top_k=COMPACT_TOP_K), "lgb", n_rep)
 
     pred, model, used = fit_full_and_predict(X, y, Xt, use_cb, w_cb)
     sub = pd.read_csv(config.SAMPLE_SUBMISSION)[[config.ID]]
@@ -193,6 +217,8 @@ def main(fast: bool = False, use_cb: bool = True, ablation: bool = True) -> dict
         "final_oof_auc": round(float(blend_auc), 4),
         "models": {k: {kk: vv for kk, vv in v.items() if kk != "oof"} for k, v in results.items()},
         "lgb_params": LGB_PARAMS, "cb_params": CB_PARAMS, "target_encoding_smoothing": TE_SMOOTH,
+        "feature_selection": {"final_top_k": FINAL_TOP_K, "compact_top_k": COMPACT_TOP_K,
+                              "n_features_available": len(feature_cols(X)), "selected_features": used},
         "n_train": int(len(X)), "n_test": int(len(Xt)), "positive_rate": round(float(y.mean()), 4),
         "runtime_s": round(time.time() - t0, 1),
     }

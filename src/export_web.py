@@ -60,6 +60,7 @@ def _write(name: str, obj: object) -> None:
 def build_payloads() -> dict[str, dict]:
     metrics, surv, econ, expl, rob = (_load("metrics.json"), _load("survival.json"),
                                       _load("economics.json"), _load("explain.json"), _load("robustness.json"))
+    eco = _load("econometrics.json")
     oof = pd.read_csv(config.OUT_DIR / "oof.csv")
     fpr, tpr, _ = roc_curve(oof["y"], oof["oof_final"])
     idx = np.unique(np.linspace(0, len(fpr) - 1, 120).astype(int))
@@ -110,7 +111,7 @@ def build_payloads() -> dict[str, dict]:
     robustness = dict(bootstrap=rob["bootstrap"], tail=rob["tail_sensitivity"], bundle=rob["bundle"],
                       plan_mix=rob["plan_mix"], quiz=rob["quiz_paradox"], n_boot=rob["n_boot"], adoption=rob["adoption"])
     return dict(verdict=verdict, model=model, retention=retention, economics=economics,
-                segments=segments, actions=actions, robustness=robustness)
+                segments=segments, actions=actions, robustness=robustness, econometrics=eco)
 
 
 # --------------------------------------------------------------------------- slide charts
@@ -231,11 +232,12 @@ def make_figures(p: dict[str, dict]) -> list[str]:
 
     # 7. ablation: AUC without each feature family
     ab = pd.DataFrame(p["model"]["ablation"])
-    ab = ab[ab["name"].str.startswith("lgb_minus") | (ab["name"] == "lgb_full")].copy()
-    ab["label"] = ab["name"].str.replace("lgb_minus_", "without ").str.replace("lgb_full", "all features").str.replace("_", " ")
+    ab = ab[ab["name"].str.startswith("lgb_minus") | ab["name"].isin(["lgb_full", "lgb_compact_top15"])].copy()
+    ab["label"] = (ab["name"].str.replace("lgb_minus_", "without ").str.replace("lgb_compact_top15", "compact: top 15 features")
+                   .str.replace("lgb_full", "final: top 80 features").str.replace("_", " "))
     ab = ab.sort_values("auc")
     fig, ax = plt.subplots(figsize=(7, 3.8))
-    ax.barh(ab["label"], ab["auc"], color=[BAD if a < 0.8 else ACCENT if n == "lgb_full" else MUTED
+    ax.barh(ab["label"], ab["auc"], color=[BAD if a < 0.8 else ACCENT if n in ("lgb_full", "lgb_compact_top15") else MUTED
                                            for a, n in zip(ab["auc"], ab["name"])])
     for yv, a in enumerate(ab["auc"]):
         ax.text(a + 0.004, yv, f"{a:.3f}", va="center", fontsize=9, color=INK)

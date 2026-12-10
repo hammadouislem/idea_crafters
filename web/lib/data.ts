@@ -7,6 +7,7 @@ import economicsRaw from "@/public/data/economics.json";
 import segmentsRaw from "@/public/data/segments.json";
 import actionsRaw from "@/public/data/actions.json";
 import robustnessRaw from "@/public/data/robustness.json";
+import econometricsRaw from "@/public/data/econometrics.json";
 
 const VerdictSchema = z.object({
   headline: z.string(),
@@ -124,6 +125,26 @@ export const economics = EconomicsSchema.parse(economicsRaw);
 export const segments = SegmentsSchema.parse(segmentsRaw);
 export const actions = ActionsSchema.parse(actionsRaw);
 export const robustness = RobustnessSchema.parse(robustnessRaw);
+
+const Coef = z.object({ variable: z.string(), odds_ratio: z.number(), or_ci_low: z.number(), or_ci_high: z.number(), p_value: z.number() });
+const Delong = z.object({ auc_1: z.number(), auc_2: z.number(), diff: z.number(), z: z.number(), p_value: z.number(), auc_1_ci95: z.array(z.number()), model_2: z.string() });
+const EconometricsSchema = z.object({
+  logit: z.object({ n: z.number(), pseudo_r2_mcfadden: z.number(), llr_stat: z.number(), llr_df: z.number(), llr_p_value: z.number(),
+    coefficients: z.array(Coef), vif: z.array(z.object({ variable: z.string(), vif: z.number() })), max_vif: z.number() }),
+  interaction: z.object({ n: z.number(),
+    interaction: z.object({ coef: z.number(), lr_stat: z.number(), lr_p_value: z.number(), pseudo_r2_without: z.number(), pseudo_r2_with: z.number() }),
+    mismatch: z.object({ coef: z.number(), odds_ratio_per_0_1: z.number(), lr_p_value: z.number(), pseudo_r2_with: z.number() }) }),
+  gap_tests: z.array(z.object({ segment: z.string(), rate_yes: z.number(), rate_no: z.number(), gap_pts: z.number(), z: z.number(),
+    p_value: z.number(), p_holm: z.number(), significant_5pct_holm: z.boolean() })),
+  logrank: z.array(z.object({ segment: z.string(), groups: z.number(), test_statistic: z.number(), df: z.number(), p_value: z.number(),
+    p_holm: z.number(), significant_5pct_holm: z.boolean() })),
+  cox: z.object({ n: z.number(), concordance: z.number(),
+    coefficients: z.array(z.object({ variable: z.string(), hazard_ratio: z.number(), hr_ci_low: z.number(), hr_ci_high: z.number(), p_value: z.number() })) }),
+  model_comparison: z.object({ final_vs_logit: Delong, final_vs_single_feature: Delong, logit_oof_auc: z.number() }),
+  calibration: z.object({ statistic: z.number(), df: z.number(), p_value: z.number(), brier: z.number(),
+    table: z.array(z.object({ decile: z.number(), n: z.number(), observed_rate: z.number(), predicted_rate: z.number() })) }),
+});
+export const econometrics = EconometricsSchema.parse(econometricsRaw);
 
 export type Retention = z.infer<typeof RetentionSchema>;
 export type Economics = z.infer<typeof EconomicsSchema>;

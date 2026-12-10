@@ -5,8 +5,8 @@
    ▲ Next.js 15.5.29 (Turbopack)
 
    Creating an optimized production build ...
- ✓ Finished writing to disk in 80ms
- ✓ Compiled successfully in 5.3s
+ ✓ Finished writing to disk in 51ms
+ ✓ Compiled successfully in 3.9s
    Linting and checking validity of types ...
 
 ./components/charts.tsx
@@ -14,11 +14,11 @@
 
 info  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/app/api-reference/config/eslint#disabling-rules
    Collecting page data ...
-   Generating static pages (0/10) ...
-   Generating static pages (2/10) 
-   Generating static pages (4/10) 
-   Generating static pages (7/10) 
- ✓ Generating static pages (10/10)
+   Generating static pages (0/11) ...
+   Generating static pages (2/11) 
+   Generating static pages (5/11) 
+   Generating static pages (8/11) 
+ ✓ Generating static pages (11/11)
    Finalizing page optimization ...
    Collecting build traces ...
 
@@ -29,12 +29,13 @@ Route (app)                         Size  First Load JS
 ├ ○ /economics                   2.55 kB         122 kB
 ├ ○ /model                           0 B         231 kB
 ├ ○ /retention                       0 B         231 kB
-└ ○ /segments                        0 B         119 kB
+├ ○ /segments                        0 B         119 kB
+└ ○ /tests                           0 B         119 kB
 + First Load JS shared by all     124 kB
   ├ chunks/537f0e36d814e67f.js   21.3 kB
   ├ chunks/c20516c263ef3a09.js   17.2 kB
   └ chunks/f5d50f607c8f4ce8.js   59.2 kB
-  └ other shared chunks (total)  26.3 kB
+  └ other shared chunks (total)  26.4 kB
 
 
 ○  (Static)  prerendered as static content

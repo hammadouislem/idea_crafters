@@ -2,8 +2,8 @@
  "headline": "Not viable in the base case: at today's prices and retention the platform earns back 1.5x the ad cost over a student's lifetime (needs 3x) and only 55% of it within two periods.",
  "fix": "It becomes viable with 3-month prepaid bundles (from 7,500 DZD; at 9,000 DZD it holds in 99% of bootstrap resamples) plus learning-driven retention actions.",
  "kpis": {
-  "auc": 0.8492,
-  "auc_std": 0.0147,
+  "auc": 0.856,
+  "auc_std": 0.0145,
   "r1": 0.5936,
   "expected_periods": 4.431,
   "r_star": 0.884,
@@ -18,6 +18,6 @@
   "p_viable_base": 0.0,
   "p_viable_bundle": 0.987,
   "bundle_min_price": 7500,
-  "learning_ablation_auc": 0.6492
+  "learning_ablation_auc": 0.6641
  }
 }

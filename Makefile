@@ -1,8 +1,8 @@
 PY ?= python
 
-.PHONY: all features train survival economics explain robustness export test web zip clean
+.PHONY: all features train survival economics explain robustness econometrics export test web zip clean
 
-all: features train survival economics explain robustness export
+all: features train survival economics explain robustness econometrics export
 
 features:   ## load -> leakage checks -> features (cached in outputs/cache)
 	$(PY) -m src.build_features
@@ -16,6 +16,8 @@ explain:    ## SHAP, segment gaps, action sizing
 	$(PY) -m src.explain
 robustness: ## bootstrap CIs, tail sensitivity, bundle pricing, quiz paradox
 	$(PY) -m src.robustness
+econometrics: ## logit odds ratios, LR/interaction tests, VIF, z-tests (Holm), log-rank, Cox, DeLong, Hosmer-Lemeshow
+	$(PY) -m src.econometrics
 export:     ## JSON for web/ + slide charts
 	$(PY) -m src.export_web
 test:

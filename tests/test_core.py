@@ -99,3 +99,22 @@ def test_bundle_max_conversion_drop_is_the_viability_boundary() -> None:
     a_eff = 2500 / (1 - row["max_conversion_drop"])
     v = economics.evaluate(9000, a_eff, 0.25, 0.0, 0.5, 4.2)
     assert min(v.payback_2p / a_eff, v.ltv_multiple / 3) == pytest.approx(1.0, abs=2e-3)
+
+
+def test_delong_matches_sklearn_auc_and_detects_no_difference() -> None:
+    from sklearn.metrics import roc_auc_score
+    from src.econometrics import delong_test
+    rng = np.random.default_rng(0)
+    y = rng.integers(0, 2, 400)
+    p1 = y * 0.6 + rng.normal(0, 0.5, 400)
+    res = delong_test(y, p1, p1.copy())
+    assert res["auc_1"] == pytest.approx(roc_auc_score(y, p1), abs=1e-4)
+    assert res["diff"] == pytest.approx(0.0, abs=1e-9)
+
+
+def test_hosmer_lemeshow_accepts_a_calibrated_model() -> None:
+    from src.econometrics import hosmer_lemeshow
+    rng = np.random.default_rng(1)
+    p = rng.uniform(0.05, 0.95, 5000)
+    y = (rng.uniform(size=5000) < p).astype(int)
+    assert hosmer_lemeshow(y, p)["p_value"] > 0.01

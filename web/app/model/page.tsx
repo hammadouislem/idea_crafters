@@ -3,8 +3,8 @@ import { FoldBars, GroupLegend, RocChart, ShapBars } from "@/components/charts";
 import { model } from "@/lib/data";
 
 const LABEL: Record<string, string> = {
-  lgb_full: "LightGBM, all features",
-  catboost_full: "CatBoost, all features",
+  lgb_full: "LightGBM, top 80 features (final)",
+  catboost_full: "CatBoost, top 80 features",
   lgb_minus_renewal_intent: "− renewal intent",
   lgb_minus_payments: "− payments",
   lgb_minus_engagement: "− engagement dynamics",
@@ -12,6 +12,8 @@ const LABEL: Record<string, string> = {
   lgb_minus_cross_room: "− cross-room",
   lgb_minus_context: "− context",
   lgb_no_target_encoding: "− target encoding of ids",
+  lgb_all_features: "all 125 features (no selection)",
+  lgb_compact_top15: "compact model: top 15 features",
 };
 
 export default function ModelPage() {

@@ -1,0 +1,56 @@
+INFO src.load: [train] dropped 1122 duplicate analytics events
+INFO src.load: [test] dropped 274 duplicate analytics events
+INFO src.build_features: leakage report: {"train": {"analytics_events.created_at": 0, "quiz_attempts.started_at": 0, "quiz_attempts.completed_at": 0, "student_room_progress.last_accessed_at": 0, "payments.paid_at": 0, "payments.failed_at": 0, "subscription_renewals.starts_at": 0, "subscription_renewals.paid_at": 0, "users.created_after_start": 0, "analytics_events_duplicates_dropped": 1122}, "test": {"analytics_events.created_at": 0, "quiz_attempts.started_at": 0, "quiz_attempts.completed_at": 0, "student_room_progress.last_accessed_at": 0, "payments.paid_at": 0, "payments.failed_at": 0, "subscription_renewals.starts_at": 0, "subscription_renewals.paid_at": 0, "users.created_after_start": 0, "analytics_events_duplicates_dropped": 274}}
+INFO src.build_features: features: train (4528, 128) test (1132, 128)
+INFO pipeline: step features (load + leakage checks + features)   done in   3.5s
+INFO src.train: lgb_full                     lgb AUC 0.8549 +/- 0.0145 (OOF per repeat [0.8536, 0.8553, 0.8546])
+INFO src.train: catboost_full                cb AUC 0.8494 +/- 0.0141 (OOF per repeat [0.8482, 0.8501, 0.8485])
+INFO src.train: blend weight CatBoost=0.1 -> OOF AUC 0.8560 (lgb 0.8559, cb 0.8521)
+INFO src.train: lgb_minus_renewal_intent     lgb AUC 0.8546 +/- 0.0144 (OOF per repeat [0.853, 0.8552, 0.8544])
+INFO src.train: lgb_minus_payments           lgb AUC 0.8543 +/- 0.0145 (OOF per repeat [0.8525, 0.8548, 0.8546])
+INFO src.train: lgb_minus_engagement         lgb AUC 0.8533 +/- 0.0127 (OOF per repeat [0.8523, 0.8538, 0.8531])
+INFO src.train: lgb_minus_learning           lgb AUC 0.6641 +/- 0.0162 (OOF per repeat [0.6683, 0.66, 0.6629])
+INFO src.train: lgb_minus_cross_room         lgb AUC 0.8550 +/- 0.0144 (OOF per repeat [0.8534, 0.856, 0.8544])
+INFO src.train: lgb_minus_context            lgb AUC 0.8545 +/- 0.0140 (OOF per repeat [0.8532, 0.8554, 0.8535])
+INFO src.train: lgb_no_te                    lgb AUC 0.8548 +/- 0.0144 (OOF per repeat [0.8527, 0.8555, 0.8551])
+INFO src.train: lgb_all_features             lgb AUC 0.8547 +/- 0.0146 (OOF per repeat [0.8529, 0.8555, 0.8545])
+INFO src.train: lgb_compact_top15            lgb AUC 0.8528 +/- 0.0138 (OOF per repeat [0.851, 0.8536, 0.8524])
+INFO src.train: wrote submission.csv, oof.csv, metrics.json in 825s
+INFO pipeline: step train                                         done in 824.9s
+INFO src.survival: overall r1=0.594 r2=0.763 tail=0.839 E[periods]=4.43
+INFO pipeline: step survival                                      done in   0.2s
+INFO src.load: [train] dropped 1122 duplicate analytics events
+INFO src.economics: online share 0.068 | base overall: P=3500 LTVx=1.54 payback=1387 viable=False r*=0.884 Pmin=6807
+INFO src.economics: share of students viable: base 3.6% | best corner 70.1%
+INFO pipeline: step economics                                     done in   0.2s
+C:\Users\IT Doctor\Desktop\PROJECTS\idea_crafters\.venv\Lib\site-packages\shap\explainers\_tree.py:578: UserWarning: LightGBM binary classifier with TreeExplainer shap values output has changed to a list of ndarray
+  warnings.warn(
+C:\Users\IT Doctor\Desktop\PROJECTS\idea_crafters\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:3037: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+C:\Users\IT Doctor\Desktop\PROJECTS\idea_crafters\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py:3038: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+INFO src.robustness: what-if completion             weak 54% mean dP(weak)=+0.232 -> lift 0.037
+INFO src.robustness: what-if reengage               weak 23% mean dP(weak)=+0.099 -> lift 0.007
+INFO src.robustness: what-if quiz_live              weak 39% mean dP(weak)=+0.062 -> lift 0.007
+INFO src.robustness: what-if onboarding             weak 42% mean dP(weak)=-0.001 -> lift -0.000
+INFO src.robustness: what-if payment                weak 34% mean dP(weak)=+0.021 -> lift 0.002
+INFO src.robustness: what-if stalled_high_scorers   weak 5% mean dP(weak)=+0.341 -> lift 0.005
+INFO src.explain: top SHAP: ['cs_product', 'cs_gap_mean', 'own_days_since_access', 'own_completion', 'cs_gap_own', 'ev_last14', 'cs_signed_mean', 'quiz_score_mean', 'te_teacher_id', 'cs_gap_last']
+INFO pipeline: step explain                                       done in   1.4s
+INFO src.robustness: bootstrap overall  r1 [0.582, 0.606] E [4.086, 4.741] LTVx [1.422, 1.65] P(viable)=0.00
+INFO src.robustness: bootstrap 1m       r1 [0.608, 0.633] E [4.502, 5.151] LTVx [1.567, 1.793] P(viable)=0.00
+INFO src.robustness: bootstrap 3m       r1 [0.461, 0.535] E [3.62, 4.933] LTVx [1.08, 1.472] P(viable)=0.00
+INFO src.robustness: bootstrap 6m       r1 [0.365, 0.439] E [3.86, 5.03] LTVx [2.687, 3.502] P(viable)=0.07
+INFO src.robustness: bootstrap bundle_3m r1 [0.461, 0.532] E [3.538, 4.879] LTVx [3.167, 4.368] P(viable)=0.99
+INFO src.robustness: what-if completion             weak 54% mean dP(weak)=+0.232 -> lift 0.037
+INFO src.robustness: what-if reengage               weak 23% mean dP(weak)=+0.099 -> lift 0.007
+INFO src.robustness: what-if quiz_live              weak 39% mean dP(weak)=+0.062 -> lift 0.007
+INFO src.robustness: what-if onboarding             weak 42% mean dP(weak)=-0.001 -> lift -0.000
+INFO src.robustness: what-if payment                weak 34% mean dP(weak)=+0.021 -> lift 0.002
+INFO src.robustness: what-if stalled_high_scorers   weak 5% mean dP(weak)=+0.341 -> lift 0.005
+INFO pipeline: step robustness (bootstrap, tail, bundle, quiz paradox) done in  10.0s
+INFO src.export_web: wrote 7 JSON files to C:\Users\IT Doctor\Desktop\PROJECTS\idea_crafters\web\public\data and figures ['retention_curve', 'shap_top10', 'viability_heatmap', 'scenarios', 'driver_gaps', 'price_vs_floor', 'ablation', 'quiz_paradox']
+INFO pipeline: step export                                        done in   2.9s
+INFO pipeline: pipeline finished in 843s
+C:\Users\IT Doctor\Desktop\PROJECTS\idea_crafters\docs\Idea_Crafters_Tutorios_Guide.pdf
+exit=0

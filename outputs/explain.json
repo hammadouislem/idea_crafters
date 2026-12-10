@@ -1,180 +1,180 @@
 {
   "shap_top": [
     {
-      "feature": "own_completion",
-      "mean_abs_shap": 0.78377,
-      "direction": 0.90249,
+      "feature": "cs_product",
+      "mean_abs_shap": 0.5558,
+      "direction": 0.79487,
       "group": "learning"
     },
     {
-      "feature": "quiz_score_mean",
-      "mean_abs_shap": 0.37324,
-      "direction": -0.44487,
+      "feature": "cs_gap_mean",
+      "mean_abs_shap": 0.44971,
+      "direction": -0.91558,
       "group": "learning"
     },
     {
       "feature": "own_days_since_access",
-      "mean_abs_shap": 0.22404,
-      "direction": -0.85585,
+      "mean_abs_shap": 0.20398,
+      "direction": -0.88906,
       "group": "learning"
     },
     {
-      "feature": "own_completed_items",
-      "mean_abs_shap": 0.13646,
-      "direction": 0.62794,
+      "feature": "own_completion",
+      "mean_abs_shap": 0.18697,
+      "direction": 0.92655,
       "group": "learning"
     },
     {
-      "feature": "quiz_score_last",
-      "mean_abs_shap": 0.12797,
-      "direction": -0.65724,
-      "group": "learning"
-    },
-    {
-      "feature": "own_watch_hours",
-      "mean_abs_shap": 0.11535,
-      "direction": 0.43984,
-      "group": "learning"
-    },
-    {
-      "feature": "n_items",
-      "mean_abs_shap": 0.09251,
-      "direction": -0.40872,
-      "group": "context"
-    },
-    {
-      "feature": "te_teacher_id",
-      "mean_abs_shap": 0.09,
-      "direction": -0.67169,
-      "group": "context"
-    },
-    {
-      "feature": "own_watch_h_per_day",
-      "mean_abs_shap": 0.06592,
-      "direction": -0.11456,
+      "feature": "cs_gap_own",
+      "mean_abs_shap": 0.14543,
+      "direction": -0.9118,
       "group": "learning"
     },
     {
       "feature": "ev_last14",
-      "mean_abs_shap": 0.06531,
-      "direction": 0.75681,
+      "mean_abs_shap": 0.09723,
+      "direction": 0.77681,
       "group": "engagement"
     },
     {
-      "feature": "category",
-      "mean_abs_shap": 0.06416,
-      "direction": NaN,
+      "feature": "cs_signed_mean",
+      "mean_abs_shap": 0.07422,
+      "direction": 0.3155,
+      "group": "learning"
+    },
+    {
+      "feature": "quiz_score_mean",
+      "mean_abs_shap": 0.06518,
+      "direction": -0.0275,
+      "group": "learning"
+    },
+    {
+      "feature": "te_teacher_id",
+      "mean_abs_shap": 0.05046,
+      "direction": -0.71386,
       "group": "context"
+    },
+    {
+      "feature": "cs_gap_last",
+      "mean_abs_shap": 0.05044,
+      "direction": -0.94926,
+      "group": "learning"
+    },
+    {
+      "feature": "cs_signed_own",
+      "mean_abs_shap": 0.04763,
+      "direction": 0.57141,
+      "group": "learning"
     },
     {
       "feature": "avg_rating",
-      "mean_abs_shap": 0.0614,
-      "direction": 0.75469,
+      "mean_abs_shap": 0.04443,
+      "direction": 0.72327,
       "group": "context"
     },
     {
+      "feature": "quiz_score_first",
+      "mean_abs_shap": 0.0427,
+      "direction": 0.35411,
+      "group": "learning"
+    },
+    {
       "feature": "ev_days_since_first",
-      "mean_abs_shap": 0.0559,
-      "direction": -0.20102,
+      "mean_abs_shap": 0.04251,
+      "direction": -0.24831,
       "group": "engagement"
     },
     {
+      "feature": "quiz_score_max",
+      "mean_abs_shap": 0.03996,
+      "direction": -0.23922,
+      "group": "learning"
+    },
+    {
+      "feature": "cs_signed_first",
+      "mean_abs_shap": 0.03519,
+      "direction": -0.17614,
+      "group": "learning"
+    },
+    {
+      "feature": "ren_fail_share",
+      "mean_abs_shap": 0.03407,
+      "direction": -0.96489,
+      "group": "renewal_intent"
+    },
+    {
+      "feature": "cs_gap_first",
+      "mean_abs_shap": 0.0335,
+      "direction": -0.88428,
+      "group": "learning"
+    },
+    {
       "feature": "ev_view",
-      "mean_abs_shap": 0.05521,
-      "direction": 0.42413,
+      "mean_abs_shap": 0.03338,
+      "direction": 0.46861,
       "group": "engagement"
     },
     {
       "feature": "account_age_days",
-      "mean_abs_shap": 0.05452,
-      "direction": 0.19489,
+      "mean_abs_shap": 0.03207,
+      "direction": 0.2535,
       "group": "context"
     },
     {
-      "feature": "quiz_time_min_median",
-      "mean_abs_shap": 0.04939,
-      "direction": 0.84008,
+      "feature": "category",
+      "mean_abs_shap": 0.03059,
+      "direction": NaN,
+      "group": "context"
+    },
+    {
+      "feature": "quiz_score_own",
+      "mean_abs_shap": 0.03042,
+      "direction": -0.31788,
       "group": "learning"
     },
     {
       "feature": "last_bad_pay_days_before_exp",
-      "mean_abs_shap": 0.04842,
-      "direction": 0.69584,
+      "mean_abs_shap": 0.02909,
+      "direction": 0.54448,
       "group": "payments"
     },
     {
-      "feature": "first_processor",
-      "mean_abs_shap": 0.04558,
-      "direction": NaN,
-      "group": "payments"
-    },
-    {
-      "feature": "first_pay_days_from_start",
-      "mean_abs_shap": 0.04355,
-      "direction": -0.21821,
-      "group": "payments"
-    },
-    {
-      "feature": "ren_fail_share",
-      "mean_abs_shap": 0.03871,
-      "direction": -0.95708,
-      "group": "renewal_intent"
-    },
-    {
-      "feature": "ev_other_room_share",
-      "mean_abs_shap": 0.03769,
-      "direction": -0.37507,
-      "group": "engagement"
-    },
-    {
-      "feature": "ev_days_since_last",
-      "mean_abs_shap": 0.03631,
-      "direction": -0.58764,
-      "group": "engagement"
-    },
-    {
-      "feature": "te_wilaya_id",
-      "mean_abs_shap": 0.03528,
-      "direction": -0.19275,
+      "feature": "n_items",
+      "mean_abs_shap": 0.02876,
+      "direction": -0.24002,
       "group": "context"
     },
     {
-      "feature": "te_room_id",
-      "mean_abs_shap": 0.03498,
-      "direction": -0.4929,
-      "group": "context"
-    },
-    {
-      "feature": "device_type",
-      "mean_abs_shap": 0.03425,
-      "direction": NaN,
-      "group": "context"
+      "feature": "quiz_time_min_median",
+      "mean_abs_shap": 0.02793,
+      "direction": 0.80259,
+      "group": "learning"
     }
   ],
   "shap_groups": [
     {
       "group": "learning",
-      "mean_abs_shap": 1.96572
-    },
-    {
-      "group": "context",
-      "mean_abs_shap": 0.70389
+      "mean_abs_shap": 2.04286
     },
     {
       "group": "engagement",
-      "mean_abs_shap": 0.60966
+      "mean_abs_shap": 0.3432
+    },
+    {
+      "group": "context",
+      "mean_abs_shap": 0.30658
     },
     {
       "group": "payments",
-      "mean_abs_shap": 0.26333
+      "mean_abs_shap": 0.12406
     },
     {
       "group": "renewal_intent",
-      "mean_abs_shap": 0.15021
+      "mean_abs_shap": 0.08206
     },
     {
       "group": "cross_room",
-      "mean_abs_shap": 0.04483
+      "mean_abs_shap": 0.00739
     }
   ],
   "segment_gaps": [
@@ -321,14 +321,14 @@
       "closure": 0.35,
       "observed_gap": 0.2293,
       "weak_share": 0.2319,
-      "lift": 0.0071,
+      "lift": 0.0069,
       "naive_lift": 0.0186,
       "evidence": "weak",
-      "full_move_lift": 0.0237,
+      "full_move_lift": 0.0229,
       "scenario_1m": {
-        "r1": 0.5984,
-        "expected_periods": 4.504,
-        "ltv_multiple": 1.568,
+        "r1": 0.5983,
+        "expected_periods": 4.502,
+        "ltv_multiple": 1.567,
         "payback_ratio": 0.556,
         "viable": false,
         "r_star": 0.884
@@ -346,7 +346,7 @@
       "lift": 0.0,
       "naive_lift": 0.0056,
       "evidence": "none",
-      "full_move_lift": -0.0013,
+      "full_move_lift": -0.0002,
       "scenario_1m": {
         "r1": 0.5936,
         "expected_periods": 4.431,
@@ -365,14 +365,14 @@
       "closure": 0.25,
       "observed_gap": 0.3548,
       "weak_share": 0.5395,
-      "lift": 0.0388,
+      "lift": 0.0375,
       "naive_lift": 0.0479,
       "evidence": "strong",
-      "full_move_lift": 0.1295,
+      "full_move_lift": 0.1249,
       "scenario_1m": {
-        "r1": 0.6199,
-        "expected_periods": 4.851,
-        "ltv_multiple": 1.688,
+        "r1": 0.619,
+        "expected_periods": 4.836,
+        "ltv_multiple": 1.683,
         "payback_ratio": 0.564,
         "viable": false,
         "r_star": 0.884
@@ -387,14 +387,14 @@
       "closure": 0.4,
       "observed_gap": 0.0185,
       "weak_share": 0.3372,
-      "lift": 0.0032,
+      "lift": 0.0021,
       "naive_lift": 0.0025,
       "evidence": "none",
-      "full_move_lift": 0.0106,
+      "full_move_lift": 0.0071,
       "scenario_1m": {
-        "r1": 0.5958,
-        "expected_periods": 4.464,
-        "ltv_multiple": 1.554,
+        "r1": 0.595,
+        "expected_periods": 4.453,
+        "ltv_multiple": 1.55,
         "payback_ratio": 0.555,
         "viable": false,
         "r_star": 0.884
@@ -431,14 +431,14 @@
       "closure": 0.25,
       "observed_gap": 0.694,
       "weak_share": 0.0481,
-      "lift": 0.0047,
+      "lift": 0.0049,
       "naive_lift": 0.0083,
       "evidence": "weak",
-      "full_move_lift": 0.0156,
+      "full_move_lift": 0.0164,
       "scenario_1m": {
-        "r1": 0.5968,
-        "expected_periods": 4.479,
-        "ltv_multiple": 1.559,
+        "r1": 0.5969,
+        "expected_periods": 4.481,
+        "ltv_multiple": 1.56,
         "payback_ratio": 0.556,
         "viable": false,
         "r_star": 0.884
@@ -453,22 +453,22 @@
       "closure": 0.25,
       "observed_gap": 0.1719,
       "weak_share": 0.3942,
-      "lift": 0.0078,
+      "lift": 0.0074,
       "naive_lift": 0.0169,
       "evidence": "weak",
-      "full_move_lift": 0.0259,
+      "full_move_lift": 0.0246,
       "scenario_1m": {
-        "r1": 0.5989,
-        "expected_periods": 4.511,
-        "ltv_multiple": 1.57,
-        "payback_ratio": 0.557,
+        "r1": 0.5986,
+        "expected_periods": 4.507,
+        "ltv_multiple": 1.569,
+        "payback_ratio": 0.556,
         "viable": false,
         "r_star": 0.884
       }
     }
   ],
   "action_summary": {
-    "total_lift": 0.0616,
+    "total_lift": 0.0588,
     "total_naive_lift": 0.0998,
     "lift_method": "model what-if, 30% adoption",
     "scenarios": {
@@ -481,9 +481,9 @@
         "r_star": 0.884
       },
       "all_actions_1m": {
-        "r1": 0.6353,
-        "expected_periods": 5.126,
-        "ltv_multiple": 1.784,
+        "r1": 0.6334,
+        "expected_periods": 5.091,
+        "ltv_multiple": 1.772,
         "payback_ratio": 0.569,
         "viable": false,
         "r_star": 0.884
@@ -498,10 +498,10 @@
         "price": 9000
       },
       "bundle_3m_all_actions": {
-        "r1": 0.5479,
-        "expected_periods": 4.944,
-        "ltv_multiple": 4.425,
-        "payback_ratio": 1.386,
+        "r1": 0.5456,
+        "expected_periods": 4.905,
+        "ltv_multiple": 4.391,
+        "payback_ratio": 1.383,
         "viable": true,
         "r_star": 0.7016,
         "price": 9000

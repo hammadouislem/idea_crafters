@@ -11,6 +11,7 @@ const NAV = [
   { href: "/economics", label: "Economics" },
   { href: "/segments", label: "Segments" },
   { href: "/actions", label: "Actions" },
+  { href: "/tests", label: "Statistical tests" },
 ];
 
 function ThemeToggle() {

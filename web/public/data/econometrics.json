@@ -1,0 +1,596 @@
+{
+ "logit": {
+  "n": 4528,
+  "pseudo_r2_mcfadden": 0.175,
+  "llr_stat": 1066.76,
+  "llr_df": 12,
+  "llr_p_value": 8.240300450093673e-221,
+  "aic": 5053.9,
+  "coefficients": [
+   {
+    "variable": "completion_per_10pts",
+    "coef": 0.2763,
+    "odds_ratio": 1.3183,
+    "or_ci_low": 1.29,
+    "or_ci_high": 1.3471,
+    "z": 25.005,
+    "p_value": 5.3560003476268827e-138,
+    "significant_5pct": true
+   },
+   {
+    "variable": "took_quiz",
+    "coef": 0.624,
+    "odds_ratio": 1.8664,
+    "or_ci_low": 1.6128,
+    "or_ci_high": 2.1598,
+    "z": 8.374,
+    "p_value": 5.56049848835197e-17,
+    "significant_5pct": true
+   },
+   {
+    "variable": "active_last14d",
+    "coef": 0.2907,
+    "odds_ratio": 1.3374,
+    "or_ci_low": 1.0522,
+    "or_ci_high": 1.7,
+    "z": 2.375,
+    "p_value": 0.017525845451042594,
+    "significant_5pct": true
+   },
+   {
+    "variable": "days_since_access_per_7d",
+    "coef": -0.1294,
+    "odds_ratio": 0.8786,
+    "or_ci_low": 0.7961,
+    "or_ci_high": 0.9697,
+    "z": -2.572,
+    "p_value": 0.01010074595802709,
+    "significant_5pct": true
+   },
+   {
+    "variable": "autorenew",
+    "coef": 0.2403,
+    "odds_ratio": 1.2716,
+    "or_ci_low": 1.0472,
+    "or_ci_high": 1.544,
+    "z": 2.426,
+    "p_value": 0.015265975661822863,
+    "significant_5pct": true
+   },
+   {
+    "variable": "payment_friction",
+    "coef": -0.2184,
+    "odds_ratio": 0.8038,
+    "or_ci_low": 0.6941,
+    "or_ci_high": 0.9308,
+    "z": -2.918,
+    "p_value": 0.003524000574820845,
+    "significant_5pct": true
+   },
+   {
+    "variable": "completed_renewals",
+    "coef": -0.01,
+    "odds_ratio": 0.99,
+    "or_ci_low": 0.9156,
+    "or_ci_high": 1.0705,
+    "z": -0.252,
+    "p_value": 0.8013867613500935,
+    "significant_5pct": false
+   },
+   {
+    "variable": "plan_3m_or_6m",
+    "coef": -0.0691,
+    "odds_ratio": 0.9332,
+    "or_ci_low": 0.7634,
+    "or_ci_high": 1.1407,
+    "z": -0.675,
+    "p_value": 0.49974907451265627,
+    "significant_5pct": false
+   },
+   {
+    "variable": "price_per_1000dzd",
+    "coef": -0.043,
+    "odds_ratio": 0.9579,
+    "or_ci_low": 0.9176,
+    "or_ci_high": 1.0,
+    "z": -1.959,
+    "p_value": 0.05006793119564383,
+    "significant_5pct": false
+   },
+   {
+    "variable": "online_first_payment",
+    "coef": -0.0058,
+    "odds_ratio": 0.9942,
+    "or_ci_low": 0.7595,
+    "or_ci_high": 1.3014,
+    "z": -0.042,
+    "p_value": 0.9662454592924702,
+    "significant_5pct": false
+   },
+   {
+    "variable": "mobile_app",
+    "coef": 0.2529,
+    "odds_ratio": 1.2878,
+    "or_ci_low": 1.1246,
+    "or_ci_high": 1.4746,
+    "z": 3.659,
+    "p_value": 0.0002528984151053623,
+    "significant_5pct": true
+   },
+   {
+    "variable": "other_rooms",
+    "coef": 0.0271,
+    "odds_ratio": 1.0274,
+    "or_ci_low": 0.9342,
+    "or_ci_high": 1.13,
+    "z": 0.558,
+    "p_value": 0.57715726426809,
+    "significant_5pct": false
+   }
+  ],
+  "vif": [
+   {
+    "variable": "completion_per_10pts",
+    "vif": 1.153
+   },
+   {
+    "variable": "took_quiz",
+    "vif": 1.02
+   },
+   {
+    "variable": "active_last14d",
+    "vif": 1.946
+   },
+   {
+    "variable": "days_since_access_per_7d",
+    "vif": 1.909
+   },
+   {
+    "variable": "autorenew",
+    "vif": 1.003
+   },
+   {
+    "variable": "payment_friction",
+    "vif": 1.062
+   },
+   {
+    "variable": "completed_renewals",
+    "vif": 1.155
+   },
+   {
+    "variable": "plan_3m_or_6m",
+    "vif": 1.089
+   },
+   {
+    "variable": "price_per_1000dzd",
+    "vif": 1.053
+   },
+   {
+    "variable": "online_first_payment",
+    "vif": 1.006
+   },
+   {
+    "variable": "mobile_app",
+    "vif": 1.001
+   },
+   {
+    "variable": "other_rooms",
+    "vif": 1.003
+   }
+  ],
+  "max_vif": 1.946
+ },
+ "interaction": {
+  "n": 2725,
+  "interaction": {
+   "coef": 28.378,
+   "p_value": 1.4224680524635912e-95,
+   "lr_stat": 811.48,
+   "lr_p_value": 1.722197427219802e-178,
+   "pseudo_r2_without": 0.2602,
+   "pseudo_r2_with": 0.4756
+  },
+  "mismatch": {
+   "coef": -8.266,
+   "odds_ratio_per_0_1": 0.4376,
+   "p_value": 2.753928489753821e-59,
+   "lr_stat": 394.51,
+   "lr_p_value": 8.61815814089543e-88,
+   "pseudo_r2_with": 0.3649
+  }
+ },
+ "gap_tests": [
+  {
+   "segment": "Own-room completion (>= median)",
+   "rate_yes": 0.5914,
+   "rate_no": 0.2366,
+   "gap_pts": 35.48,
+   "n_yes": 2085,
+   "n_no": 2443,
+   "z": 24.289,
+   "p_value": 2.5470487836268603e-130,
+   "p_holm": 3.0564585403522327e-129,
+   "significant_5pct_holm": true
+  },
+  {
+   "segment": "Active in last 14 days",
+   "rate_yes": 0.4531,
+   "rate_no": 0.2238,
+   "gap_pts": 22.93,
+   "n_yes": 3478,
+   "n_no": 1050,
+   "z": 13.294,
+   "p_value": 2.504643462384007e-40,
+   "p_holm": 2.5046434623840068e-39,
+   "significant_5pct_holm": true
+  },
+  {
+   "segment": "First 14 days activity (>= median)",
+   "rate_yes": 0.4187,
+   "rate_no": 0.3737,
+   "gap_pts": 4.5,
+   "n_yes": 2644,
+   "n_no": 1884,
+   "z": 3.047,
+   "p_value": 0.0023079054983933802,
+   "p_holm": 0.011740690936008708,
+   "significant_5pct_holm": true
+  },
+  {
+   "segment": "At least 1 completed renewal",
+   "rate_yes": 0.4566,
+   "rate_no": 0.3686,
+   "gap_pts": 8.81,
+   "n_yes": 1614,
+   "n_no": 2914,
+   "z": 5.794,
+   "p_value": 6.891895447709443e-09,
+   "p_holm": 4.82432681339661e-08,
+   "significant_5pct_holm": true
+  },
+  {
+   "segment": "Auto-renew on",
+   "rate_yes": 0.4142,
+   "rate_no": 0.3976,
+   "gap_pts": 1.66,
+   "n_yes": 647,
+   "n_no": 3881,
+   "z": 0.8,
+   "p_value": 0.42373597458260426,
+   "p_holm": 1.0,
+   "significant_5pct_holm": false
+  },
+  {
+   "segment": "No failed/rejected payment",
+   "rate_yes": 0.4062,
+   "rate_no": 0.3877,
+   "gap_pts": 1.85,
+   "n_yes": 3001,
+   "n_no": 1527,
+   "z": 1.202,
+   "p_value": 0.22936827944847815,
+   "p_holm": 0.9174731177939126,
+   "significant_5pct_holm": false
+  },
+  {
+   "segment": "Uses another room",
+   "rate_yes": 0.3996,
+   "rate_no": 0.4002,
+   "gap_pts": -0.07,
+   "n_yes": 1807,
+   "n_no": 2721,
+   "z": -0.045,
+   "p_value": 0.9644161744858109,
+   "p_holm": 1.0,
+   "significant_5pct_holm": false
+  },
+  {
+   "segment": "Took a quiz",
+   "rate_yes": 0.4677,
+   "rate_no": 0.2958,
+   "gap_pts": 17.19,
+   "n_yes": 2743,
+   "n_no": 1785,
+   "z": 11.541,
+   "p_value": 8.174058561867434e-31,
+   "p_holm": 7.356652705680692e-30,
+   "significant_5pct_holm": true
+  },
+  {
+   "segment": "Joined a live session",
+   "rate_yes": 0.4504,
+   "rate_no": 0.3253,
+   "gap_pts": 12.51,
+   "n_yes": 2702,
+   "n_no": 1826,
+   "z": 8.43,
+   "p_value": 3.4609871504434224e-17,
+   "p_holm": 2.768789720354738e-16,
+   "significant_5pct_holm": true
+  },
+  {
+   "segment": "Online first payment",
+   "rate_yes": 0.3955,
+   "rate_no": 0.4003,
+   "gap_pts": -0.48,
+   "n_yes": 311,
+   "n_no": 4217,
+   "z": -0.166,
+   "p_value": 0.8679428465492803,
+   "p_holm": 1.0,
+   "significant_5pct_holm": false
+  },
+  {
+   "segment": "Mobile app user",
+   "rate_yes": 0.4209,
+   "rate_no": 0.3757,
+   "gap_pts": 4.52,
+   "n_yes": 2428,
+   "n_no": 2100,
+   "z": 3.097,
+   "p_value": 0.001956781822668118,
+   "p_holm": 0.011740690936008708,
+   "significant_5pct_holm": true
+  },
+  {
+   "segment": "High scorer not stalled (vs stalled)",
+   "rate_yes": 0.7077,
+   "rate_no": 0.0138,
+   "gap_pts": 69.4,
+   "n_yes": 698,
+   "n_no": 218,
+   "z": 17.954,
+   "p_value": 4.462048344799469e-72,
+   "p_holm": 4.908253179279416e-71,
+   "significant_5pct_holm": true
+  }
+ ],
+ "logrank": [
+  {
+   "segment": "plan",
+   "groups": 3,
+   "test_statistic": 23.074,
+   "df": 2,
+   "p_value": 9.76183080172183e-06,
+   "p_holm": 6.833281561205281e-05,
+   "significant_5pct_holm": true
+  },
+  {
+   "segment": "price_tier",
+   "groups": 4,
+   "test_statistic": 10.471,
+   "df": 3,
+   "p_value": 0.014959146226566552,
+   "p_holm": 0.08975487735939931,
+   "significant_5pct_holm": false
+  },
+  {
+   "segment": "category",
+   "groups": 10,
+   "test_statistic": 4.197,
+   "df": 9,
+   "p_value": 0.8979991862508809,
+   "p_holm": 1.0,
+   "significant_5pct_holm": false
+  },
+  {
+   "segment": "first_channel",
+   "groups": 2,
+   "test_statistic": 0.074,
+   "df": 1,
+   "p_value": 0.7860300706117249,
+   "p_holm": 1.0,
+   "significant_5pct_holm": false
+  },
+  {
+   "segment": "device_type",
+   "groups": 4,
+   "test_statistic": 9.168,
+   "df": 3,
+   "p_value": 0.02713521696127448,
+   "p_holm": 0.1356760848063724,
+   "significant_5pct_holm": false
+  },
+  {
+   "segment": "region",
+   "groups": 4,
+   "test_statistic": 2.748,
+   "df": 3,
+   "p_value": 0.43206039166233556,
+   "p_holm": 1.0,
+   "significant_5pct_holm": false
+  },
+  {
+   "segment": "autorenew",
+   "groups": 2,
+   "test_statistic": 0.422,
+   "df": 1,
+   "p_value": 0.5157527273388477,
+   "p_holm": 1.0,
+   "significant_5pct_holm": false
+  }
+ ],
+ "cox": {
+  "n": 4528,
+  "concordance": 0.7224,
+  "coefficients": [
+   {
+    "variable": "plan_3m_or_6m",
+    "hazard_ratio": 1.2675,
+    "hr_ci_low": 1.1404,
+    "hr_ci_high": 1.4088,
+    "p_value": 1.1038050788723489e-05
+   },
+   {
+    "variable": "price_per_1000dzd",
+    "hazard_ratio": 1.0336,
+    "hr_ci_low": 1.008,
+    "hr_ci_high": 1.0598,
+    "p_value": 0.009680696408615899
+   },
+   {
+    "variable": "autorenew",
+    "hazard_ratio": 0.8976,
+    "hr_ci_low": 0.8059,
+    "hr_ci_high": 0.9996,
+    "p_value": 0.049238424931328295
+   },
+   {
+    "variable": "online_first_payment",
+    "hazard_ratio": 0.9756,
+    "hr_ci_low": 0.8422,
+    "hr_ci_high": 1.1302,
+    "p_value": 0.7419374281408637
+   },
+   {
+    "variable": "mobile_app",
+    "hazard_ratio": 0.8757,
+    "hr_ci_low": 0.8127,
+    "hr_ci_high": 0.9437,
+    "p_value": 0.0004993307927480125
+   },
+   {
+    "variable": "completion_per_10pts",
+    "hazard_ratio": 0.8257,
+    "hr_ci_low": 0.8145,
+    "hr_ci_high": 0.8371,
+    "p_value": 4.029605007600599e-165
+   },
+   {
+    "variable": "active_last14d",
+    "hazard_ratio": 0.7877,
+    "hr_ci_low": 0.7239,
+    "hr_ci_high": 0.8571,
+    "p_value": 3.0394437495360555e-08
+   }
+  ],
+  "ph_test": [
+   {
+    "variable": "active_last14d",
+    "p_value": 0.40878427972331455
+   },
+   {
+    "variable": "autorenew",
+    "p_value": 0.16513852211147445
+   },
+   {
+    "variable": "completion_per_10pts",
+    "p_value": 0.5754617595424508
+   },
+   {
+    "variable": "mobile_app",
+    "p_value": 0.3319858427946378
+   },
+   {
+    "variable": "online_first_payment",
+    "p_value": 0.164019456886631
+   },
+   {
+    "variable": "plan_3m_or_6m",
+    "p_value": 6.567122619683602e-08
+   },
+   {
+    "variable": "price_per_1000dzd",
+    "p_value": 0.23195055599946449
+   }
+  ],
+  "note": "Hazard ratio < 1: lower risk of leaving at each period. Covariates measured at the end of the observed history, so this is descriptive."
+ },
+ "model_comparison": {
+  "final_vs_logit": {
+   "auc_1": 0.856,
+   "auc_2": 0.7605,
+   "diff": 0.0955,
+   "se": 0.0059,
+   "z": 16.187,
+   "p_value": 6.223310602000198e-59,
+   "auc_1_ci95": [
+    0.845,
+    0.867
+   ],
+   "model_2": "logistic regression on 12 drivers (OOF)"
+  },
+  "final_vs_single_feature": {
+   "auc_1": 0.856,
+   "auc_2": 0.7416,
+   "diff": 0.1144,
+   "se": 0.00668,
+   "z": 17.129,
+   "p_value": 9.092858899362574e-66,
+   "auc_1_ci95": [
+    0.845,
+    0.867
+   ],
+   "model_2": "own-room completion alone"
+  },
+  "logit_oof_auc": 0.7605
+ },
+ "calibration": {
+  "statistic": 7.089,
+  "df": 8,
+  "p_value": 0.5270601687165701,
+  "table": [
+   {
+    "decile": 1,
+    "n": 453,
+    "observed_rate": 0.0243,
+    "predicted_rate": 0.0318
+   },
+   {
+    "decile": 2,
+    "n": 453,
+    "observed_rate": 0.0993,
+    "predicted_rate": 0.0905
+   },
+   {
+    "decile": 3,
+    "n": 453,
+    "observed_rate": 0.1523,
+    "predicted_rate": 0.1598
+   },
+   {
+    "decile": 4,
+    "n": 452,
+    "observed_rate": 0.2013,
+    "predicted_rate": 0.2225
+   },
+   {
+    "decile": 5,
+    "n": 453,
+    "observed_rate": 0.2826,
+    "predicted_rate": 0.2831
+   },
+   {
+    "decile": 6,
+    "n": 453,
+    "observed_rate": 0.351,
+    "predicted_rate": 0.3627
+   },
+   {
+    "decile": 7,
+    "n": 452,
+    "observed_rate": 0.4602,
+    "predicted_rate": 0.4578
+   },
+   {
+    "decile": 8,
+    "n": 453,
+    "observed_rate": 0.6026,
+    "predicted_rate": 0.5915
+   },
+   {
+    "decile": 9,
+    "n": 453,
+    "observed_rate": 0.8411,
+    "predicted_rate": 0.8311
+   },
+   {
+    "decile": 10,
+    "n": 453,
+    "observed_rate": 0.9845,
+    "predicted_rate": 0.969
+   }
+  ],
+  "brier": 0.1462
+ }
+}

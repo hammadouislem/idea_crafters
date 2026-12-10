@@ -4,7 +4,7 @@ Part A predicts `renewed_within_30d` (ROC AUC). Part B asks whether paid ads plu
 
 | | |
 |---|---|
-| **CV (OOF ROC AUC)** | **0.849**: rank blend of LightGBM and CatBoost (w = 0.6), on OOF predictions averaged over 3 repeats. Per-fold means: LightGBM 0.844 ± 0.015, CatBoost 0.845 ± 0.015. |
+| **CV (OOF ROC AUC)** | **0.856**: rank blend of LightGBM (80%) and CatBoost (20%) on OOF predictions. Per-fold means: LightGBM 0.855 ± 0.015, CatBoost 0.851 ± 0.014 (5 folds × 3 repeats). |
 | **Verdict** | **Not viable in the base case.** A median 3,500 DZD monthly student returns 1.54× the ad cost over their lifetime (3× needed) and 55% of it within two periods. |
 | **Fix** | Sell 3-month prepaid bundles from 7,500 DZD (at 9,000 DZD: viable in 99% of bootstrap resamples), and add learning-driven retention actions. |
 
@@ -32,6 +32,8 @@ src/train.py          repeated stratified CV, nested OOF target encoding, LightG
 src/survival.py       discrete Kaplan-Meier retention per paid period, overall and per segment
 src/economics.py      unit economics, viability grid, break-even retention and price, stress test, teacher side
 src/explain.py        SHAP, segment renewal gaps, action sizing plugged back into economics
+src/tune.py           documented LightGBM hyper-parameter sweep (not in make all)
+src/econometrics.py   logit + LR/interaction tests, VIF, z-tests (Holm), log-rank, Cox, DeLong, Hosmer-Lemeshow
 src/robustness.py     bootstrap CIs, tail sensitivity, bundle pricing, quiz paradox, model what-if lifts
 src/export_web.py     JSON for web/ + SVG/PNG charts for the slides
 src/pipeline.py       end-to-end runner (same steps as the Makefile)
@@ -51,18 +53,22 @@ slides/               deck content + chart assets
 - **Dropped columns.** `scope` is always `full` in subscriptions, so it carries no information. There are no 12-month plans.
 - **Validation.** RepeatedStratifiedKFold (5 × 3, seed 42). With 4.5k rows the fold-to-fold std is about 0.015 AUC, so we did not tune for gains under that.
 
-**Feature families:** renewal intent, payments, engagement dynamics, learning, cross-room, context (116 columns). See `src/features.py`.
+**Feature families:** renewal intent, payments, engagement dynamics, learning (including the completion-vs-quiz-score mismatch `cs_*`), cross-room, context (128 columns). See `src/features.py`.
 
 **Ablation** (`metrics.json`, also on the Model page; LightGBM, 5 × 3 CV):
 
 | model | AUC |
 |---|---|
-| all features | 0.844 |
-| without learning | **0.649** |
-| without engagement | 0.842 |
-| without renewal intent | 0.842 |
-| without target encoding | 0.842 |
-| without payments / context / cross-room | 0.843 |
+| all features | 0.855 |
+| without learning | **0.664** |
+| without engagement | 0.853 |
+| without payments / context / renewal intent / cross-room / target encoding | 0.854–0.855 |
+
+**How the score went from 0.844 to 0.856.**
+1. *Completion-vs-quiz-score mismatch features (`cs_*`).* EDA showed renewal is high when completion and quiz score are at the same level (both low or both high) and close to 0 when they diverge. Tree splits only approximate that diagonal, so we added the gap explicitly: +0.006, in all 3 repeats.
+2. *Shallower trees.* A small documented sweep (`src/tune.py`) found 3–7 leaves plateau at 0.853–0.855, against 0.850 for 15 leaves and 0.846 for 31. We use 4 leaves, the centre of the plateau: +0.005.
+3. *In-fold feature selection (mentor request: fewer variables).* Inside each training fold, features are ranked by LightGBM gain (3 seeds) on that fold's rows only, and the top k are kept. Selecting on the full train set before CV would leak. Sweep, 5×2 CV: all 125 → 0.8546 | top 80 → 0.8548 | 50 → 0.8542 | 35 → 0.8536 | 15 → 0.8527. The final model keeps the **top 80** (same score, 36% fewer variables). A **15-feature compact model** keeps 99.8% of the AUC, and 8 of those 15 are our engineered `cs_*` features.
+4. *Blend with CatBoost.* The blend weight is chosen on OOF predictions: +0.001.
 
 Almost all of the signal is learning progress in the subscribed room. The other families are redundant with it.
 
@@ -76,7 +82,7 @@ Almost all of the signal is learning progress in the subscribed room. The other 
 - **Tail and segments.** Periods with fewer than 40 students at risk use the pooled retention of periods ≥ 3. Segment hazards are shrunk toward the overall curve with 30 pseudo-students.
 - **Economics.** `c′ = commission − 2% × online share`, where online share is measured on paid value (6.8%), not on attempts (22%). Platform lifetime is `c′·P·E`, teacher lifetime is `(1−c)·P·E`. Viable means `c′PE ≥ 3A` and `c′P(1+r1) ≥ A`. Break-even constant retention is `r* = 1 − c′P/(3A)`. Minimum price is `max(A/(c′(1+r1)), 3A/(c′E))`.
 - **Payback floor.** Since r1 ≤ 1, payback needs `P ≥ A/(2c′) ≈ 5,027 DZD`. No retention action can make a cheaper plan pay back in two periods.
-- **Action sizing (model what-if).** Each weak-segment student gets the driver features of a random strong-segment donor. The Part A model re-predicts with every other feature fixed, and we assume the action moves 30% of weak students (the adoption rate, a stated assumption). The lift becomes a proportional churn reduction applied to every period. This controls for the other features, unlike a raw gap, but it is still observational. The naive gap × closure lift is reported next to it: +6.2 vs +10.0 points total.
+- **Action sizing (model what-if).** Each weak-segment student gets the driver features of a random strong-segment donor. The Part A model re-predicts with every other feature fixed, and we assume the action moves 30% of weak students (the adoption rate, a stated assumption). The lift becomes a proportional churn reduction applied to every period. This controls for the other features, unlike a raw gap, but it is still observational. The naive gap × closure lift is reported next to it: +5.9 vs +10.0 points total.
 
 ### Key numbers (base case: A = 2,500 DZD, 25% commission)
 
@@ -99,6 +105,21 @@ Almost all of the signal is learning progress in the subscribed room. The other 
 - **Tail sensitivity.** Setting retention after period 3 anywhere from 0.70 to 0.92 never makes the base case viable. Payback depends only on r1, which is measured on all 4,528 students.
 - **Bundle pricing.** The cheapest viable 3-month bundle is 7,500 DZD, a 29% discount on 3 × monthly. At 9,000 DZD the bundle can lose up to 20% of buyers and stay viable, since the ad cost per paying student rises as 1/(1 − drop). 15% of students already choose 3- or 6-month plans.
 - **Quiz paradox.** Within completion tiers, high scorers who keep progressing renew 96% of the time and high scorers who stall renew 1%. Low scorers renew about 46% whatever their completion. The signal is "capable students who stall leave", which is targetable (4.6% of students).
+
+### Econometric tests (`src/econometrics.py`, `outputs/econometrics.json`, app page "Statistical tests")
+
+| question | test | result |
+|---|---|---|
+| Which drivers matter, all else equal? | Logit with HC1 robust SEs, 12 drivers; LR test vs null | pseudo-R² 0.18, LR p ≈ 1e-220. Significant: completion (OR 1.32 per +10 pts), took a quiz (1.87), active in last 14 days (1.34), days since last access (0.88 per week), mobile app (1.29), payment friction (0.80), auto-renew (1.27, p = 0.015). Not significant: price, plan length, channel, completed renewals, other rooms |
+| Is the completion × score "diagonal" real? | Interaction term + LR test (quiz-takers) | χ² = 811, p ≈ 1e-178; pseudo-R² 0.26 → 0.48 |
+| Multicollinearity? | VIF | max 1.95 |
+| Which segment gaps are real? | Two-proportion z-tests, Holm correction | significant: completion, recent activity, quizzes, live sessions, renewals, mobile app, stalled high scorers. Not significant: auto-renew (raw), payment friction, cross-room, online channel |
+| Do retention curves differ by segment? | Multivariate log-rank, Holm | only plan length differs significantly; subject, region, channel, device, auto-renew do not |
+| What changes the speed of leaving? | Cox PH (concordance 0.72) | completion HR 0.83 per +10 pts, recent activity 0.79, mobile 0.88; longer plans 1.27 per period |
+| Is the model better than a classic logit? | DeLong test on OOF AUCs | 0.856 vs 0.761, p ≈ 5e-59; AUC 95% CI 0.845–0.867 |
+| Are the probabilities calibrated? | Hosmer–Lemeshow (10 groups) | χ² = 9.2, p = 0.33 (no miscalibration); Brier 0.146 |
+
+These numbers are from the run before in-fold selection; `outputs/econometrics.json` holds the current ones.
 
 ### Assumptions and limits
 

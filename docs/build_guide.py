@@ -171,6 +171,7 @@ def build() -> Path:
     mods = m["models"]
     lgb, cb = mods["lgb_full"], mods.get("catboost_full", mods["lgb_full"])
     abl = {k: v for k, v in mods.items() if k.startswith("lgb_minus") or k == "lgb_no_target_encoding"}
+    fs = m.get("feature_selection", {})
     ov = s["overall"]
     b = e["base_overall"]
     sc = x["action_summary"]["scenarios"]
@@ -206,7 +207,7 @@ def build() -> Path:
     add(bullets(["1. The challenge in plain words", "2. Ten ideas you need (glossary)", "3. The data",
                  "4. The workflow, step by step", "5. The code, file by file",
                  "6. Part A results: who renews?", "7. Part B: the business side (the core of this document)",
-                 "8. How sure are we? Robustness checks", "9. What Tutorios should do",
+                 "8. How sure are we? Robustness and econometric tests", "9. What Tutorios should do",
                  "10. Honest limits", "11. How to run everything", "Appendix: all formulas on one page"]))
     add([PageBreak()])
 
@@ -336,6 +337,9 @@ def build() -> Path:
          "platform_ltv = c_net * price * expected_periods\nviable = platform_ltv >= 3 * ad_cost and c_net * price * (1 + r1) >= ad_cost"),
         ("explain.py / robustness.py", "What drives renewal (SHAP), how much each action could add (model what-if), "
                                       "and how sure we are (bootstrap, sensitivity).", None),
+        ("econometrics.py", "Statistical tests behind each claim: logistic regression with odds ratios and p-values, "
+                            "likelihood-ratio and interaction tests, VIF, z-tests with Holm correction, log-rank tests, a Cox "
+                            "model, the DeLong test for AUCs and the Hosmer–Lemeshow calibration test.", None),
         ("export_web.py, pipeline.py, make_zip.py", "Export JSON and charts; run everything in order; build the submission zip.", None),
     ]
     for name, desc, snippet in files:
@@ -384,9 +388,27 @@ def build() -> Path:
            "<font name='Mono'>src/tune.py</font>)."),
          table([["Step", "AUC (cross-validation)"], ["First version (LightGBM)", "0.844"],
                 ["+ completion-vs-score mismatch features", "0.850"],
-                ["+ shallower trees (4 leaves)", f"{lgb['auc_mean']:.3f}"],
+                ["+ shallower trees (4 leaves)", f"{mods.get('lgb_all_features', lgb)['auc_mean']:.3f}"],
+                [f"+ feature selection ({fs.get('n_features_available', 125)} → {fs.get('final_top_k', 80)} variables)",
+                 f"{lgb['auc_mean']:.3f}"],
                 ["+ blend with CatBoost (final)", f"{m['final_oof_auc']:.3f}"]], [10 * cm, 4 * cm]),
          P("Every improvement was checked on all three repeats of cross-validation, to make sure it was not luck.", "small"),
+         P("Fewer variables, same quality: feature selection", "h2"),
+         P("Our mentor asked us to reduce the number of variables. More variables are not always better: weak ones add "
+           "noise and make the model harder to explain. We ranked variables by how much the model uses them and kept "
+           "only the best ones. Crucially, the ranking is redone <b>inside each training fold</b>, using only the "
+           "students of that fold. If we ranked on all students first and then tested, the test students would have "
+           "helped choose the variables, and the score would look better than it really is (a form of leakage)."),
+         table([["Variables kept", "AUC (LightGBM, CV)", "What it shows"],
+                [f"all {fs.get('n_features_available', 125)}", f"{mods.get('lgb_all_features', lgb)['auc_mean']:.4f}", "starting point"],
+                [f"top {fs.get('final_top_k', 80)} (final model)", f"{lgb['auc_mean']:.4f}", "same quality, about a third fewer variables"],
+                [f"top {fs.get('compact_top_k', 15)} (compact model)", f"{mods.get('lgb_compact_top15', lgb)['auc_mean']:.4f}",
+                 "almost all the quality with a handful of variables"]],
+               [4.5 * cm, 3.5 * cm, W - 8 * cm]),
+         P("The most important variables, in order: " + ", ".join(
+             f"<font name='Mono'>{c}</font>" for c in fs.get("selected_features", [])[:12]) + ". Most of them are "
+           "the completion-vs-score features we engineered (names starting with <font name='Mono'>cs_</font>): the value "
+           "comes from building the right variables, not from having many.", "body"),
          P("Leakage decisions (graded)", "h2"),
          *bullets(["All features measured relative to each student's own expiry date; only the expiry <i>month</i> is "
                    "used as a calendar feature (exam season), because it is known when we predict.",
@@ -501,7 +523,7 @@ def build() -> Path:
          PageBreak()])
 
     # ============================================================ 8. robustness
-    add([P("8. How sure are we? Robustness checks", "h1"),
+    add([P("8. How sure are we? Robustness and econometric tests", "h1"),
          P("A single number can be luck. We tested how stable the conclusions are."),
          P("8.1 Bootstrap: re-running the analysis 300 times on resampled students", "h2"),
          P("We drew 300 new datasets by picking students at random with replacement, and redid the whole retention and "
@@ -524,8 +546,64 @@ def build() -> Path:
                [[pct(t["tail"]), f"{t['expected_periods']:.2f}", f"{t['ltv_multiple']:.2f}×", pct(t["payback_ratio"]),
                  "yes" if t["viable"] else "no"] for t in r["tail_sensitivity"]],
                [4.5 * cm, 2.5 * cm, 2.5 * cm, 2.5 * cm, W - 12 * cm]),
-         P("Never viable: payback only depends on r1, which is measured on all 4,528 students.", "small"),
-         PageBreak()])
+         P("Never viable: payback only depends on r1, which is measured on all 4,528 students.", "small")])
+    if (OUT / "econometrics.json").exists():
+        eco = load("econometrics.json")
+        lg, it, dl, cal = eco["logit"], eco["interaction"], eco["model_comparison"]["final_vs_logit"], eco["calibration"]
+
+        def pv(v: float) -> str:
+            return f"{v:.3f}" if v >= 0.001 else ("&lt; 0.001" if v >= 1e-300 else "≈ 0")
+        names = {"completion_per_10pts": "Completion (+10 points)", "took_quiz": "Took a quiz",
+                 "active_last14d": "Active in last 14 days", "days_since_access_per_7d": "Days since last access (+7)",
+                 "autorenew": "Auto-renew on", "payment_friction": "Failed/rejected payment",
+                 "completed_renewals": "Completed renewals (+1)", "plan_3m_or_6m": "3- or 6-month plan",
+                 "price_per_1000dzd": "Price (+1,000 DZD)", "online_first_payment": "Online first payment",
+                 "mobile_app": "Mobile app user", "other_rooms": "Other rooms (+1)"}
+        add([P("8.3 Econometric tests: is each claim statistically significant?", "h2"),
+             P("A pattern can appear by chance. A <b>statistical test</b> gives a <b>p-value</b>: the probability of seeing "
+               "a pattern at least this strong if, in reality, there were no effect. By convention, p &lt; 0.05 is called "
+               "<i>significant</i>. When we run many tests at once, some would pass by luck, so we apply the "
+               "<b>Holm correction</b>, which makes each test stricter."),
+             table([["Question", "Test", "Result", "Meaning"],
+                    ["Is the completion × quiz-score 'diagonal' real?", "Logistic regression with an interaction term; "
+                     "likelihood-ratio test", f"χ² = {it['interaction']['lr_stat']:.0f}, p {pv(it['interaction']['lr_p_value'])}; "
+                     f"pseudo-R² {it['interaction']['pseudo_r2_without']:.2f} → {it['interaction']['pseudo_r2_with']:.2f}",
+                     "Yes, far beyond chance. It is the main driver."],
+                    ["Is our model really better than a classic econometric model?", "DeLong test of two AUCs",
+                     f"{dl['auc_1']:.3f} vs {dl['auc_2']:.3f} (logit), p {pv(dl['p_value'])}",
+                     f"Yes. Our AUC 95% interval: {dl['auc_1_ci95'][0]:.3f}–{dl['auc_1_ci95'][1]:.3f}."],
+                    ["Are the predicted probabilities trustworthy?", "Hosmer–Lemeshow test",
+                     f"χ² = {cal['statistic']:.1f}, p = {cal['p_value']:.2f}; Brier {cal['brier']:.3f}",
+                     "No sign of miscalibration (a high p is good here)."],
+                    ["Are drivers too correlated to separate?", "Variance inflation factor (VIF)",
+                     f"max VIF = {lg['max_vif']:.2f}", "No multicollinearity (problem only above about 5)."],
+                    ["Do retention curves differ by segment?", "Log-rank tests (Holm)",
+                     ", ".join(l["segment"].replace("_", " ") for l in eco["logrank"] if l["significant_5pct_holm"]) or "none",
+                     "Only these differ significantly; subject, region, channel and device do not."]],
+                   [3.6 * cm, 3.6 * cm, 4.6 * cm, W - 11.8 * cm]),
+             P("Logistic regression: which drivers matter, all else equal?", "h3"),
+             P(f"We regressed renewal on 12 interpretable drivers at once (McFadden pseudo-R² {lg['pseudo_r2_mcfadden']:.2f}, "
+               f"robust standard errors). An <b>odds ratio</b> above 1 means 'more likely to renew', below 1 'less likely', "
+               "holding all other drivers fixed.")])
+        rows = [["Driver", "Odds ratio", "95% interval", "p-value", "Significant?"]]
+        for c in lg["coefficients"]:
+            rows.append([names.get(c["variable"], c["variable"]), f"{c['odds_ratio']:.2f}",
+                         f"{c['or_ci_low']:.2f}–{c['or_ci_high']:.2f}", pv(c["p_value"]), "yes" if c["p_value"] < 0.05 else "no"])
+        add([table(rows, [5.6 * cm, 2.2 * cm, 3 * cm, 2.4 * cm, W - 13.2 * cm]),
+             P("Completion, quizzes, recent activity and the mobile app matter. Price, plan length, payment channel and "
+               "use of other rooms do not, once engagement is accounted for. Auto-renew has a small effect that only "
+               "appears once engagement is controlled for.", "small"),
+             P("Cox model: what changes the speed of leaving?", "h3"),
+             P("The Cox proportional-hazards model is the standard econometric model for 'time until an event' (here, "
+               "leaving). A <b>hazard ratio</b> below 1 means a lower risk of leaving at each period.")])
+        crow = [["Covariate", "Hazard ratio", "95% interval", "p-value"]]
+        for c in eco["cox"]["coefficients"]:
+            crow.append([names.get(c["variable"], c["variable"]), f"{c['hazard_ratio']:.2f}",
+                         f"{c['hr_ci_low']:.2f}–{c['hr_ci_high']:.2f}", pv(c["p_value"])])
+        add([table(crow, [6 * cm, 2.6 * cm, 3 * cm, W - 11.6 * cm]),
+             P("Longer plans have a higher risk of leaving per period (each period is longer). This is why our bundle "
+               "analysis uses the retention actually observed for 3-month plans, not the monthly one.", "small")])
+    add([PageBreak()])
 
     # ============================================================ 9. recommendations
     add([P("9. What Tutorios should do", "h1"),
